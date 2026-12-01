@@ -1,11 +1,11 @@
 # Longs Borneo Travel & Tour
 
-Complete website export, updated 23 October 2026, with 30 original AI illustrations, distinct package images, the original company logo, and Facebook/Instagram footer links.
+Static Vercel source for [Longs Borneo Travel & Tour](https://www.longsborneotour.com/). The website includes the tour catalogue and four Sandakan wildlife guides.
 
 ## Upload to GitHub
 
 1. Create a GitHub repository for the website.
-2. Upload the **contents of this folder** to the repository root. Include the entire `dist` folder, `write-pages.cjs`, `package.json`, `vercel.json`, this guide and `.gitignore`.
+2. Upload the **contents of this folder** to the repository root. Include the entire `dist` folder, `guide-styles.css` within it, `write-pages.cjs`, `guides.cjs`, `package.json`, `vercel.json`, this guide and `.gitignore`.
 3. Commit the uploaded files. The repository root should contain `vercel.json` directly, rather than a second enclosing folder.
 
 If using the ZIP, unzip it first. Upload the extracted files, not the ZIP itself.
@@ -22,7 +22,7 @@ If using the ZIP, unzip it first. Upload the extracted files, not the ZIP itself
 | Build command | `npm run build` |
 | Output directory | `dist` |
 | Install command | Empty — dependency installation is skipped |
-| Environment variables | None required |
+| Environment variables | `SITE_URL` is optional. It defaults to `https://www.longsborneotour.com`. |
 
 4. Choose Deploy. When complete, open the Vercel website address.
 
@@ -38,7 +38,9 @@ Configuration references: [Vercel project configuration](https://vercel.com/docs
 - `dist/app.js`: website interactions and enquiry flow.
 - `dist/styles.css` and `dist/base.css`: appearance and responsive layout.
 - `dist/assets/`: photos, company logo and photo credits.
-- `write-pages.cjs`: generates the homepage, package pages, legacy redirects and 404 page.
+- `guides.cjs`: English wildlife guides, attraction source links and related tour IDs.
+- `dist/guide-styles.css`: styles for the wildlife guides and the HTML tour content.
+- `write-pages.cjs`: generates the homepage, package and guide pages, crawl rules, sitemap, legacy redirects and 404 page.
 
 After editing, run `npm run build` from this folder. No dependency installation is necessary. Vercel also runs this command on deployment.
 
@@ -76,11 +78,13 @@ Monday–Saturday, 9am–5pm (Malaysia Time).
 - All 30 travel images are original AI illustrations. Their prompts are in `image-prompts.json`, and image metadata is in `dist/assets/image-provenance.json`. The company logo remains the supplied original. Sample traveller stories are fictional and labelled.
 - Footer social links point to https://web.facebook.com/longsborneotours and https://www.instagram.com/longsborneo/. App opening depends on the visitor’s device settings.
 - Fonts load from Google Fonts; the photos and logo are served from this project.
-- Search indexing remains disabled, matching the current website. To enable it later, remove the `noindex,nofollow` meta tags from `write-pages.cjs`, change its generated `robots.txt` to allow crawling, and rebuild.
+- The production build generates canonical URLs, social metadata and structured data. It allows search crawlers, including OAI-SearchBot, and lists the public pages in `/sitemap.xml`. Vercel preview builds set `noindex`.
 - This is a standalone static export. Access restrictions are controlled by your hosting settings.
 
-## Export record
+## Search verification after deployment
 
-Source revision: `2eba6584db80675a1e28488aa9c18e68a3243aa5`.
+1. Verify that `/robots.txt`, `/sitemap.xml`, `/guides/` and a guide page respond with HTTP 200 on the public hostname.
+2. Submit `https://www.longsborneotour.com/sitemap.xml` in [Google Search Console](https://search.google.com/search-console/) and [Bing Webmaster Tools](https://www.bing.com/webmasters/). Inspect a guide and the LB03 tour to check which canonical URLs Google sees.
+3. Use Search Console to track impressions and clicks for the guides. Bing Webmaster Tools reports citations in supported AI answers under [AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c).
 
-This copy contains the website and its build/deployment files. The original Sites Git history, hosting identity, account settings and temporary work files are not part of the export.
+The existing production Vercel project builds the `main` branch of [JosiahOnline/longsborneo](https://github.com/JosiahOnline/longsborneo). Use that repository to update the public site.
