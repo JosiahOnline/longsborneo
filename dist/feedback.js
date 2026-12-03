@@ -1,6 +1,8 @@
 (() => {
 'use strict';
 const root=document.documentElement;
+const enquiryRoot=()=>document.querySelector('[data-guide-enquiry]')?.shadowRoot;
+const statusElement=()=>enquiryRoot()?.getElementById('action-status')||document.getElementById('action-status');
 const words={
  en:{preparing:'Preparing your Sabah adventure',images:'Loading your photos',loading:'Loading…',page:'Opening your journey…',packages:'Loading packages…',photo:'Loading photo…',photoError:'This photo could not load.',credits:'Loading photo credits…',error:'Something did not load. Please try again.',copying:'Copying your enquiry…',whatsapp:'Opening WhatsApp…',whatsappNext:'Continue in WhatsApp to send your enquiry. If it did not open, try again.',slow:'A few photos are taking longer than usual.',continue:'Continue browsing',partial:'Some photos could not load. You can still browse and enquire.',retry:'Try again'},
  ms:{preparing:'Menyediakan pengembaraan Sabah anda',images:'Memuatkan foto anda',loading:'Memuatkan…',page:'Membuka perjalanan anda…',packages:'Memuatkan pakej…',photo:'Memuatkan foto…',photoError:'Foto ini tidak dapat dimuatkan.',credits:'Memuatkan kredit foto…',error:'Ada kandungan yang tidak dapat dimuatkan. Sila cuba lagi.',copying:'Menyalin pertanyaan anda…',whatsapp:'Membuka WhatsApp…',whatsappNext:'Teruskan dalam WhatsApp untuk menghantar pertanyaan. Jika tidak terbuka, cuba lagi.',slow:'Sesetengah foto mengambil masa lebih lama.',continue:'Teruskan melayari',partial:'Sesetengah foto tidak dapat dimuatkan. Anda masih boleh melayari dan membuat pertanyaan.',retry:'Cuba lagi'},
@@ -10,18 +12,18 @@ const text=key=>(words[root.lang==='zh-Hans'?'zh':root.lang]||words.en)[key];
 let serial=0,statusTimer,gateSerial=0,firstGate=true,navTimer;
 const busy=new Map();
 function status(message,working=false,duration=1800){
- let el=document.getElementById('action-status');
+ let el=statusElement();
  if(!el){el=document.createElement('div');el.id='action-status';el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.setAttribute('aria-atomic','true');}
- const host=document.querySelector('dialog[open]')||document.body;host.append(el);
+ const host=enquiryRoot()?.querySelector('dialog[open]')||document.querySelector('dialog[open]')||enquiryRoot()||document.body;host.append(el);
  el.replaceChildren();if(working){const spin=document.createElement('span');spin.className='feedback-spinner';spin.setAttribute('aria-hidden','true');el.append(spin)}const label=document.createElement('span');label.textContent=message;el.append(label);el.hidden=false;clearTimeout(statusTimer);if(!working)statusTimer=setTimeout(()=>{el.hidden=true},duration);
 }
 function begin(button,label,{lock=false}={}){
  const token=++serial;let finished=false,release;
  if(button){if(busy.has(button))busy.get(button)();const wasDisabled=button.disabled;button.classList.add('is-busy');button.setAttribute('aria-busy','true');if(lock)button.disabled=true;release=()=>{button.classList.remove('is-busy');button.removeAttribute('aria-busy');if(lock)button.disabled=wasDisabled;busy.delete(button)};busy.set(button,release);}
  status(label,true);
- return (message='',duration=1400)=>{if(finished)return;finished=true;if(button&&busy.get(button)===release)release();if(token!==serial)return;if(message)status(message,false,duration);else{clearTimeout(statusTimer);const el=document.getElementById('action-status');if(el)el.hidden=true}};
+ return (message='',duration=1400)=>{if(finished)return;finished=true;if(button&&busy.get(button)===release)release();if(token!==serial)return;if(message)status(message,false,duration);else{clearTimeout(statusTimer);const el=statusElement();if(el)el.hidden=true}};
 }
-function reset(){++serial;clearTimeout(statusTimer);clearTimeout(navTimer);for(const release of [...busy.values()])release();const el=document.getElementById('action-status');if(el)el.hidden=true;document.querySelectorAll('.is-clicked').forEach(el=>el.classList.remove('is-clicked'));}
+function reset(){++serial;clearTimeout(statusTimer);clearTimeout(navTimer);for(const release of [...busy.values()])release();const el=statusElement();if(el)el.hidden=true;document.querySelectorAll('.is-clicked').forEach(el=>el.classList.remove('is-clicked'));}
 function imageFallback(img,failed){
  const parent=img.parentElement;if(!parent)return;
  let note=parent.querySelector(':scope > .image-load-error');
@@ -74,7 +76,7 @@ document.addEventListener('click',event=>{
   const url=new URL(link.href,location.href);if(url.origin===location.origin&&/^https?:$/.test(url.protocol)){
    const samePage=url.pathname===location.pathname&&url.search===location.search;
    // Native fragment navigation preserves scrolling, focus and history without loading feedback.
-   if(samePage)return;
+   if(samePage||!document.getElementById('page-loader'))return;
    event.preventDefault();navigation(url.href);return;
   }
  }

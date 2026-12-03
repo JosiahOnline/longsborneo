@@ -1,0 +1,19 @@
+header .brand,
+.footer-top .brand {
+  font-family:Manrope, "DM Sans", sans-serif;
+  font-size:16.32px;
+  font-weight:800;
+}
+header .brand small,
+.footer-top .brand small {
+  font-family:Arial, sans-serif;
+  font-size:9.35px;
+  font-weight:500;
+  letter-spacing:.25em;
+}
+header .brand .brand-registration,
+.footer-top .brand .brand-registration {
+  font-family:Manrope, "DM Sans", sans-serif;
+  font-size:10.4px;
+  font-weight:500;
+}

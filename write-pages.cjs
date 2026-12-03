@@ -58,6 +58,8 @@ function breadcrumbs(...items){
   };
 }
 
+const wordmarkStyles=()=>`<link rel="stylesheet" href="${asset('wordmark.css')}">`;
+
 function head(page,{robots=indexable?'index,follow,max-image-preview:large':'noindex,follow',data=[],preload=false}={}){
   const title=esc(page.title+' | Longs Borneo');
   const desc=esc(page.description);
@@ -83,6 +85,7 @@ ${socialImage?`<meta property="og:image" content="${socialImage}">
 <link rel="apple-touch-icon" href="/assets/longs-borneo-logo.jpeg">
 <link rel="stylesheet" href="${asset('styles.css')}">
 <link rel="stylesheet" href="${asset('guide-styles.css')}">
+${wordmarkStyles()}
 ${preload && imagePath?`<link rel="preload" as="image" href="${esc(imagePath)}">` : ''}
 ${schema}`;
 }
@@ -94,7 +97,7 @@ const relatedGuides=t=>guides.filter(g=>g.tourSlugs.includes(t.id));
 
 function simpleHeader(){
   return `<header class="guide-header"><div class="container guide-header-inner">
-    <a class="brand" href="/" aria-label="Longs Borneo home"><span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" width="1080" height="1080" alt=""></span><span>LONGS BORNEO<small>TRAVEL &amp; TOUR</small></span></a>
+    <a class="brand" href="/" aria-label="Longs Borneo home"><span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" width="1080" height="1080" alt=""></span><span>LONGS BORNEO<small>T R A V E L &amp; T O U R</small><span class="brand-registration">1700755-P</span></span></a>
     <nav aria-label="Main navigation">${link('Tour packages','/#journeys')}${link('Wildlife guides',guideIndex.path)}</nav>
   </div></header>`;
 }
@@ -148,6 +151,17 @@ const loaderBoot="document.documentElement.classList.add('is-page-loading');wind
 const skipLink='<a class="skip-link" href="#main">Skip to content</a>';
 const scripts=['content.js','packages.js','booking-info.js','feedback.js','app.js'];
 
+function fieldGuideEnquiry(page){
+  // Give the embedded control the same stylesheet and theme tokens as the homepage.
+  const theme=['base.css','styles.css'].flatMap(file=>fs.readFileSync('dist/'+file,'utf8').match(/:root\s*\{[^}]+\}/g)||[])
+    .join('').replaceAll(':root',':host');
+  const stylesheet=`<link rel="stylesheet" href="${asset('styles.css')}">`;
+  const typography='<style>'+theme+':host{color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}</style>';
+  const widget=`<div data-guide-enquiry><template>${stylesheet}${typography}</template></div>`;
+  const controls=scripts.map(path=>`<script defer src="${asset(path)}"></script>`).join('');
+  return page.replace('</head>',wordmarkStyles()+controls+'</head>').replace('</body>',widget+'</body>');
+}
+
 function interactivePage(page,body,data){
   return `<!doctype html>
 <html lang="en"><head>
@@ -157,10 +171,10 @@ ${scripts.map(path=>`<script defer src="${asset(path)}"></script>`).join('\n')}
 </head><body>${loaderShell}${skipLink}<div id="app">${simpleHeader()}${body}${simpleFooter()}</div></body></html>`;
 }
 
-function guidePage(page,body,data){
+function guidePage(page,body,data,robots){
   const journeyAssets=page.journey?`<link rel="stylesheet" href="${asset('sepilok-journey.css')}"><script defer src="${asset('sepilok-journey.js')}"></script>`:'';
   return `<!doctype html>
-<html lang="en"><head>${head(page,{data})}${journeyAssets}</head><body class="guide-site">
+<html lang="en"><head>${head(page,{data,robots})}${journeyAssets}</head><body class="guide-site">
 ${skipLink}${simpleHeader()}${body}${simpleFooter()}
 </body></html>`;
 }
@@ -223,13 +237,21 @@ writePage(guideIndex.path,guidePage(guideIndex,guideHub(),[breadcrumbs([guideInd
 for(const g of guides){
   const path=guidePath(g);
   const journey=g.slug===sepilok.slug;
+  const articlePath=journey?'/customers/followup/':path;
   const image=journey?sepilok.image:g.image;
-  writePage(path,guidePage({...g,path,type:'article',image,journey},article(g),[
-    breadcrumbs([guideIndex.title,guideIndex.path],[g.title,path]),
+  if(journey){
+    const robots=indexable?'index,follow,max-image-preview:large':'noindex,follow';
+    const fieldGuide=fs.readFileSync('sepilok-field-guide/index.html','utf8')
+      .replace('<meta name="robots" content="noindex,nofollow">',`<meta name="robots" content="${robots}"><link rel="canonical" href="${esc(absolute(path))}">`)
+      .replace('href="https://www.longsborneotour.com/guides/"','href="/guides/"');
+    writePage(path,fieldGuideEnquiry(fieldGuide));
+  }
+  writePage(articlePath,guidePage({...g,path:articlePath,type:'article',image,journey},article(g),[
+    breadcrumbs([guideIndex.title,guideIndex.path],[g.title,articlePath]),
     {
       '@type':'BlogPosting',
-      '@id':absolute(path+'#article'),
-      mainEntityOfPage:absolute(path),
+      '@id':absolute(articlePath+'#article'),
+      mainEntityOfPage:absolute(articlePath),
       headline:journey?sepilok.headline:g.title,
       description:g.description,
       image:absolute('/assets/'+image),
@@ -238,7 +260,7 @@ for(const g of guides){
       publisher:{'@id':publisherId},
       ...(journey?{}:{citation:g.sources.map(s=>s.url)}),
     },
-  ]));
+  ],journey?'noindex,follow':undefined));
 }
 
 fs.writeFileSync('dist/404.html',`<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Longs Borneo</title><link rel="stylesheet" href="${asset('styles.css')}"><main class="container section"><span class="eyebrow">LONGS BORNEO</span><h1>This trail ends here.</h1><p>Let's find your way back to Sabah.</p><a href="/" class="button">Explore our journeys</a></main></html>`);
@@ -251,7 +273,7 @@ if(indexable){
   fs.rmSync('dist/sitemap.xml',{force:true});
 }
 fs.writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\n${indexable?`\nSitemap: ${absolute('/sitemap.xml')}\n`:''}`);
-console.log(`Wrote homepage, ${tours.length} tour pages, ${guides.length} wildlife guides and a guide index.`);
+console.log(`Wrote homepage, ${tours.length} tour pages, ${guides.length} wildlife guides, a guide index and the customer follow-up page.`);
 
 // Retire the old sample routes while preserving useful incoming links.
 const legacy={'sepilok-wildlife':'lb02-sepilok-sunbear','kinabatangan-river':'lb09-kinabatangan-3d2n'};
