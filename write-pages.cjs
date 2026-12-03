@@ -1,6 +1,7 @@
 const fs=require('fs');
 const crypto=require('crypto');
 const guides=require('./guides.cjs');
+const sepilok=require('./sepilok-journey.cjs');
 const asset=path=>'/'+path+'?v='+crypto.createHash('sha256').update(fs.readFileSync('dist/'+path)).digest('hex').slice(0,12);
 global.window={};require('./dist/content.js');require('./dist/packages.js');require('./dist/booking-info.js');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -157,8 +158,9 @@ ${scripts.map(path=>`<script defer src="${asset(path)}"></script>`).join('\n')}
 }
 
 function guidePage(page,body,data){
+  const journeyAssets=page.journey?`<link rel="stylesheet" href="${asset('sepilok-journey.css')}"><script defer src="${asset('sepilok-journey.js')}"></script>`:'';
   return `<!doctype html>
-<html lang="en"><head>${head(page,{data})}</head><body class="guide-site">
+<html lang="en"><head>${head(page,{data})}${journeyAssets}</head><body class="guide-site">
 ${skipLink}${simpleHeader()}${body}${simpleFooter()}
 </body></html>`;
 }
@@ -174,24 +176,27 @@ function guideHub(){
 }
 
 function article(g){
+  const pilot=g.slug===sepilok.slug;
   const guideTours=g.tourSlugs.map(id=>{
     const tour=tours.find(t=>t.id===id);
     if(!tour)throw new Error(`Guide ${g.slug} refers to unknown tour ${id}.`);
     return tour;
   });
-  return `<main id="main" class="container guide-main">
+  const lead=pilot?sepilok.journey(g,esc):`<header class="guide-prose"><h1>${esc(g.title)}</h1><p class="guide-byline">By ${link(siteName,'/')}</p><p class="guide-summary">${esc(g.summary)}</p></header>
+      <figure class="guide-hero"><img src="/assets/${esc(g.image)}" alt="${esc(g.imageAlt)}" width="1536" height="1024" fetchpriority="high" decoding="async"><figcaption>AI illustration</figcaption></figure>`;
+  const faqs=g.faqs.map(f=>pilot?`<details class="sepilok-faq"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`:`<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('');
+  return `<main id="main" class="container guide-main${pilot?' sepilok-guide':''}">
     <nav class="guide-breadcrumb" aria-label="Breadcrumb">${link('Home','/')}<span aria-hidden="true">/</span>${link(guideIndex.title,guideIndex.path)}</nav>
     <article class="guide-article">
-      <header class="guide-prose"><h1>${esc(g.title)}</h1><p class="guide-byline">By ${link(siteName,'/')}</p><p class="guide-summary">${esc(g.summary)}</p></header>
-      <figure class="guide-hero"><img src="/assets/${esc(g.image)}" alt="${esc(g.imageAlt)}" width="1536" height="1024" fetchpriority="high" decoding="async"><figcaption>AI illustration</figcaption></figure>
+      ${lead}
       <div class="guide-prose">
         ${g.sections.map(s=>`<section><h2>${esc(s.heading)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}
-        <section><h2>Frequently asked questions</h2>${g.faqs.map(f=>`<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}</section>
+        <section><h2>Frequently asked questions</h2>${faqs}</section>
         <section class="guide-tour-links"><h2>Tour packages</h2>
           ${list(guideTours.map(t=>link(`${t.code} · ${t.en.title}`,tourPath(t))))}
         </section>
-        <section><h2>Visitor information sources</h2>${list(g.sources.map(s=>link(s.label,s.url)))}</section>
-        <section><h2>More Sandakan wildlife guides</h2>${guideLinks(guides.filter(other=>other!==g))}</section>
+${pilot?'':`        <section><h2>Visitor information sources</h2>${list(g.sources.map(s=>link(s.label,s.url)))}</section>
+`}        <section><h2>More Sandakan wildlife guides</h2>${guideLinks(guides.filter(other=>other!==g))}</section>
       </div>
     </article>
   </main>`;
@@ -217,19 +222,21 @@ for(const tour of tours){
 writePage(guideIndex.path,guidePage(guideIndex,guideHub(),[breadcrumbs([guideIndex.title,guideIndex.path])]));
 for(const g of guides){
   const path=guidePath(g);
-  writePage(path,guidePage({...g,path,type:'article'},article(g),[
+  const journey=g.slug===sepilok.slug;
+  const image=journey?sepilok.image:g.image;
+  writePage(path,guidePage({...g,path,type:'article',image,journey},article(g),[
     breadcrumbs([guideIndex.title,guideIndex.path],[g.title,path]),
     {
       '@type':'BlogPosting',
       '@id':absolute(path+'#article'),
       mainEntityOfPage:absolute(path),
-      headline:g.title,
+      headline:journey?sepilok.headline:g.title,
       description:g.description,
-      image:absolute('/assets/'+g.image),
+      image:absolute('/assets/'+image),
       inLanguage:'en',
       author:{'@type':'Organization','@id':publisherId,name:siteName,url:absolute('/')},
       publisher:{'@id':publisherId},
-      citation:g.sources.map(s=>s.url),
+      ...(journey?{}:{citation:g.sources.map(s=>s.url)}),
     },
   ]));
 }

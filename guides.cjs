@@ -39,7 +39,7 @@ module.exports = [
       {
         heading: 'When to arrive and what to bring',
         paragraphs: [
-          'Pick a feeding session and get there early enough to buy a ticket if needed, store your bag and reach the viewing area. The platform and outdoor nursery close around midday and end their Friday morning session earlier than on other days. Check the current visitor information before you travel.',
+          'Pick a feeding session and get there early enough to buy a ticket if needed, store your bag and reach the viewing area. The platform and outdoor nursery close around midday and end their Friday morning session earlier than on other days.',
           'Wear comfortable walking shoes and pack a poncho for sudden rain. Keep food, drinks and bags in the lockers before entering the forest walkways. If an orangutan crosses the boardwalk, give it space and follow staff instructions. Check photography rules in advance if you plan to bring a long lens.',
         ],
       },
