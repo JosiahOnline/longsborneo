@@ -69,8 +69,8 @@ module.exports = [
   },
   {
     slug: 'bornean-sun-bear-conservation-centre',
-    title: 'Bornean Sun Bear Conservation Centre Visitor Guide',
-    description: 'Learn how to visit the Bornean Sun Bear Conservation Centre in Sepilok, what to look for from the viewing platforms and how to pair it with orangutans.',
+    title: 'Discovering the World’s Smallest Bear',
+    description: 'Meet the Bornean sun bear, try the Discovery Trail, and plan a visit to the Bornean Sun Bear Conservation Centre in Sepilok.',
     summary: 'The Bornean Sun Bear Conservation Centre in Sepilok, near Sandakan, rescues and cares for sun bears. From raised viewing platforms, look into the forest enclosures for the world’s smallest bear species and ask centre staff about its diet, behaviour and rehabilitation.',
     image: 'ai-lb10-sun-bear.webp',
     imageAlt: 'AI illustration of a sun bear with a light chest marking on a rainforest log',

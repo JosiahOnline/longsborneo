@@ -2,6 +2,7 @@ const fs=require('fs');
 const crypto=require('crypto');
 const guides=require('./guides.cjs');
 const sepilok=require('./sepilok-journey.cjs');
+const sunBearGuide=require('./sun-bear-field-guide.cjs');
 const asset=path=>'/'+path+'?v='+crypto.createHash('sha256').update(fs.readFileSync('dist/'+path)).digest('hex').slice(0,12);
 global.window={};require('./dist/content.js');require('./dist/packages.js');require('./dist/booking-info.js');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -133,7 +134,10 @@ function tourFallback(t){
   return `<main id="main" class="container static-content">
     <h1>${esc(d.title)}</h1><p>${esc(d.summary)}</p>
     <p>${esc(t.code)} · ${esc(t.location)} · ${esc(duration)}</p>
-    ${rate && !rate.demo?`<p>${rate.from?'From ':''}RM ${rate.amount.toLocaleString('en-MY')} per person</p>`:''}
+    ${rate?.variants?.length
+      ? rate.variants.map(({id,amount})=>`<p>${id==='dorm'?'Dormitory':'Deluxe room'} · RM ${amount.toLocaleString('en-MY')} per person</p>`).join('')
+      : rate?.amount===null ? '<p>Price: -</p>'
+      : Number.isFinite(rate?.amount) && !rate.demo ? `<p>${rate.from?'From ':''}RM ${rate.amount.toLocaleString('en-MY')} per person</p>` : ''}
     <section><h2>Tour itinerary</h2>
       ${d.itinerary.map(([name,description],i)=>`<h3>${d.itinerary.length>1?`Day ${i+1} · `:''}${esc(name)}</h3><p>${esc(description)}</p>`).join('')}
     </section>
@@ -183,7 +187,7 @@ function guideHub(){
   return `<main id="main" class="container guide-hub">
     <header><h1>${esc(guideIndex.title)}</h1><p>${esc(guideIndex.description)}</p></header>
     <div class="guide-card-grid">${guides.map(g=>`<article class="guide-card">
-      <img src="/assets/${esc(g.image)}" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="${g.slug===sunBearGuide.slug ? guidePath(g)+sunBearGuide.hero : '/assets/'+esc(g.image)}" alt="" width="1536" height="1024" loading="lazy" decoding="async">
       <div><h2>${link(g.title,guidePath(g))}</h2><p>${esc(g.description)}</p></div>
     </article>`).join('')}</div>
   </main>`;
@@ -236,6 +240,22 @@ for(const tour of tours){
 writePage(guideIndex.path,guidePage(guideIndex,guideHub(),[breadcrumbs([guideIndex.title,guideIndex.path])]));
 for(const g of guides){
   const path=guidePath(g);
+  if(g.slug===sunBearGuide.slug){
+    const shared='guides/'+sepilok.slug+'/';
+    const folder=path.slice(1);
+    const sunBearPage=sunBearGuide.render({
+      esc,
+      robots:indexable?'index,follow,max-image-preview:large':'noindex,follow',
+      canonical:absolute(path),
+      heroUrl:absolute(path+sunBearGuide.hero),
+      sharedStyle:asset(shared+'style.css'),
+      style:asset(folder+'style.css'),
+      script:asset(shared+'guide.js'),
+      parallaxScript:asset(folder+'bear-parallax.js'),
+    });
+    writePage(path,fieldGuideEnquiry(sunBearPage));
+    continue;
+  }
   const journey=g.slug===sepilok.slug;
   const articlePath=journey?'/customers/followup/':path;
   const image=journey?sepilok.image:g.image;

@@ -85,16 +85,16 @@ for (const tour of tours) {
 }
 window.TOURS=tours;
 window.SITE_CONFIG.packagePrices={
- 'lb01-sandakan-heritage':{amount:400,unit:'person',from:false},
- 'lb02-sepilok-sunbear':{amount:422,unit:'person',from:false},
- 'lb03-sepilok-sunbear-labuk-bay':{amount:583,unit:'person',from:false},
- 'lb04-sepilok-sunbear-rdc-labuk-bay':{amount:690,unit:'person',from:false},
- 'lb05-fireflies-mangroves':{amount:288,unit:'person',from:false},
- 'lb06-kinabatangan-daytrip':{amount:480,unit:'person',from:false},
- 'lb07-selingan-turtle-island':{amount:1350,unit:'person',from:false},
- 'lb08-kinabatangan-2d1n':{amount:579,unit:'person',from:true,variants:[{id:'dorm',amount:579},{id:'deluxe',amount:770}]},
- 'lb09-kinabatangan-3d2n':{amount:729,unit:'person',from:true,variants:[{id:'dorm',amount:729},{id:'deluxe',amount:940}]},
- 'lb10-sepilok-kinabatangan-2d1n':{amount:1050,unit:'person',from:true,variants:[{id:'dorm',amount:1050},{id:'deluxe',amount:1200}]},
- 'lb11-sepilok-kinabatangan-3d2n':{amount:1180,unit:'person',from:true,variants:[{id:'dorm',amount:1180},{id:'deluxe',amount:1400}]}
+ 'lb01-sandakan-heritage':{amount:415,unit:'person',from:false},
+ 'lb02-sepilok-sunbear':{amount:460,unit:'person',from:false},
+ 'lb03-sepilok-sunbear-labuk-bay':{amount:593,unit:'person',from:false},
+ 'lb04-sepilok-sunbear-rdc-labuk-bay':{amount:730,unit:'person',from:false},
+ 'lb05-fireflies-mangroves':{amount:310,unit:'person',from:false},
+ 'lb06-kinabatangan-daytrip':{amount:null,unit:'person',from:false},
+ 'lb07-selingan-turtle-island':{amount:1470,unit:'person',from:false},
+ 'lb08-kinabatangan-2d1n':{amount:640,unit:'person',from:true,variants:[{id:'dorm',amount:640},{id:'deluxe',amount:840}]},
+ 'lb09-kinabatangan-3d2n':{amount:790,unit:'person',from:true,variants:[{id:'dorm',amount:790},{id:'deluxe',amount:990}]},
+ 'lb10-sepilok-kinabatangan-2d1n':{amount:1150,unit:'person',from:true,variants:[{id:'dorm',amount:1150},{id:'deluxe',amount:1350}]},
+ 'lb11-sepilok-kinabatangan-3d2n':{amount:1300,unit:'person',from:true,variants:[{id:'dorm',amount:1300},{id:'deluxe',amount:1500}]}
 };
 })();

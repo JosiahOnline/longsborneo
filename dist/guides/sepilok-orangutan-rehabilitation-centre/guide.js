@@ -71,55 +71,58 @@ discoveries.forEach((card,i)=>{
   })
 })
 get('#restart').addEventListener('click',()=>{step=0;answers=[];showStep()})
-const scene=get('.scene'), hero=get('.hero'), forest=get('.boardwalk'), rail=get('.rail')
-const adult=get('.adult'), young=get('.young')
-const clamp = value => Math.max(0,Math.min(1,value))
-// Points along the top of the left handrail, measured in the 800 × 450 painting.
-const path=[[182,370],[218,349],[254,331],[301,312],[345,300],[395,288],[449,276],[478,267],[486,262]]
-function railY(x){
-  const i=path.findIndex(point=>point[0]>=x)
-  if(i<=0)return path[0][1]
-  const [a,b]=path[i-1], [c,d]=path[i]
-  return b+(d-b)*(x-a)/(c-a)
+const forest=get('.boardwalk')
+if(forest){
+ const scene=get('.scene'), hero=get('.hero'), rail=get('.rail')
+ const adult=get('.adult'), young=get('.young')
+ const clamp = value => Math.max(0,Math.min(1,value))
+ // Points along the top of the left handrail, measured in the 800 × 450 painting.
+ const path=[[182,370],[218,349],[254,331],[301,312],[345,300],[395,288],[449,276],[478,267],[486,262]]
+ function railY(x){
+   const i=path.findIndex(point=>point[0]>=x)
+   if(i<=0)return path[0][1]
+   const [a,b]=path[i-1], [c,d]=path[i]
+   return b+(d-b)*(x-a)/(c-a)
+ }
+ function placeWalker(el,x,size,cycle){
+   const phase=Math.floor(cycle*8)%8, frame=phase%4
+   const flip=phase>=4?-1:1
+   const hand=[.36,.33,.35,.41][frame]
+   const h=size*(1+.012*Math.cos(cycle*4*Math.PI))
+   const w=h/2
+   el.style.backgroundPosition=(frame*100/3)+'% 0'
+   el.style.transform='translate('+(x-flip*w*hand)+'px,'+(railY(x)-h*.96)+'px) scale('+(flip*w/100)+','+h/200+')'
+ }
+ let scheduled=false,t=0
+ function move(){
+   scheduled=false
+   const h=scene.offsetHeight,w=scene.offsetWidth
+   const distance=hero.offsetHeight-h
+   const walk=Math.min(630,Math.max(420,h*.66))
+   const opening=Math.max(1,distance-walk-36)
+   const p=reduced.matches?0:clamp(scrollY/opening)
+   scene.style.setProperty('--p',p)
+   forest.classList.toggle('in-view',p>=.91)
+   if(p<.7){t=0;return}
+   const target=clamp((scrollY-opening)/walk)
+   if(Math.abs(target-t)<.001 || scrollY>distance+h*.35 || scrollY<=opening)t=target
+   else{t+=(target-t)*.18;schedule()}
+   const scale=Math.max(w/800,h/450)*(1+.035*t)
+   const view=w/scale
+   const depth=t*(.52+.48*t)
+   const x=432-244*depth
+   const gap=Math.min(52+112*depth,view*.51)
+   const center=Math.max(view/2,Math.min(800-view/2,x+gap*.46))
+   const left=Math.max(w-800*scale,Math.min(0,w/2-center*scale))
+   const top=(h-450*scale)*.74
+   rail.style.transform='translate('+left+'px,'+top+'px) scale('+scale+')'
+   const size=Math.min(56+164*depth,view*1.26,h/scale*.62)
+   placeWalker(young,x+gap,size*.53,t*3.24+.16)
+   placeWalker(adult,x,size,t*2.04)
+ }
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(move)}}
+ addEventListener('scroll',schedule,{passive:true})
+ addEventListener('resize',schedule)
+ reduced.addEventListener('change',schedule)
+ move()
 }
-function placeWalker(el,x,size,cycle){
-  const phase=Math.floor(cycle*8)%8, frame=phase%4
-  const flip=phase>=4?-1:1
-  const hand=[.36,.33,.35,.41][frame]
-  const h=size*(1+.012*Math.cos(cycle*4*Math.PI))
-  const w=h/2
-  el.style.backgroundPosition=(frame*100/3)+'% 0'
-  el.style.transform='translate('+(x-flip*w*hand)+'px,'+(railY(x)-h*.96)+'px) scale('+(flip*w/100)+','+h/200+')'
-}
-let scheduled=false,t=0
-function move(){
-  scheduled=false
-  const h=scene.offsetHeight,w=scene.offsetWidth
-  const distance=hero.offsetHeight-h
-  const walk=Math.min(630,Math.max(420,h*.66))
-  const opening=Math.max(1,distance-walk-36)
-  const p=reduced.matches?0:clamp(scrollY/opening)
-  scene.style.setProperty('--p',p)
-  forest.classList.toggle('in-view',p>=.91)
-  if(p<.7){t=0;return}
-  const target=clamp((scrollY-opening)/walk)
-  if(Math.abs(target-t)<.001 || scrollY>distance+h*.35 || scrollY<=opening)t=target
-  else{t+=(target-t)*.18;schedule()}
-  const scale=Math.max(w/800,h/450)*(1+.035*t)
-  const view=w/scale
-  const depth=t*(.52+.48*t)
-  const x=432-244*depth
-  const gap=Math.min(52+112*depth,view*.51)
-  const center=Math.max(view/2,Math.min(800-view/2,x+gap*.46))
-  const left=Math.max(w-800*scale,Math.min(0,w/2-center*scale))
-  const top=(h-450*scale)*.74
-  rail.style.transform='translate('+left+'px,'+top+'px) scale('+scale+')'
-  const size=Math.min(56+164*depth,view*1.26,h/scale*.62)
-  placeWalker(young,x+gap,size*.53,t*3.24+.16)
-  placeWalker(adult,x,size,t*2.04)
-}
-function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(move)}}
-addEventListener('scroll',schedule,{passive:true})
-addEventListener('resize',schedule)
-reduced.addEventListener('change',schedule)
-move()
