@@ -1,0 +1,347 @@
+{
+  "title": "Discovering the World’s Smallest Bear | Longs Borneo",
+  "description": "Meet the Bornean sun bear, try the Discovery Trail, and plan a visit to the Bornean Sun Bear Conservation Centre in Sepilok.",
+  "seo": {
+    "title": "Bornean Sun Bear Conservation Centre Visitor Guide",
+    "description": "Plan your visit to the Bornean Sun Bear Conservation Centre in Sepilok, Sabah. Check opening hours and learn how to watch rescued sun bears forage from the viewing platforms.",
+    "image": "art/hero.webp"
+  },
+  "indexImage": "art/hero.webp",
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Discovering the World’s Smallest Bear",
+    "description": "Meet the Bornean sun bear, try the Discovery Trail, and plan a visit to the Bornean Sun Bear Conservation Centre in Sepilok.",
+    "author": {
+      "@type": "Organization",
+      "name": "Longs Borneo Travel & Tour"
+    },
+    "citation": [
+      "https://www.bsbcc.org.my/visit-us",
+      "https://www.bsbcc.org.my/sun-bear-facts",
+      "https://www.bsbcc.org.my/our-work",
+      "https://www.bsbcc.org.my/our-journey",
+      "https://globalbearconservation.org/Species/species_cls/11"
+    ],
+    "inLanguage": "en"
+  },
+  "preloadImages": [],
+  "style": "style.css",
+  "script": "bear-parallax.js",
+  "bodyClass": "sun-bear-guide",
+  "desktopToursLabel": "Explore tours",
+  "story": {
+    "label": "The conservation centre",
+    "title": "A Small Bear with a <em>Big Story</em>",
+    "body": "At the Bornean Sun Bear Conservation Centre in Sepilok, Sandakan, Sabah, a raised walkway leads into the rainforest. Founded by wildlife biologist Wong Siew Te in 2008 and opened to visitors in 2014, the centre rescues and rehabilitates sun bears and helps protect them through research and education.",
+    "image": {
+      "src": "art/visitor-platform.webp",
+      "width": "1440",
+      "height": "960",
+      "loading": "lazy",
+      "decoding": "async",
+      "alt": "Illustration of visitors on a raised platform watching a sun bear in the forest below"
+    },
+    "caption": "An illustrated view of the centre’s visitor platform",
+    "figureClass": "bear-plate",
+    "columns": [
+      {
+        "title": "Meet the World’s Smallest Bear",
+        "body": "A sun bear can vanish into the shade even when it is close by. Look for a compact body, sleek black fur, rounded ears and a pale muzzle. Wild sun bears are usually solitary and seldom seen, which makes a glimpse here feel especially rewarding."
+      },
+      {
+        "title": "A Life Among the Trees",
+        "body": "In Borneo’s lowland rainforest, sun bears climb out along slender branches to reach ripe fruit. They also search the forest floor for insects. By eating termites and churning the soil as they dig, these small bears help keep the forest healthy."
+      },
+      {
+        "title": "A Journey Back to the Wild",
+        "body": "Forest clearing can take away the habitat a sun bear depends on. Poaching and the illegal pet trade put bears at risk too. At the centre, each new arrival starts with a veterinary check. Keepers support its recovery and assess when a return to the wild is possible."
+      }
+    ],
+    "headingId": "conservation-story-title"
+  },
+  "trail": {
+    "subtitle": "Secrets of the Sun Bear",
+    "body": "Follow five clues, from a golden chest patch to a trail of seeds. Each reveals something you can look for or ask about from the viewing platform.",
+    "portrait": {
+      "src": "art/portrait.webp",
+      "loading": "lazy",
+      "decoding": "async",
+      "alt": "Illustrated portrait of a sun bear with rounded ears and a pale chest patch"
+    },
+    "exploreLabel": "Explore",
+    "fieldNoteTitle": "Field note",
+    "fieldNoteImage": {
+      "src": "art/field-note.webp",
+      "alt": "",
+      "width": "50",
+      "height": "50",
+      "loading": "lazy",
+      "decoding": "async"
+    },
+    "scorecard": {
+      "src": "art/scorecard.webp",
+      "alt": "Gold woodland medallion with a sun bear framed by rainforest leaves",
+      "loading": "lazy",
+      "decoding": "async"
+    },
+    "closingNote": "Take your discoveries with you onto the forest walkway.",
+    "continueLabel": "Continue reading",
+    "nextLabel": "Next Discovery",
+    "scoreLabel": "Reveal My Discovery Score",
+    "hint": "Choose an answer to unlock the next discovery.",
+    "cards": [
+      {
+        "theme": "Identity",
+        "title": "A patch like sunrise",
+        "question": "What gives the sun bear its name?",
+        "choices": [
+          "Its pale chest patch",
+          "Its golden claws",
+          "Its habit of sleeping in sunlight"
+        ],
+        "answer": 0,
+        "answerLabel": "Its pale chest patch",
+        "explanation": "The cream or gold patch can look like a rising sun. Its shape varies from bear to bear.",
+        "fieldNote": "If a bear lifts its head or stands against a trunk, look for the pale mark on its chest. Can you make out its shape?"
+      },
+      {
+        "theme": "Feeding",
+        "title": "Into the hollow",
+        "question": "What helps a sun bear reach honey inside a hollow?",
+        "choices": [
+          "A broad nose",
+          "A long tongue",
+          "A thick coat"
+        ],
+        "answer": 1,
+        "answerLabel": "A long tongue",
+        "explanation": "A long tongue reaches into tight spaces for honey and small insects. Strong claws help pry open rotten wood.",
+        "fieldNote": "Scan the fallen logs for a bear sniffing at a crack or pulling at rotting wood. A log can hide a meal of insects."
+      },
+      {
+        "theme": "Life in the canopy",
+        "title": "A bed above ground",
+        "question": "Where might a sun bear build a resting nest?",
+        "choices": [
+          "Under a riverbank",
+          "In an open field",
+          "In a tree"
+        ],
+        "answer": 2,
+        "answerLabel": "In a tree",
+        "explanation": "Sun bears can build resting nests in trees. Their curved claws help them climb.",
+        "fieldNote": "Follow the trunk up to the larger branches. A bear resting in a fork can be easy to miss in the shade."
+      },
+      {
+        "theme": "Forest ecology",
+        "title": "A forest gardener",
+        "question": "How can a fruit-eating sun bear help the forest?",
+        "choices": [
+          "By carrying seeds to new places",
+          "By keeping fruit from ripening",
+          "By drying the forest soil"
+        ],
+        "answer": 0,
+        "answerLabel": "By carrying seeds to new places",
+        "explanation": "As bears move through the forest, they can spread seeds away from the trees that produced them.",
+        "fieldNote": "Ask the platform staff which forest fruits the bears eat. You may recognise a fruit as you walk back beneath the canopy."
+      },
+      {
+        "theme": "Conservation",
+        "title": "The right home for each bear",
+        "question": "What happens when a rescued bear cannot safely return to the wild?",
+        "choices": [
+          "It is released with the next group",
+          "The centre can provide long-term care",
+          "It is sent to a new forest right away"
+        ],
+        "answer": 1,
+        "answerLabel": "The centre can provide long-term care",
+        "explanation": "Release depends on the individual bear. The centre provides ongoing care for bears that cannot return to the wild.",
+        "fieldNote": "Ask the staff about one of the bears you see. Learning its rescue story gives you a glimpse of the care each bear needs."
+      }
+    ]
+  },
+  "visit": {
+    "title": "What to Expect at <em>Bornean Sun Bear Conservation Centre</em>",
+    "body": "Take your time at the rail. A bear may be nosing through leaf litter, climbing into the canopy or resting out of sight. What you see depends on where the bears choose to spend their time.",
+    "items": [
+      {
+        "image": {
+          "src": "art/rescue.webp",
+          "alt": "Sun bear using its claws to search a fallen log in the rainforest",
+          "loading": "lazy",
+          "decoding": "async"
+        },
+        "title": "Foraging on the forest floor",
+        "body": "Scan the roots and fallen logs for a dark shape among the leaves. A sun bear might pause to sniff the wood or pry it apart in search of insects."
+      },
+      {
+        "image": {
+          "src": "art/canopy-watch.webp",
+          "alt": "Sun bear gripping a rainforest tree trunk as it climbs towards the canopy",
+          "loading": "lazy",
+          "decoding": "async"
+        },
+        "title": "A glimpse in the canopy",
+        "body": "Follow each trunk upwards. You might catch a bear climbing, pausing on a branch or settling into a shady fork."
+      },
+      {
+        "image": {
+          "src": "art/forest-platform.webp",
+          "alt": "Visitor looking into the rainforest through a spotting scope on a raised viewing platform",
+          "loading": "lazy",
+          "decoding": "async"
+        },
+        "title": "A view from the boardwalk",
+        "body": "Look into the forest from the raised walkway and viewing platforms. Ask the staff at the rail who you’re watching and how that bear came to the centre."
+      }
+    ],
+    "note": "The sun bear and orangutan centres share a main entrance gate. Each has its own admission ticket."
+  },
+  "planning": {
+    "title": "Plan <em>Your Visit</em>",
+    "image": {
+      "src": "art/visit-in-rain.webp",
+      "alt": "Rain-damp timber walkway with green railings in the Sepilok rainforest",
+      "loading": "lazy",
+      "decoding": "async"
+    },
+    "times": [
+      {
+        "label": "Opens",
+        "value": "<time datetime=\"09:00\">9:00 am</time>"
+      },
+      {
+        "label": "Closes",
+        "value": "<time datetime=\"15:30\">3:30 pm</time>"
+      }
+    ],
+    "paragraphs": [
+      "The Bornean Sun Bear Conservation Centre opens daily, including public holidays. Give yourself time at the viewing platforms to look for bears from the forest floor to the canopy.",
+      "Keepers vary feeding times and locations to encourage the bears to forage. Ask the staff on the platform where bears have been seen that day.",
+      "Pack a light raincoat for showers and bring binoculars to scan the branches. The centre lists its facilities as wheelchair accessible."
+    ],
+    "headingId": "sun-bear-visit-title"
+  },
+  "etiquette": {
+    "title": "Responsible <em>Wildlife Watching</em>",
+    "items": [
+      {
+        "title": "Give wildlife room",
+        "body": "Use binoculars or a spotting scope for a closer look. Keep your distance from free-roaming animals.",
+        "image": {
+          "src": "art/watching-1.webp",
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      },
+      {
+        "title": "Watch quietly",
+        "body": "Speak softly at the viewing rail. Let the bears go about their day without calling to them.",
+        "image": {
+          "src": "art/watching-2.webp",
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      },
+      {
+        "title": "Leave food behind",
+        "body": "Leave food and other drinks at the ticket counter. Only drinking water is allowed on the platforms. Leave feeding to the keepers.",
+        "image": {
+          "src": "art/watching-3.webp",
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      },
+      {
+        "title": "Use the visitor route",
+        "body": "Stay on the marked walkways and viewing platforms. Follow posted signs and staff directions.",
+        "image": {
+          "src": "art/watching-4.webp",
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      },
+      {
+        "title": "Dress for the boardwalk",
+        "body": "Wear comfortable clothes and closed-toe shoes with good grip, especially after rain.",
+        "image": {
+          "src": "art/watching-5.webp",
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      },
+      {
+        "title": "Leave no trace",
+        "body": "Keep wrappers and other litter with you until you reach a bin. Leave the forest as you found it.",
+        "image": {
+          "src": "art/watching-6.webp",
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "href": "https://www.bsbcc.org.my/visit-us",
+        "label": "Bornean Sun Bear Conservation Centre visitor information"
+      },
+      {
+        "href": "https://www.bsbcc.org.my/sun-bear-facts",
+        "label": "Sun bear facts"
+      },
+      {
+        "href": "https://www.bsbcc.org.my/our-work",
+        "label": "The centre’s rehabilitation work"
+      },
+      {
+        "href": "https://www.bsbcc.org.my/our-journey",
+        "label": "How the centre began"
+      },
+      {
+        "href": "https://globalbearconservation.org/Species/species_cls/11",
+        "label": "IUCN Bear Specialist Group species profile"
+      }
+    ],
+    "note": "The walkway illustrations are artistic interpretations of the centre’s setting.",
+    "headingId": "sun-bear-etiquette-title"
+  },
+  "closing": {
+    "id": null,
+    "image": {
+      "src": "art/hero.webp",
+      "loading": "lazy",
+      "decoding": "async",
+      "alt": ""
+    },
+    "label": "Bornean Sun Bear Conservation Centre",
+    "title": "See Sun Bears <em>in the Forest</em>",
+    "body": "Start at the centre’s viewing platform, then cross over to the Sepilok Orangutan Rehabilitation Centre to discover more of Borneo’s wildlife.",
+    "link": {
+      "href": "/tours/lb02-sepilok-sunbear/",
+      "label": "Explore the sun bear and orangutan tour"
+    }
+  },
+  "related": {
+    "image": {
+      "loading": "lazy",
+      "decoding": "async",
+      "src": "/guides/sepilok-orangutan-rehabilitation-centre/art/portrait.webp",
+      "alt": "Illustrated portrait of a Bornean orangutan"
+    },
+    "title": "Discover Orangutan Sepilok",
+    "link": {
+      "href": "/guides/sepilok-orangutan-rehabilitation-centre/",
+      "label": "Read the orangutan field guide"
+    },
+    "headingId": "orangutan-guide-title"
+  }
+}

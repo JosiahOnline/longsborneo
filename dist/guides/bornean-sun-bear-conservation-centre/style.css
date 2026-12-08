@@ -20,7 +20,6 @@
 .sun-bear-guide .back p:last-of-type {max-width:58ch}
 .sun-bear-guide .visitor-admission {margin-top:1.5rem}
 .sun-bear-guide .continue img {aspect-ratio:1;object-fit:cover}
-
 @media(max-width:640px) {
   .sun-bear-guide .scene {height:max(650px, 100svh)}
   .sun-bear-guide .cover {width:88%;max-width:460px}
@@ -32,9 +31,12 @@
 /* Keep the opening illustration as the fallback before the forest layers load. */
 .sun-bear-guide :is(.bear-walk,.bear-foliage) {display:none}
 .sun-bear-guide .caption {max-width:78%;line-height:1.45}
-.sun-bear-guide .bear-parallax {height:calc(100svh + clamp(960px, 155svh, 1500px))}
-.sun-bear-guide .bear-parallax .scene {position:sticky;top:0;height:100svh;min-height:0}
-.sun-bear-guide .bear-parallax .bear-hero-image {transform:translateY(var(--bear-opening-lift, 0px)) scale(1.045)}
+/* Reserve the scroll scene before the animation artwork finishes loading. */
+@media (min-height: 500px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .sun-bear-guide [data-bear-hero] {height:calc(100svh + clamp(960px, 155svh, 1500px))}
+  .sun-bear-guide [data-bear-hero] .scene {position:sticky;top:0;height:100svh;min-height:0}
+  .sun-bear-guide [data-bear-hero] .bear-hero-image {transform:translateY(var(--bear-opening-lift, 0px)) scale(1.045)}
+}
 .sun-bear-guide .bear-parallax .bear-walk {
   display:block;
   position:absolute;

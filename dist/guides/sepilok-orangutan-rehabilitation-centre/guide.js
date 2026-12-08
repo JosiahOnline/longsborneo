@@ -1,3 +1,53 @@
+const fieldHeader = document.querySelector('.field-guide-header')
+if (fieldHeader) {
+  const menu = fieldHeader.querySelector('.field-guide-menu')
+  let previousScroll = Math.max(0, scrollY)
+  let pending = false
+
+  fieldHeader.classList.toggle('is-scrolled', previousScroll > 8)
+  fieldHeader.classList.add('is-scroll-nav')
+  const updateHeader = () => {
+    pending = false
+    const currentScroll = Math.max(0, scrollY)
+    fieldHeader.classList.toggle('is-scrolled', currentScroll > 8)
+    if (currentScroll <= 8) {
+      fieldHeader.classList.remove('is-hidden')
+    } else {
+      if (Math.abs(currentScroll - previousScroll) < 6) return
+      const scrollingDown = currentScroll > previousScroll
+      if (scrollingDown && menu) menu.open = false
+      fieldHeader.classList.toggle('is-hidden', scrollingDown)
+    }
+    previousScroll = currentScroll
+  }
+  window.addEventListener('scroll', () => {
+    if (pending) return
+    pending = true
+    requestAnimationFrame(updateHeader)
+  }, {passive:true})
+}
+
+const fieldMenu = document.querySelector('.field-guide-menu')
+if (fieldMenu) {
+  const closeOutside = event => {
+    if (fieldMenu.open && !fieldMenu.contains(event.target)) fieldMenu.open = false
+  }
+  document.addEventListener('click', closeOutside)
+  document.addEventListener('focusin', closeOutside)
+  fieldMenu.querySelector('nav').addEventListener('click', event => {
+    if (event.target.closest('a')) fieldMenu.open = false
+  })
+  fieldMenu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && fieldMenu.open) {
+      fieldMenu.open = false
+      fieldMenu.querySelector('summary').focus()
+    }
+  })
+  matchMedia('(max-width: 1024px)').addEventListener('change', () => {
+    fieldMenu.open = false
+  })
+}
+
 const get = selector => document.querySelector(selector)
 const discoveries = [...document.querySelectorAll('.discovery')]
 const trail = get('#discoveries')

@@ -1,0 +1,320 @@
+{
+  "title": "Discover Orangutan Sepilok",
+  "description": "Enter the canopy of Sepilok with Longs Borneo. Discover five orangutan secrets, explore the rehabilitation centre and plan a thoughtful wildlife visit.",
+  "seo": {
+    "title": "Sepilok Orangutan Rehabilitation Centre Visitor Guide",
+    "description": "Plan your visit to the Sepilok Orangutan Rehabilitation Centre in Sabah. Learn about feeding times, the outdoor nursery and responsible wildlife watching.",
+    "image": "art/closing-orangutans.webp"
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Discover Orangutan Sepilok",
+    "articleSection": "Wildlife Guides",
+    "author": {
+      "@type": "Organization",
+      "name": "Longs Borneo Travel & Tour"
+    },
+    "inLanguage": "en"
+  },
+  "preloadImages": [
+    "art/canopy.webp",
+    "art/family.webp"
+  ],
+  "desktopToursLabel": "Explore tours →",
+  "story": {
+    "label": "The rehabilitation centre",
+    "title": "A Second Chance <em>at Life</em>",
+    "body": "Near Sandakan in Sabah, a wooden boardwalk leads into the Kabili-Sepilok Forest Reserve. Since 1964, the Sepilok Orang Utan Rehabilitation Centre has helped rescued and orphaned orangutans learn to live in this forest.",
+    "image": {
+      "src": "art/sepilok-viewing-gallery.webp",
+      "alt": "A child points from the crowded viewing gallery as two young orangutans swing on ropes and three eat fruit on the platforms outside.",
+      "loading": "lazy"
+    },
+    "caption": null,
+    "figureClass": null,
+    "columns": [
+      {
+        "title": "Meet the People of the Forest",
+        "body": "Look up before you look ahead. A bend in a branch can give away one of Borneo’s great apes long before its copper-coloured coat comes into view. Its Malay name speaks of a close connection to this habitat."
+      },
+      {
+        "title": "Life in the Rainforest",
+        "body": "Long arms reach across gaps in the canopy. A hand tests a branch before it takes the animal’s weight. Finding ripe fruit, choosing a safe place to sleep and moving through the treetops all take practice."
+      },
+      {
+        "title": "The Story of Rehabilitation",
+        "body": "A youngster separated from its mother can lose its first teacher. At Sepilok, care, climbing practice and time among other orangutans help it develop the skills for a more independent life."
+      }
+    ]
+  },
+  "trail": {
+    "subtitle": "Secrets of the Orangutan",
+    "body": "How much do you really know about Borneo's people of the forest? Uncover five fascinating secrets and discover what to look out for on your own rainforest adventure.",
+    "portrait": {
+      "src": "art/portrait.webp",
+      "alt": "An illustrated orangutan portrait with amber eyes and richly detailed auburn fur",
+      "loading": "lazy"
+    },
+    "exploreLabel": "Explore <b>→</b>",
+    "fieldNoteTitle": "Look out for this in Sepilok",
+    "fieldNoteImage": {
+      "loading": "lazy",
+      "src": "art/watching-1.webp",
+      "alt": "",
+      "width": "50",
+      "height": "50"
+    },
+    "scorecard": {
+      "src": "art/scorecard.webp",
+      "loading": "lazy",
+      "alt": "A gold-framed rainforest medallion with a mother orangutan, her young and a sun bear on a branch"
+    },
+    "closingNote": "Your adventure doesn't end here. The rainforest is waiting.",
+    "continueLabel": "Continue reading ↓",
+    "nextLabel": "Next Discovery →",
+    "scoreLabel": "Reveal My Discovery Score →",
+    "hint": "Choose an answer to unlock your next discovery.",
+    "cards": [
+      {
+        "theme": "Human connection",
+        "title": "More Like Us Than You Think",
+        "question": "Approximately how much DNA do humans share with orangutans?",
+        "choices": [
+          "75%",
+          "85%",
+          "97%"
+        ],
+        "answer": 2,
+        "answerLabel": "Approximately 97%.",
+        "explanation": "Orangutans are among our closest living relatives. They can use tools, solve problems and learn from others, demonstrating remarkable intelligence.",
+        "fieldNote": "Watch how orangutans use their hands to grasp branches, hold food and explore their surroundings. Notice their careful movements and problem-solving behaviours."
+      },
+      {
+        "theme": "Identity and culture",
+        "title": "The People of the Forest",
+        "question": "What does the word orangutan actually mean?",
+        "choices": [
+          "King of the jungle",
+          "Person of the forest",
+          "Red-haired monkey"
+        ],
+        "answer": 1,
+        "answerLabel": "Person of the forest.",
+        "explanation": "The name comes from two Malay words: orang, meaning person, and hutan, meaning forest.",
+        "fieldNote": "Notice their long arms, grasping hands and natural movements through the trees. Remember that orangutans are great apes, not monkeys."
+      },
+      {
+        "theme": "Family and survival",
+        "title": "A Childhood Among the Trees",
+        "question": "How many years do you think a young orangutan spends learning from its mother?",
+        "choices": [
+          "Up to eight years",
+          "Around two years",
+          "Around four years"
+        ],
+        "answer": 0,
+        "answerLabel": "Up to eight years.",
+        "explanation": "Young orangutans spend years learning from their mothers, developing essential skills such as finding food, climbing trees and building sleeping nests.",
+        "fieldNote": "If you spot a mother and her young, observe how the youngster follows her movements, explores its surroundings and learns to navigate the rainforest canopy."
+      },
+      {
+        "theme": "Intelligence and behaviour",
+        "title": "The Rainforest Architect",
+        "question": "Where do orangutans usually sleep at night?",
+        "choices": [
+          "Inside caves",
+          "On the forest floor",
+          "In nests built in trees"
+        ],
+        "answer": 2,
+        "answerLabel": "In their own treetop nests.",
+        "explanation": "Orangutans bend and weave branches together, adding leaves to create comfortable sleeping nests. They often construct a fresh nest each night.",
+        "fieldNote": "Look upwards into the rainforest canopy. A dense collection of branches and leaves in a tree fork may be an orangutan nest. Ask your guide to help you identify it."
+      },
+      {
+        "theme": "Conservation",
+        "title": "The Beautiful Meaning of Goodbye",
+        "question": "Why might it be good news when orangutans do not appear during feeding time at Sepilok?",
+        "choices": [
+          "They may be finding their own food",
+          "They do not need food every day",
+          "All orangutans have left the reserve"
+        ],
+        "answer": 0,
+        "answerLabel": "They may be finding their own food.",
+        "explanation": "Orangutans that find sufficient food independently may no longer need to visit the supplementary feeding platform. Independence is an important goal of rehabilitation.",
+        "fieldNote": "If the feeding platform is quiet, listen to the forest and observe the canopy. Remember that the animals' welfare and independence matter more than guaranteed sightings."
+      }
+    ]
+  },
+  "visit": {
+    "title": "What to Expect at <em>Sepilok Orangutan Rehabilitation Centre</em>",
+    "body": "The forest sets the pace. Wildlife sightings are never guaranteed, and a quiet feeding platform may mean the orangutans have found fruit for themselves.",
+    "items": [
+      {
+        "image": {
+          "src": "art/feeding.webp",
+          "loading": "lazy",
+          "alt": "Supplementary feeding platform set among forest trees"
+        },
+        "title": "The feeding platform",
+        "body": "Scan the branches beyond the platform. An orangutan may approach for supplementary food, pause overhead or pass straight through."
+      },
+      {
+        "image": {
+          "src": "art/nursery.webp",
+          "loading": "lazy",
+          "alt": "Young orangutans practising climbing"
+        },
+        "title": "The outdoor nursery",
+        "body": "From the designated glass viewing area, watch for youngsters testing a grip, balancing or playing together as their confidence grows."
+      },
+      {
+        "image": {
+          "src": "art/boardwalk.webp",
+          "loading": "lazy",
+          "alt": "A walk beneath the canopy"
+        },
+        "title": "A walk through the rainforest",
+        "body": "Slow down on the boardwalk. Listen for insects and birds, then look up for woven leaves in the fork of a tree."
+      }
+    ],
+    "note": null
+  },
+  "planning": {
+    "title": "Best Time <em>to Visit</em>",
+    "image": {
+      "loading": "lazy",
+      "src": "art/rain.webp",
+      "alt": "Rain passing over a tropical forest in Sabah"
+    },
+    "times": [
+      {
+        "label": "MORNING FEED",
+        "value": "10:00 am"
+      },
+      {
+        "label": "AFTERNOON FEED",
+        "value": "3:00 pm"
+      }
+    ],
+    "paragraphs": [
+      "Arrive at least 30 minutes before a feeding session. The morning gives you time to see the nursery before the platform. Confirm the day’s arrangements with centre staff.",
+      "Rain is possible year-round. Eastern Sabah often sees heavier rain during the November–March northeast monsoon. Wear breathable clothing and grippy walking shoes, and carry a light raincoat.",
+      "Bring binoculars for canopy watching. Drink water before entering, and leave bags, food and drinks in the lockers as directed."
+    ]
+  },
+  "etiquette": {
+    "title": "Responsible <em>Wildlife Watching</em>",
+    "items": [
+      {
+        "title": "Keep your distance",
+        "body": "Give orangutans at least 10 metres of space. Follow staff directions if one approaches.",
+        "image": {
+          "loading": "lazy",
+          "src": "art/watching-1.webp",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Watch quietly",
+        "body": "Speak softly, move slowly and leave the boardwalk clear for wildlife.",
+        "image": {
+          "loading": "lazy",
+          "src": "art/watching-2.webp",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Never touch or feed",
+        "body": "Keep your hands to yourself and leave feeding to the centre’s staff.",
+        "image": {
+          "loading": "lazy",
+          "src": "art/watching-3.webp",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Photograph responsibly",
+        "body": "Switch off the flash. Use a zoom lens and give up a shot if it would mean crowding an animal.",
+        "image": {
+          "loading": "lazy",
+          "src": "art/watching-4.webp",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Protect their health",
+        "body": "Visit when you are well. Human infections can put great apes at risk.",
+        "image": {
+          "loading": "lazy",
+          "src": "art/watching-5.webp",
+          "alt": ""
+        }
+      },
+      {
+        "title": "Leave no trace",
+        "body": "Use the designated paths, take litter away and leave the forest as you found it.",
+        "image": {
+          "loading": "lazy",
+          "src": "art/watching-6.webp",
+          "alt": ""
+        }
+      }
+    ],
+    "sources": [
+      {
+        "href": "https://www.orangutan-appeal.org.uk/about-us/sepilok-orangutan-rehabilitation-centre",
+        "label": "Orangutan Appeal UK · Centre and visitor guidance"
+      },
+      {
+        "href": "https://sabahtourism.com/destination/sepilok-orangutan-rehabilitation-centre/",
+        "label": "Sabah Tourism Board · Sepilok"
+      },
+      {
+        "href": "https://orangutan.org/orangutan-facts/",
+        "label": "Orangutan Foundation International · Orangutan facts"
+      },
+      {
+        "href": "https://www.genome.gov/27543059/2011-release-scientists-publish-orangutan-genome-sequence",
+        "label": "National Human Genome Research Institute · Orangutan genome"
+      },
+      {
+        "href": "https://www.met.gov.my/en/pendidikan/fenomena-cuaca/",
+        "label": "METMalaysia · Weather phenomena"
+      }
+    ],
+    "note": null
+  },
+  "closing": {
+    "id": "adventure",
+    "image": {
+      "loading": "lazy",
+      "src": "art/closing-orangutans.webp",
+      "alt": "A Bornean orangutan mother, her infant and a young orangutan look out from sunlit branches."
+    },
+    "label": "From Discovery to Adventure",
+    "title": "Ready to Experience Sepilok Orang Utan <em>Rehabilitation Centre?</em>",
+    "body": "You've discovered their stories. Now experience the rainforest where those stories unfold. Let Longs Borneo introduce you to the extraordinary wildlife of Sabah.",
+    "link": {
+      "href": "/#journeys",
+      "label": "Explore Our Wildlife Tour Packages <b>→</b>"
+    }
+  },
+  "related": {
+    "image": {
+      "loading": "lazy",
+      "src": "art/sunbear.webp",
+      "width": "508",
+      "height": "508",
+      "alt": "Illustration of a Bornean sun bear"
+    },
+    "title": "Discovering the World's Smallest Bear",
+    "link": {
+      "href": "/guides/bornean-sun-bear-conservation-centre/",
+      "label": "Read the sun bear field guide"
+    },
+    "headingId": "sun-bear-title"
+  }
+}

@@ -2,7 +2,17 @@ const fs=require('fs');
 const crypto=require('crypto');
 const guides=require('./guides.cjs');
 const sepilok=require('./sepilok-journey.cjs');
-const sunBearGuide=require('./sun-bear-field-guide.cjs');
+const wildlife=require('./wildlife-guide.cjs');
+for(const [slug,guide] of wildlife.articles){
+  if(guides.some(item=>item.slug===slug)) continue;
+  if(!guide.indexImage) throw new Error(slug+' needs an indexImage for the wildlife guide listing');
+  guides.push({
+    slug,
+    title:guide.listingTitle||guide.title,
+    description:guide.description,
+    tourSlugs:guide.tourSlugs||[],
+  });
+}
 const asset=path=>'/'+path+'?v='+crypto.createHash('sha256').update(fs.readFileSync('dist/'+path)).digest('hex').slice(0,12);
 global.window={};require('./dist/content.js');require('./dist/packages.js');require('./dist/booking-info.js');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -187,7 +197,7 @@ function guideHub(){
   return `<main id="main" class="container guide-hub">
     <header><h1>${esc(guideIndex.title)}</h1><p>${esc(guideIndex.description)}</p></header>
     <div class="guide-card-grid">${guides.map(g=>`<article class="guide-card">
-      <img src="${g.slug===sunBearGuide.slug ? guidePath(g)+sunBearGuide.hero : '/assets/'+esc(g.image)}" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="${esc(wildlife.articles.get(g.slug)?.indexImage ? new URL(wildlife.articles.get(g.slug).indexImage,absolute(guidePath(g))).pathname : '/assets/'+g.image)}" alt="" width="1536" height="1024" loading="lazy" decoding="async">
       <div><h2>${link(g.title,guidePath(g))}</h2><p>${esc(g.description)}</p></div>
     </article>`).join('')}</div>
   </main>`;
@@ -240,32 +250,20 @@ for(const tour of tours){
 writePage(guideIndex.path,guidePage(guideIndex,guideHub(),[breadcrumbs([guideIndex.title,guideIndex.path])]));
 for(const g of guides){
   const path=guidePath(g);
-  if(g.slug===sunBearGuide.slug){
-    const shared='guides/'+sepilok.slug+'/';
-    const folder=path.slice(1);
-    const sunBearPage=sunBearGuide.render({
-      esc,
+  const journey=g.slug===sepilok.slug;
+  const fieldGuide=wildlife.articles.get(g.slug);
+  if(fieldGuide){
+    const page=wildlife.render(fieldGuide,{
+      esc,asset,
       robots:indexable?'index,follow,max-image-preview:large':'noindex,follow',
       canonical:absolute(path),
-      heroUrl:absolute(path+sunBearGuide.hero),
-      sharedStyle:asset(shared+'style.css'),
-      style:asset(folder+'style.css'),
-      script:asset(shared+'guide.js'),
-      parallaxScript:asset(folder+'bear-parallax.js'),
+      directory:path.slice(1),
     });
-    writePage(path,fieldGuideEnquiry(sunBearPage));
-    continue;
+    writePage(path,fieldGuideEnquiry(page));
+    if(!journey) continue;
   }
-  const journey=g.slug===sepilok.slug;
   const articlePath=journey?'/customers/followup/':path;
   const image=journey?sepilok.image:g.image;
-  if(journey){
-    const robots=indexable?'index,follow,max-image-preview:large':'noindex,follow';
-    const fieldGuide=fs.readFileSync('sepilok-field-guide/index.html','utf8')
-      .replace('<meta name="robots" content="noindex,nofollow">',`<meta name="robots" content="${robots}"><link rel="canonical" href="${esc(absolute(path))}">`)
-      .replace('href="https://www.longsborneotour.com/guides/"','href="/guides/"');
-    writePage(path,fieldGuideEnquiry(fieldGuide));
-  }
   writePage(articlePath,guidePage({...g,path:articlePath,type:'article',image,journey},article(g),[
     breadcrumbs([guideIndex.title,guideIndex.path],[g.title,articlePath]),
     {
