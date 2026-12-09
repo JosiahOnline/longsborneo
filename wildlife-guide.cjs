@@ -36,10 +36,11 @@ function render(article, {esc, robots, canonical, directory, asset}) {
     attr('alt',data.alt ?? '')+attr('width',data.width)+attr('height',data.height)+
     attr('loading',data.loading ?? 'lazy')+attr('decoding',data.decoding)+'>';
   const link = (data, className) => `<a${attr('class',className)}${attr('href',data.href)}>${data.label}</a>`;
-  const navigation = '<a href="#story">The Story</a><a href="#trail">Discovery Trail</a><a href="#visit">Visitor Guide</a>';
+  const navigation = '<a href="#story">The Story</a><a href="#trail">Discovery Trail</a><a href="#visit">Visitor Guide</a>'+
+    (article.faq?.length ? '<a href="#visitor-faq">FAQ</a>' : '');
   const header = `
 <header class="field-guide-header">
-  <a class="brand" href="/" aria-label="Longs Borneo home"><span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" alt="" width="1080" height="1080" decoding="async"></span><span>LONGS BORNEO<small>T R A V E L &amp; T O U R</small><span class="brand-registration">1700755-P</span></span></a>
+  <a class="brand" href="/" aria-label="Longs Borneo home"><span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" alt="" width="1080" height="1080" decoding="async"></span><span>LONGS BORNEO<small>T R A V E L &amp; T O U R</small><span class="brand-registration">(1700755-P) L/N/ 13475</span></span></a>
   <nav aria-label="Main navigation">${navigation}</nav>
   <a class="headlink" href="/#journeys">${article.desktopToursLabel ?? 'Explore Tours'}</a>
   <details class="field-guide-menu"><summary>Menu <span aria-hidden="true"></span></summary>
@@ -135,6 +136,13 @@ ${hero}
     ${planning.paragraphs.map(copy=>'<p>'+copy+'</p>').join('\n')}
   </div>
 </div></section>
+ ${article.faq?.length ? `<section id="visitor-faq" class="paper" aria-labelledby="visitor-faq-title"><div class="wrap">
+  <h2 id="visitor-faq-title">Visitor <em>FAQs</em></h2>
+  ${article.faq.map(({question,answer,source})=>`<details><summary>${esc(question)}</summary>
+    <p>${esc(answer)}</p>
+    ${source ? `<p>${link(source)}</p>` : ''}
+  </details>`).join('\n')}
+</div></section>` : ''}
 <section id="wildlife-watching" class="paper etiquette"${label(etiquette)}><div class="wrap">
   <p class="eyebrow">Field etiquette</p>${heading(etiquette)}
   <div class="principles">${etiquette.items.map(item=>`<div>${image(item.image)}<section><h3>${item.title}</h3><p>${item.body}</p></section></div>`).join('\n')}</div>

@@ -14,6 +14,8 @@ The template provides the logo, navigation, section layout, quiz, scroll behavio
 
 ## SEO for each guide
 
+Add an optional `faq` array for practical visitor questions the article has not already answered. Each entry has a plain-text `question` and `answer`, plus a `source` with `label` and `href` for facts visitors may need to verify. Lead with the answer and check current restrictions, payment information and hours with the centre or its official tourism authority. If a useful FAQ overlaps with the article, add a new detail that helps the reader make a decision.
+
 - **`seo.title`** is the unique search title. Use the animal or official destination name and a clear reason to visit, such as “Visitor Guide”. Keep the article’s editorial headline in its existing title and hero fields.
 - **`seo.description`** is a unique one- or two-sentence summary. Name the location and describe what the reader will actually learn. Use natural wording and verified details.
 - **`seo.image`** is a representative, high-resolution image that loads on the published guide. Use a landscape image suitable for link previews. The template resolves relative paths against the canonical URL and uses the image for social previews and Article structured data.

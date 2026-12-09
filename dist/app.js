@@ -33,7 +33,7 @@ const catName=t=>c.filters[catIndex[t.cat]];
 const duration=t=>t[lang].durationLabel||(lang==='zh'?`${t.days}天${t.nights?t.nights+'晚':''}`:`${t.days} ${t.days===1?c.day:c.days}${t.nights?' / '+t.nights+' '+(t.nights===1?c.night:c.nights):''}`);
 const galleries={};
 
-function brand(){return `<a class="brand" href="${home('')}" aria-label="Longs Borneo home"><span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" alt="Longs Borneo Travel &amp; Tour Sdn. Bhd. logo" width="1080" height="1080" decoding="async"></span><span>LONGS BORNEO<small>T R A V E L &amp; T O U R</small><span class="brand-registration">1700755-P</span></span></a>`}
+function brand(){return `<a class="brand" href="${home('')}" aria-label="Longs Borneo home"><span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" alt="Longs Borneo Travel &amp; Tour Sdn. Bhd. logo" width="1080" height="1080" decoding="async"></span><span>LONGS BORNEO<small>T R A V E L &amp; T O U R</small><span class="brand-registration">(1700755-P) L/N/ 13475</span></span></a>`}
 function guideNavLink(){
  const label={en:'Wildlife guides',ms:'Panduan hidupan liar',zh:'野生动物指南'}[lang];
  return `<a href="/guides/">${label}</a>`;

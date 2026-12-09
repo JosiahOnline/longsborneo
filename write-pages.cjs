@@ -108,7 +108,7 @@ const relatedGuides=t=>guides.filter(g=>g.tourSlugs.includes(t.id));
 
 function simpleHeader(){
   return `<header class="guide-header"><div class="container guide-header-inner">
-    <a class="brand" href="/" aria-label="Longs Borneo home"><span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" width="1080" height="1080" alt=""></span><span>LONGS BORNEO<small>T R A V E L &amp; T O U R</small><span class="brand-registration">1700755-P</span></span></a>
+    <a class="brand" href="/" aria-label="Longs Borneo home"><span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" width="1080" height="1080" alt=""></span><span>LONGS BORNEO<small>T R A V E L &amp; T O U R</small><span class="brand-registration">(1700755-P) L/N/ 13475</span></span></a>
     <nav aria-label="Main navigation">${link('Tour packages','/#journeys')}${link('Wildlife guides',guideIndex.path)}</nav>
   </div></header>`;
 }

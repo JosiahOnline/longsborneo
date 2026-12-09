@@ -90,7 +90,7 @@ window.SITE_CONFIG.packagePrices={
  'lb03-sepilok-sunbear-labuk-bay':{amount:593,unit:'person',from:false},
  'lb04-sepilok-sunbear-rdc-labuk-bay':{amount:730,unit:'person',from:false},
  'lb05-fireflies-mangroves':{amount:310,unit:'person',from:false},
- 'lb06-kinabatangan-daytrip':{amount:null,unit:'person',from:false},
+ 'lb06-kinabatangan-daytrip':{amount:480,unit:'person',from:false},
  'lb07-selingan-turtle-island':{amount:1470,unit:'person',from:false},
  'lb08-kinabatangan-2d1n':{amount:640,unit:'person',from:true,variants:[{id:'dorm',amount:640},{id:'deluxe',amount:840}]},
  'lb09-kinabatangan-3d2n':{amount:790,unit:'person',from:true,variants:[{id:'dorm',amount:790},{id:'deluxe',amount:990}]},

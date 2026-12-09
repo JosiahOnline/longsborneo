@@ -343,5 +343,63 @@
       "label": "Read the orangutan field guide"
     },
     "headingId": "orangutan-guide-title"
-  }
+  },
+  "faq": [
+    {
+      "question": "What can I bring inside?",
+      "answer": "Bring binoculars and drinking water. You can take photos from the viewing platform, and staff can advise on specialist camera equipment. Leave food and other drinks at the ticket counter. Pets are prohibited.",
+      "source": {
+        "label": "Official centre visitor rules",
+        "href": "https://www.bsbcc.org.my/visit-us"
+      }
+    },
+    {
+      "question": "Can I pay by card at the sun bear centre?",
+      "answer": "Yes. The centre lists Visa and Mastercard, along with cash and selected digital payment options.",
+      "source": {
+        "label": "Official centre payment information",
+        "href": "https://www.bsbcc.org.my/visit-us"
+      }
+    },
+    {
+      "question": "Do young children need a ticket?",
+      "answer": "Children under two enter free. Ages two to 17 qualify for the child rate, which varies by nationality.",
+      "source": {
+        "label": "Official centre admission information",
+        "href": "https://www.bsbcc.org.my/visit-us"
+      }
+    },
+    {
+      "question": "Is there parking if I drive to the sun bear centre?",
+      "answer": "Yes. The centre lists free parking. Follow the signs to the shared Sepilok entrance gate.",
+      "source": {
+        "label": "Official centre directions",
+        "href": "https://www.bsbcc.org.my/visit-us"
+      }
+    },
+    {
+      "question": "Can I support a rescued sun bear after my visit?",
+      "answer": "Yes. The centre offers symbolic bear adoptions and accepts donations to support its conservation work.",
+      "source": {
+        "label": "Bornean Sun Bear Conservation Centre adoption and donations",
+        "href": "https://www.bsbcc.org.my/adopt-and-donate"
+      }
+    },
+    {
+      "question": "Am I guaranteed to see a sun bear?",
+      "answer": "No. The bears can move through their forest enclosures and may be up a tree, among the undergrowth or resting out of view. Spend some time at the observation platform and ask staff where bears have been seen that day.",
+      "source": {
+        "href": "https://www.bsbcc.org.my/visit-us",
+        "label": "Official centre visitor information"
+      }
+    },
+    {
+      "question": "Can I get to the sun bear centre without a car?",
+      "answer": "Yes. You can take a taxi or Grab from Sandakan, or look for the Batu 14 Sepilok bus that serves the two wildlife centres. Ask the driver whether the bus goes to the shared entrance or stops at the road junction.",
+      "source": {
+        "href": "https://www.bsbcc.org.my/visit-us",
+        "label": "Official centre directions"
+      }
+    }
+  ]
 }

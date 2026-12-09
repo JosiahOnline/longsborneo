@@ -316,5 +316,63 @@
       "label": "Read the sun bear field guide"
     },
     "headingId": "sun-bear-title"
-  }
+  },
+  "faq": [
+    {
+      "question": "What can I bring inside?",
+      "answer": "Bring a camera with the flash switched off and check the camera fee at the ticket counter. Leave bags, food and drinks in the lockers before entering the forest reserve.",
+      "source": {
+        "label": "Camera information from Sabah Tourism Board",
+        "href": "https://sabahtourism.com/itinerary/4d3n-a-backpackers-guide-to-travel-kota-kinabalu-to-sandakan/"
+      }
+    },
+    {
+      "question": "Can I return for the afternoon feeding with my morning ticket?",
+      "answer": "Yes. One admission ticket covers both main-platform sessions on the same day. Keep your ticket if you plan to come back in the afternoon.",
+      "source": {
+        "label": "Orangutan Appeal UK visitor guide",
+        "href": "https://www.orangutan-appeal.org.uk/about-us/sepilok-orangutan-rehabilitation-centre"
+      }
+    },
+    {
+      "question": "Can I leave my suitcase at the centre?",
+      "answer": "Large backpacks fit in the bigger lockers. If your suitcase is too large, there is a separate luggage area outside the secure lockers. Keep valuables with you or arrange secure storage before your visit.",
+      "source": {
+        "label": "Orangutan Appeal UK locker guidance",
+        "href": "https://www.orangutan-appeal.org.uk/about-us/sepilok-orangutan-rehabilitation-centre"
+      }
+    },
+    {
+      "question": "Is there anything different about visiting on a Friday?",
+      "answer": "Yes. Sabah Tourism lists the Friday morning closing time as 11:00 am, an hour earlier than on other days. Allow enough time for both viewing areas if you visit that morning.",
+      "source": {
+        "label": "Sabah Tourism Board visiting hours",
+        "href": "https://sabahtourism.com/destination/sepilok-orangutan-rehabilitation-centre/"
+      }
+    },
+    {
+      "question": "What can I expect from my experience at Sepilok Orangutan Rehabilitation Centre?",
+      "answer": "Start at the information centre, then follow the forest boardwalk to the viewing platform. You may see rehabilitated orangutans come in from the reserve for supplementary food. At the outdoor nursery, you can watch young orangutans practise climbing and moving between ropes and trees from behind glass.",
+      "source": {
+        "href": "https://www.orangutan-appeal.org.uk/about-us/sepilok-orangutan-rehabilitation-centre",
+        "label": "Orangutan Appeal UK visitor guide"
+      }
+    },
+    {
+      "question": "Am I guaranteed to see an orangutan?",
+      "answer": "No. Orangutans living freely in the reserve choose whether to visit the feeding platform. Numbers vary from day to day, and fewer may come in the rain or when wild fruit is plentiful. A quiet platform can be a positive sign that the orangutans are finding food on their own. You may also see young orangutans practising their climbing skills from the nursery’s protected viewing area. In wet weather, keepers may bring the youngsters indoors to reduce the risk of infections such as melioidosis, which can spread through contaminated soil or water.",
+      "source": {
+        "href": "https://www.orangutan-appeal.org.uk/about-us/sepilok-orangutan-rehabilitation-centre",
+        "label": "Orangutan Appeal UK sighting guidance"
+      }
+    },
+    {
+      "question": "Can I touch the orangutans?",
+      "answer": "No. Give orangutans space and follow staff directions if one comes close. Keeping your distance reduces the chance of passing human illnesses to them and helps keep visitors safe around strong, unpredictable animals. Limited contact also helps orangutans in rehabilitation learn to live independently of people.",
+      "source": {
+        "href": "https://www.orangutan-appeal.org.uk/about-us/sepilok-orangutan-rehabilitation-centre",
+        "label": "Orangutan Appeal UK visitor safety guidance"
+      }
+    }
+  ]
 }
