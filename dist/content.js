@@ -1,7 +1,7 @@
 window.SITE_CONFIG = {name:'Longs Borneo',whatsapp:'60138193899',packagePrices:{},payment:{qrImage:'',recipient:'',bankName:'',accountName:'',accountNumber:'',cashLocation:''}};
 window.COPY = {
  en: {
-  tagline:'SABAH, MALAYSIAN BORNEO', nav:['Our journeys','Discover Sabah','Our approach','Questions'], plan:'Plan my trip', menu:'Menu', close:'Close', language:'Language',
+  tagline:'SABAH, MALAYSIAN BORNEO', nav:['Our journeys','Discover Sabah','Our approach','FAQ'], plan:'Plan my trip', menu:'Menu', close:'Close', language:'Language',
   eyebrow:'NATURE & ADVENTURE IN SABAH', hero:'Find your<br>wild side.', intro:'Follow rainforest trails, drift along wild rivers and find your own stretch of island blue.', explore:'Find your journey', heroCaption:'Mount Kinabalu · The highlands of Sabah', scroll:'Let your curiosity lead',
   ribbon:['Wildlife & rainforests','Islands & turquoise seas','Mountains & fresh air'],
   packagesEyebrow:'TEN WAYS INTO THE WILD', packagesTitle:'Choose your next adventure.', packagesText:'A day in the wild or a few days away. Explore a journey, then make it your own.', filters:['All journeys','Wildlife','Islands & coast','Highlands','Adventure'], results:'journeys to explore', view:'View package', quote:'Request a quote', from:'From', days:'days', day:'day', nights:'nights', night:'night', custom:'Looking for something a little different?', customText:'Tell us what you love. We can start with a blank page.', customCta:'Create my own trip',

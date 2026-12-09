@@ -129,8 +129,8 @@ function homeFallback(){
       ${list(tours.map(t=>`${link(t.en.title,tourPath(t))}<p>${esc(t.en.short)}</p>`))}
     </section>
     <section><h2>${link(guideIndex.title,guideIndex.path)}</h2>${guideLinks(guides)}</section>
-    <section id="faq"><h2>Tour questions</h2>
-      ${window.COPY.en.faqs.map(([question,answer])=>`<h3>${esc(question)}</h3><p>${esc(answer)}</p>`).join('')}
+    <section id="faq"><h2>A few things you might be wondering.</h2><h3>FAQ</h3>
+      ${window.COPY.en.faqs.map(([question,answer])=>`<h4>${esc(question)}</h4><p>${esc(answer)}</p>`).join('')}
     </section>
   </main>`;
 }
@@ -159,9 +159,9 @@ function tourFallback(t){
   </main>`;
 }
 
-const loaderShell='<div id="page-loader" role="status" aria-live="polite" aria-atomic="true" aria-busy="true"><div class="loader-emblem" aria-hidden="true"><span class="loader-orbit"></span><span class="loader-logo"><img src="/assets/longs-borneo-logo.jpeg" width="1080" height="1080" alt=""></span></div><span class="loader-brand">LONGS BORNEO<small>TRAVEL &amp; TOUR</small></span><h2 id="loader-title">Preparing your Sabah adventure</h2><p id="loader-note">Loading your photos</p><progress id="loader-progress" value="0" max="1" aria-label="Photo loading progress"></progress><span id="loader-count"></span><button id="loader-continue" hidden type="button">Continue browsing</button><button id="loader-retry" hidden type="button" onclick="location.reload()">Try again</button></div>';
-const loaderCss='#page-loader{display:none;position:fixed;inset:0;z-index:10000;background:#173f32;color:#ffde58;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;font-family:Arial,sans-serif}html.is-page-loading #page-loader:not([hidden]){display:flex}html.is-page-loading #app,html.is-page-loading .skip-link{visibility:hidden}html.is-page-loading body{overflow:hidden}#page-loader[hidden],#page-loader [hidden]{display:none!important}.loader-emblem{position:relative;width:132px;height:132px;margin-bottom:23px}.loader-logo{position:absolute;inset:8px;overflow:hidden;background:white;border-radius:50%}.loader-logo img{position:absolute;width:171.429%;height:171.429%;max-width:none;left:-37.302%;top:-39.683%}.loader-orbit{position:absolute;inset:0;border:2px solid #ffde5840;border-top-color:#ffde58;border-radius:50%;animation:nbj-spin 1s linear infinite}.loader-brand{font-size:16px;font-weight:700;letter-spacing:.08em;color:#fffdf5}.loader-brand small{display:block;font-size:11px;letter-spacing:.33em;margin:7px 0 27px}#loader-title{font-size:22px;line-height:1.35;font-weight:600;letter-spacing:-.02em;max-width:360px;margin:0 0 13px;color:#fffdf5}#loader-note{font-size:14px;line-height:1.5;color:#dce8de;margin:0 0 20px;max-width:330px}#loader-progress{width:min(260px,80vw);height:5px;appearance:none;border:0;border-radius:5px;overflow:hidden;background:#fff3;color:#ffde58}#loader-progress::-webkit-progress-bar{background:#fff3}#loader-progress::-webkit-progress-value{background:#ffde58}#loader-progress::-moz-progress-bar{background:#ffde58}#loader-count{font-size:13px;color:#dce8de;margin-top:12px;font-variant-numeric:tabular-nums}#page-loader button{margin-top:24px;border:1px solid #ffde58;border-radius:40px;background:transparent;color:#ffde58;padding:12px 20px;min-height:44px;font-size:14px;cursor:pointer}@keyframes nbj-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.loader-orbit{animation:none;border-style:dashed}}';
-const loaderBoot="document.documentElement.classList.add('is-page-loading');window.__nbjBootDeadline=setTimeout(function(){var app=document.getElementById('app'),loader=document.getElementById('page-loader');if(app&&app.childElementCount){document.documentElement.classList.remove('is-page-loading');app.inert=false;app.removeAttribute('aria-hidden');app.removeAttribute('aria-busy');if(loader)loader.hidden=true}else{var label=document.getElementById('loader-title'),note=document.getElementById('loader-note'),retry=document.getElementById('loader-retry');if(label)label.textContent='The page could not finish loading';if(note)note.textContent='Please check your connection and try again.';if(retry)retry.hidden=false}},20000);";
+const loaderShell='<div id="page-loader" role="status" aria-live="polite" aria-atomic="true" aria-busy="true"><div class="loader-emblem" aria-hidden="true"><span class="loader-orbit"></span><span class="loader-logo"><img src="/assets/longs-borneo-logo.jpeg" width="1080" height="1080" alt=""></span></div><span class="loader-brand">LONGS BORNEO<small>TRAVEL &amp; TOUR</small></span><h2 id="loader-title">Preparing your Sabah adventure</h2><p id="loader-note">Loading your photos</p><progress id="loader-progress" value="0" max="1" aria-label="Photo loading progress"></progress><span id="loader-count">0%</span><button id="loader-continue" hidden type="button">Continue browsing</button><button id="loader-retry" hidden type="button" onclick="location.reload()">Try again</button></div>';
+const loaderCss='#page-loader{display:none;position:fixed;inset:0;z-index:10000;background:#173f32;color:#ffde58;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;font-family:Arial,sans-serif}html.is-page-loading #page-loader:not([hidden]){display:flex}html.is-page-loading [data-page-content]{visibility:hidden}html.is-page-loading body{overflow:hidden}#page-loader[hidden],#page-loader [hidden]{display:none!important}.loader-emblem{position:relative;width:132px;height:132px;margin-bottom:23px}.loader-logo{position:absolute;inset:8px;overflow:hidden;background:white;border-radius:50%}.loader-logo img{position:absolute;width:171.429%;height:171.429%;max-width:none;left:-37.302%;top:-39.683%}.loader-orbit{position:absolute;inset:0;border:2px solid #ffde5840;border-top-color:#ffde58;border-radius:50%;animation:nbj-spin 1s linear infinite}.loader-brand{font-size:16px;font-weight:700;letter-spacing:.08em;color:#fffdf5}.loader-brand small{display:block;font-size:11px;letter-spacing:.33em;margin:7px 0 27px}#loader-title{display:grid;place-items:center;min-height:2.7em;font-size:22px;line-height:1.35;font-weight:600;letter-spacing:-.02em;max-width:360px;margin:0 0 13px;color:#fffdf5}#loader-note{display:grid;place-items:center;min-height:3em;font-size:14px;line-height:1.5;color:#dce8de;margin:0 0 20px;max-width:330px}#loader-progress{display:block;flex:none;width:min(260px,80vw);height:5px;appearance:none;border:0;border-radius:5px;overflow:hidden;background:#fff3;color:#ffde58}#loader-progress::-webkit-progress-bar{background:#fff3}#loader-progress::-webkit-progress-value{background:#ffde58}#loader-progress::-moz-progress-bar{background:#ffde58}#loader-count{min-height:1.5em;line-height:1.5;font-size:13px;color:#dce8de;margin-top:12px;font-variant-numeric:tabular-nums}#page-loader button{margin-top:24px;border:1px solid #ffde58;border-radius:40px;background:transparent;color:#ffde58;padding:12px 20px;min-height:44px;font-size:14px;cursor:pointer}@keyframes nbj-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.loader-orbit{animation:none;border-style:dashed}}';
+const loaderBoot="document.documentElement.classList.add('is-page-loading');window.__nbjBootDeadline=setTimeout(function(){document.getElementById('loader-note').textContent='The page could not finish loading.';document.getElementById('loader-retry').hidden=false;},20000);";
 const skipLink='<a class="skip-link" href="#main">Skip to content</a>';
 const scripts=['content.js','packages.js','booking-info.js','feedback.js','app.js'];
 
@@ -180,9 +180,8 @@ function interactivePage(page,body,data){
   return `<!doctype html>
 <html lang="en"><head>
 ${head(page,{preload:true,data})}
-<style>${loaderCss}</style><script>${loaderBoot}</script>
 ${scripts.map(path=>`<script defer src="${asset(path)}"></script>`).join('\n')}
-</head><body>${loaderShell}${skipLink}<div id="app">${simpleHeader()}${body}${simpleFooter()}</div></body></html>`;
+</head><body>${skipLink}<div id="app">${simpleHeader()}${body}${simpleFooter()}</div></body></html>`;
 }
 
 function guidePage(page,body,data,robots){
@@ -230,10 +229,19 @@ ${pilot?'':`        <section><h2>Visitor information sources</h2>${list(g.source
   </main>`;
 }
 
+function withPageLoader(html){
+  const feedbackSrc=asset('feedback.js');
+  const feedback=html.includes('src="'+feedbackSrc+'"')?'':'<script defer src="'+feedbackSrc+'"></script>';
+  return html
+    .replace('</head>', '<style>'+loaderCss+'</style><script>'+loaderBoot+'</script>'+feedback+'</head>')
+    .replace(/<body\b[^>]*>/i, tag=>tag+loaderShell+'<div data-page-content>')
+    .replace('</body>', '</div></body>');
+}
+
 function writePage(path,html){
   const dir='dist'+path;
   fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(dir+'index.html',html);
+  fs.writeFileSync(dir+'index.html',withPageLoader(html));
 }
 
 writePage('/',interactivePage(homePage,homeFallback(),[
@@ -281,7 +289,7 @@ for(const g of guides){
   ],journey?'noindex,follow':undefined));
 }
 
-fs.writeFileSync('dist/404.html',`<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Longs Borneo</title><link rel="stylesheet" href="${asset('styles.css')}"><main class="container section"><span class="eyebrow">LONGS BORNEO</span><h1>This trail ends here.</h1><p>Let's find your way back to Sabah.</p><a href="/" class="button">Explore our journeys</a></main></html>`);
+fs.writeFileSync('dist/404.html',withPageLoader(`<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Longs Borneo</title><link rel="stylesheet" href="${asset('styles.css')}"></head><body><main class="container section"><span class="eyebrow">LONGS BORNEO</span><h1>This trail ends here.</h1><p>Let's find your way back to Sabah.</p><a href="/" class="button">Explore our journeys</a></main></body></html>`));
 
 const publicPaths=['/',...tours.map(tourPath),guideIndex.path,...guides.map(guidePath)];
 if(indexable){

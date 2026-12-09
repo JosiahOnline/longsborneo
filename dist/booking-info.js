@@ -788,13 +788,13 @@
     "howText": "Choose a journey, tell us your plans and review the 20% deposit policy before continuing to WhatsApp.",
     "scenes": [
       {
-        "label": "Sepilok encounters",
+        "label": "Sepilok Encounter",
         "title": "A little closer to the wild.",
         "text": "Explore Sepilok’s orangutan and sun bear conservation centres, with more rainforest experiences on selected packages.",
         "cta": "Explore Sepilok"
       },
       {
-        "label": "River days",
+        "label": "River Days",
         "title": "Follow the forest’s rhythm.",
         "text": "Cruise the Kinabatangan River, looking for wildlife along its forested banks.",
         "cta": "Follow the river"

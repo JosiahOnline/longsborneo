@@ -212,3 +212,7 @@ footer > i {justify-self:center;text-align:center}
 
 .enhanced .hero.field-guide-static-hero {height:auto}
 .field-guide-static-hero .scene {position:relative}
+
+.coverbutton .hero-input-icon{width:18px;height:18px;flex:none;object-fit:contain}
+
+@media(max-width:1024px){.coverbutton .hero-input-icon{display:none}}
