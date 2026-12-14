@@ -1,0 +1,385 @@
+{
+  "title": "Labuk Bay Proboscis Monkey Sanctuary Visitor Guide",
+  "description": "Plan your visit to Labuk Bay Proboscis Monkey Sanctuary near Sandakan, Sabah. Compare the two platforms, check feeding times and learn what to expect.",
+  "indexImage": "art/hero.webp",
+  "seo": {
+    "title": "Labuk Bay Proboscis Monkey Sanctuary Visitor Guide | Longs Borneo",
+    "description": "Plan your visit to Labuk Bay Proboscis Monkey Sanctuary near Sandakan, Sabah. Compare the two platforms, check feeding times and learn what to expect.",
+    "image": "art/hero.webp"
+  },
+  "schema": {
+    "headline": "Labuk Bay Proboscis Monkey Sanctuary Visitor Guide",
+    "author": {
+      "@type": "Organization",
+      "name": "Longs Borneo Travel & Tour"
+    },
+    "citation": [
+      "https://www.proboscis.info/visitors-tips",
+      "https://www.proboscis.info/about",
+      "https://sabahtourism.com/destination/labuk-bay-proboscis-monkey-sanctuary/",
+      "https://sabiis.sabah.gov.my/sites/default/files/inline-images/ebooks/Wildlife%20Atlas%20of%20Sabah%20%28Maps%20and%20Conservation%29.pdf#page=102"
+    ]
+  },
+  "hero": {
+    "title": "Where the <em>Mangroves</em> Come Alive",
+    "intro": "Follow the boardwalk into Labuk Bay Proboscis Monkey Sanctuary near Sandakan, Sabah. Meet Borneo’s distinctive primates and find the right viewing platform for your visit.",
+    "image": {
+      "src": "art/hero.webp",
+      "alt": "Adult male proboscis monkey resting in the mangrove canopy",
+      "loading": "lazy",
+      "decoding": "async"
+    },
+    "cta": "Enter the Mangroves"
+  },
+  "story": {
+    "label": "The sanctuary",
+    "title": "A Haven <em>in the Mangroves</em>",
+    "headingId": "labuk-story-title",
+    "body": "In the late 1990s, drought and oil palm expansion put Labuk Bay’s proboscis monkeys under pressure. The Lee brothers began providing supplementary food and went on to set aside part of their land for the sanctuary. It <a href=\"https://www.proboscis.info/about\">opened to visitors in 2000</a> and now protects and restores coastal mangroves near Sandakan, Sabah.",
+    "image": {
+      "src": "art/labuk-bay-viewing-gallery.webp",
+      "alt": "Proboscis monkeys on a raised wooden feeding platform beside the two-storey viewing gallery at Labuk Bay",
+      "loading": "lazy",
+      "decoding": "async"
+    },
+    "columns": [
+      {
+        "title": "Meet the Proboscis Monkey",
+        "body": "Look first for a broad white tail and a reddish crown. An adult male’s hanging nose is easy to pick out, while females have smaller, upturned noses. Once you’ve spotted the biggest monkey, scan the nearby branches for quieter movements."
+      },
+      {
+        "title": "Life in the Mangroves",
+        "body": "Mangroves give these monkeys branches to travel along, places to rest and leaves to eat. The <a href=\"https://sabiis.sabah.gov.my/sites/default/files/inline-images/ebooks/Wildlife%20Atlas%20of%20Sabah%20%28Maps%20and%20Conservation%29.pdf#page=102\">Wildlife Atlas of Sabah</a> records young leaves as a major food for the groups studied at Labuk Bay. The trees around the platform are part of the story."
+      },
+      {
+        "title": "A Refuge Worth Keeping",
+        "body": "Labuk Bay’s mangrove forest sits between the coast and oil palm plantations. The sanctuary provides a refuge for proboscis monkeys and other wildlife in this patch of forest. Staff put out supplementary food at set times, and the monkeys also forage among the trees."
+      }
+    ],
+    "caption": "Proboscis monkeys gather on the feeding deck beside Labuk Bay’s two-storey viewing gallery."
+  },
+  "trail": {
+    "subtitle": "Five Clues from the Mangroves",
+    "body": "Follow the clues to learn what to look for in the canopy, around the platforms and along the water’s edge.",
+    "portrait": {
+      "src": "art/portrait.webp",
+      "alt": "Field-guide portrait of an adult proboscis monkey",
+      "loading": "lazy",
+      "decoding": "async"
+    },
+    "scorecard": {
+      "src": "art/discovery-medallion.webp",
+      "alt": "Gold-rimmed circular medallion showing two proboscis monkeys above a mangrove creek",
+      "loading": "lazy",
+      "decoding": "async"
+    },
+    "closingNote": "Pause at the viewing rail and give your eyes time to adjust to the trees.",
+    "cards": [
+      {
+        "theme": "Range",
+        "title": "An island home",
+        "question": "Where do proboscis monkeys occur naturally?",
+        "choices": [
+          "Across Southeast Asia",
+          "Only on Borneo",
+          "Only in Sabah"
+        ],
+        "answer": 1,
+        "answerLabel": "Only on Borneo",
+        "explanation": "Proboscis monkeys are native to Borneo, including parts of the island beyond Sabah.",
+        "fieldNote": "Think about how a species confined to one island depends on the habitat found there."
+      },
+      {
+        "theme": "Identification",
+        "title": "Which nose is which?",
+        "question": "Which animal has the largest hanging nose?",
+        "choices": [
+          "An adult male",
+          "An adult female",
+          "A juvenile"
+        ],
+        "answer": 0,
+        "answerLabel": "An adult male",
+        "explanation": "Mature males develop the most prominent noses.",
+        "fieldNote": "Look for differences in face shape when more than one monkey is in view."
+      },
+      {
+        "theme": "Diet",
+        "title": "A leafy lunch",
+        "question": "What made up a major part of the natural diet of the Labuk Bay groups studied?",
+        "choices": [
+          "Fish",
+          "Mature coconuts",
+          "Young leaves"
+        ],
+        "answer": 2,
+        "answerLabel": "Young leaves",
+        "explanation": "The Wildlife Atlas of Sabah recorded young leaves as a major food in the groups studied at Labuk Bay.",
+        "fieldNote": "Watch the branch tips for monkeys picking from fresh growth."
+      },
+      {
+        "theme": "Habitat",
+        "title": "Roots at the water’s edge",
+        "question": "What type of forest surrounds the sanctuary?",
+        "choices": [
+          "Coastal mangrove",
+          "Mountain cloud forest",
+          "Pine woodland"
+        ],
+        "answer": 0,
+        "answerLabel": "Coastal mangrove",
+        "explanation": "Labuk Bay is a coastal mangrove site.",
+        "fieldNote": "Look low for roots rising above the tidal ground."
+      },
+      {
+        "theme": "Neighbours",
+        "title": "A silver neighbour",
+        "question": "Which other primate lives at Labuk Bay?",
+        "choices": [
+          "Japanese macaque",
+          "Silvered langur",
+          "Ring-tailed lemur"
+        ],
+        "answer": 1,
+        "answerLabel": "Silvered langur",
+        "explanation": "The sanctuary records silvered langurs among the wildlife at Labuk Bay.",
+        "fieldNote": "Scan beyond the feeding deck for a slim monkey with silvery fur and a long tail."
+      }
+    ]
+  },
+  "visit": {
+    "title": "What to Expect at <em>Labuk Bay Proboscis Monkey Sanctuary</em>",
+    "body": "The highlight is seeing Borneo’s proboscis monkeys come down from the trees during a scheduled feeding. You’ll watch from a designated viewing area while staff put food out on a separate deck. The monkeys choose whether to come down, so each session is different.",
+    "items": [
+      {
+        "title": "Watch the monkeys come down to feed",
+        "body": "When staff set out cucumbers and pancakes, you may see a troop emerge from the trees and cross onto the wooden deck. Look for the adult males’ long noses and the smaller monkeys moving around them.",
+        "image": {
+          "src": "art/visitor-feeding-session.webp",
+          "alt": "Proboscis monkeys on a raised feeding deck among tree trunks beside a roofed viewing shelter at Labuk Bay",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      },
+      {
+        "title": "Walk through the mangroves to Platform A",
+        "body": "A raised timber boardwalk winds around tree trunks and over the muddy forest floor before opening onto the viewing area. Look down at the exposed mangrove roots, then check the trees around the clearing for monkeys.",
+        "image": {
+          "src": "art/visitor-platform-a-boardwalk.webp",
+          "alt": "Weathered timber walkway bending through mangroves on the way to Platform A at Labuk Bay",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      },
+      {
+        "title": "Look for silvered langurs at Platform B",
+        "body": "While you wait for the proboscis monkeys, scan the branches and look along the viewing-area railings. Silvered langurs sometimes gather here. Look for their dark faces, silver-grey coats and pointed crests.",
+        "image": {
+          "src": "art/visitor-platform-b-langurs.webp",
+          "alt": "Two silvered langurs beside the dark timber railing at Labuk Bay’s Platform B",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      }
+    ]
+  },
+  "planning": {
+    "title": "Best Time <em>to Visit</em>",
+    "headingId": "labuk-planning-title",
+    "image": {
+      "src": "art/labuk-feeding-deck-square.webp",
+      "alt": "Proboscis monkeys gather on a weathered wooden feeding deck at the edge of the Labuk Bay mangroves",
+      "loading": "lazy",
+      "decoding": "async",
+      "width": "508",
+      "height": "508"
+    },
+    "times": [
+      {
+        "label": "Platform A",
+        "value": "<time datetime=\"09:30\">9:30 am</time> and <time datetime=\"14:30\">2:30 pm</time>"
+      },
+      {
+        "label": "Platform B",
+        "value": "<time datetime=\"11:30\">11:30 am</time> and <time datetime=\"16:30\">4:30 pm</time>"
+      }
+    ],
+    "paragraphs": [
+      "The <a href=\"https://www.proboscis.info/visitors-tips\">sanctuary publishes these feeding times</a>. The <a href=\"https://sabahtourism.com/destination/labuk-bay-proboscis-monkey-sanctuary/\">Sabah Tourism Board</a> lists opening hours of 8:30 am to 5:30 pm. Check the schedule with the sanctuary before travelling.",
+      "Labuk Bay is a separate road journey from the Sepilok wildlife centres. Allow time for the drive and for reaching the correct platform before the feeding. If you’re arranging a taxi, agree on the return pickup before you go."
+    ]
+  },
+  "etiquette": {
+    "title": "Responsible <em>Wildlife Watching</em>",
+    "headingId": "labuk-etiquette-title",
+    "items": [
+      {
+        "title": "Give monkeys room",
+        "body": "Stay on the designated walkways and give monkeys space to pass. Keep children close and follow staff directions.",
+        "image": {
+          "src": "/guides/sepilok-orangutan-rehabilitation-centre/art/watching-1.webp",
+          "alt": "",
+          "loading": "lazy"
+        }
+      },
+      {
+        "title": "Watch quietly",
+        "body": "Keep voices low and let the monkeys choose when to approach. Use binoculars to look into the canopy.",
+        "image": {
+          "src": "/guides/sepilok-orangutan-rehabilitation-centre/art/watching-2.webp",
+          "alt": "",
+          "loading": "lazy"
+        }
+      },
+      {
+        "title": "Never touch or feed",
+        "body": "Keep your hands to yourself and leave feeding to sanctuary staff.",
+        "image": {
+          "src": "art/etiquette-no-touch.webp",
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      },
+      {
+        "title": "Photograph responsibly",
+        "body": "Take photos from the viewing area and use a zoom lens for a closer look. Keep walkways clear for other visitors.",
+        "image": {
+          "src": "/guides/sepilok-orangutan-rehabilitation-centre/art/watching-4.webp",
+          "alt": "",
+          "loading": "lazy"
+        }
+      },
+      {
+        "title": "Secure food and belongings",
+        "body": "Keep snacks out of sight and fasten bags and loose belongings before you reach the viewing deck.",
+        "image": {
+          "src": "art/etiquette-pack-food.webp",
+          "alt": "",
+          "loading": "lazy",
+          "decoding": "async"
+        }
+      },
+      {
+        "title": "Leave no trace",
+        "body": "Take your litter with you and leave the mangroves and other plants undisturbed.",
+        "image": {
+          "src": "/guides/sepilok-orangutan-rehabilitation-centre/art/watching-6.webp",
+          "alt": "",
+          "loading": "lazy"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Labuk Bay Sanctuary visitor tips",
+        "href": "https://www.proboscis.info/visitors-tips"
+      },
+      {
+        "label": "Labuk Bay Sanctuary history",
+        "href": "https://www.proboscis.info/about"
+      },
+      {
+        "label": "Sabah Tourism Board visitor listing",
+        "href": "https://sabahtourism.com/destination/labuk-bay-proboscis-monkey-sanctuary/"
+      },
+      {
+        "label": "Wildlife Atlas of Sabah: proboscis monkey diet",
+        "href": "https://sabiis.sabah.gov.my/sites/default/files/inline-images/ebooks/Wildlife%20Atlas%20of%20Sabah%20%28Maps%20and%20Conservation%29.pdf#page=102"
+      },
+      {
+        "label": "Bernama · What happens during a Labuk Bay feeding",
+        "href": "https://www.theborneopost.com/2025/11/20/labuk-bay-sanctuary-rangers-special-skill-draws-proboscis-monkeys-for-visitors/"
+      },
+      {
+        "label": "Malaysia Uncovered · Labuk Bay boardwalk photo reference",
+        "href": "https://malaysiauncovered.com/labuk-bay-proboscis-monkey-sanctuary/"
+      },
+      {
+        "label": "Beatrice Wong Photography · Labuk Bay feeding and langur photo references",
+        "href": "https://beatricewong.com/2019/06/24/proboscis-monkeys-of-borneo-june-2019/"
+      }
+    ]
+  },
+  "closing": {
+    "image": {
+      "src": "art/closing-proboscis.webp",
+      "alt": "Two proboscis monkeys rest on a branch beside a mangrove creek in late afternoon",
+      "loading": "lazy",
+      "decoding": "async"
+    },
+    "label": "Sandakan Wildlife Tours",
+    "title": "From Sepilok <em>to the Mangroves</em>",
+    "body": "Visit the orangutan and sun bear centres at Sepilok, then continue to Labuk Bay on our LB03 tour.",
+    "link": {
+      "label": "See the LB03 itinerary",
+      "href": "/tours/lb03-sepilok-sunbear-labuk-bay/"
+    }
+  },
+  "related": {
+    "image": {
+      "src": "art/related-sepilok.webp",
+      "alt": "A young Bornean orangutan looks out through rainforest leaves",
+      "loading": "lazy",
+      "decoding": "async"
+    },
+    "title": "Discover Orangutan Sepilok",
+    "link": {
+      "label": "Read the orangutan field guide",
+      "href": "/guides/sepilok-orangutan-rehabilitation-centre/"
+    }
+  },
+  "faq": [
+    {
+      "question": "Am I guaranteed to see a proboscis monkey?",
+      "answer": "No. The monkeys move freely in the sanctuary. A scheduled feeding gives you a place and time to watch, but the monkeys can stay in the mangroves or leave the deck whenever they choose.",
+      "source": {
+        "label": "Labuk Bay Sanctuary visitor tips",
+        "href": "https://www.proboscis.info/visitors-tips"
+      }
+    },
+    {
+      "question": "What can I bring inside Labuk Bay?",
+      "answer": "Pack binoculars, a camera, comfortable walking shoes and a light rain layer. Secure your belongings, keep snacks packed away and ask staff before using specialist camera equipment.",
+      "source": {
+        "label": "Labuk Bay Sanctuary visitor tips",
+        "href": "https://www.proboscis.info/visitors-tips"
+      }
+    },
+    {
+      "question": "Can children visit Labuk Bay?",
+      "answer": "Yes. Keep children close on the walkways and at the viewing areas. Show them how to watch from a distance without calling to the monkeys or offering food.",
+      "source": {
+        "label": "Labuk Bay Sanctuary visitor tips",
+        "href": "https://www.proboscis.info/visitors-tips"
+      }
+    },
+    {
+      "question": "Is Labuk Bay wheelchair accessible?",
+      "answer": "Confirm the route with the sanctuary before booking. Ask about step-free access from the car park to your chosen platform, walkway surfaces and accessible toilets.",
+      "source": {
+        "label": "Labuk Bay Sanctuary contact details",
+        "href": "https://www.proboscis.info/visitors-tips"
+      }
+    },
+    {
+      "question": "Can I visit Sepilok and Labuk Bay in one day?",
+      "answer": "Yes. Visit the orangutan and sun bear centres together in Sepilok, then allow time for the drive to Labuk Bay. Longs Borneo’s LB03 itinerary combines all three stops.",
+      "source": {
+        "label": "Longs Borneo LB03 itinerary",
+        "href": "/tours/lb03-sepilok-sunbear-labuk-bay/"
+      }
+    },
+    {
+      "question": "Can I touch or feed the monkeys?",
+      "answer": "No. The sanctuary asks visitors to avoid contact and leave feeding to staff. If a monkey comes close, step back and let it pass.",
+      "source": {
+        "label": "Labuk Bay Sanctuary visitor rules",
+        "href": "https://www.proboscis.info/visitors-tips"
+      }
+    }
+  ],
+  "bodyClass": "labuk-bay-guide",
+  "style": "hero.css",
+  "script": "hero.js"
+}

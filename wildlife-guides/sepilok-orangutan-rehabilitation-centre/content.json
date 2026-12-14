@@ -31,7 +31,6 @@
       "alt": "A child points from the crowded viewing gallery as two young orangutans swing on ropes and three eat fruit on the platforms outside.",
       "loading": "lazy"
     },
-    "caption": null,
     "figureClass": null,
     "columns": [
       {
@@ -46,7 +45,8 @@
         "title": "The Story of Rehabilitation",
         "body": "A youngster separated from its mother can lose its first teacher. At Sepilok, care, climbing practice and time among other orangutans help it develop the skills for a more independent life."
       }
-    ]
+    ],
+    "caption": "Young orangutans climb ropes and feed near the viewing gallery at Sepilok."
   },
   "trail": {
     "subtitle": "Secrets of the Orangutan",

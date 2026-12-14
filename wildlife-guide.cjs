@@ -58,7 +58,7 @@ function render(article, {esc, robots, canonical, directory, asset}) {
   const cards = trail.cards.map((card,i)=>`
 <article class="discovery" data-correct="${card.answer}"><div class="flip">
   <div class="front">
-    <p class="eyebrow">Discovery ${String(i+1).padStart(2,'0')} · ${card.theme}</p>
+    <p class="eyebrow discovery-heading">Discovery ${String(i+1).padStart(2,'0')} · ${card.theme}</p>
     <h3>${card.title}</h3><p class="question">${card.question}</p>
     <div class="choices">${card.choices.map((choice,j)=>`<button type="button" class="choice" data-answer="${j}"><b aria-hidden="true">${'ABC'[j]}</b> ${choice}</button>`).join('')}</div>
     <p class="hint">${trail.hint ?? 'Choose an answer to unlock the next discovery.'}</p>
@@ -67,7 +67,7 @@ function render(article, {esc, robots, canonical, directory, asset}) {
     <p class="eyebrow">Discovery unlocked!</p><p class="feedback">You spotted it.</p>
     <small>The correct answer</small><h3 tabindex="-1">${card.answerLabel ?? card.choices[card.answer]}</h3>
     <h4>Explanation</h4><p>${card.explanation}</p>
-    <aside>${image(trail.fieldNoteImage)}<div><h4>${trail.fieldNoteTitle ?? 'Field note'}</h4>${card.fieldNote}</div></aside>
+    <aside>${image(trail.fieldNoteImage ?? {src:"/guides/bornean-sun-bear-conservation-centre/art/field-note.webp",alt:"",width:"50",height:"50"})}<div><h4>${trail.fieldNoteTitle ?? 'Field note'}</h4>${card.fieldNote}</div></aside>
     <button type="button" class="pill next">${i===trail.cards.length-1 ? trail.scoreLabel ?? 'Reveal My Discovery Score' : trail.nextLabel ?? 'Next Discovery'}</button>
   </div>
 </div></article>`).join('\n');
@@ -105,7 +105,7 @@ ${header}
 ${hero}
 <section id="story" class="paper"${label(story)}>
   <div class="spread wrap"><div><p class="eyebrow">${story.label}</p>${heading(story)}<p>${story.body}</p></div>
-    <figure${attr('class',story.figureClass)}>${image(story.image)}${story.caption ? '<figcaption>'+story.caption+'</figcaption>' : ''}</figure>
+    <figure${attr('class',story.figureClass)}>${image(story.image)}${story.caption ? '<figcaption>'+esc(story.caption)+'</figcaption>' : ''}</figure>
   </div>
   <div class="journal wrap">${story.columns.map(column=>`<div><h3>${column.title}</h3><p>${column.body}</p></div>`).join('\n')}</div>
 </section>

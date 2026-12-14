@@ -59,7 +59,7 @@ const progress = get('.progress')
 const markers = discoveries.map((_, i) => {
   const number = String(i + 1).padStart(2, '0')
   const marker = document.createElement('li')
-  marker.innerHTML = '<span>' + number + '</span><span aria-hidden="true">' + number + '</span>'
+  marker.innerHTML = '<span>' + number + '</span>'
   progress.querySelector('ol').append(marker)
   return marker
 })
@@ -96,7 +96,7 @@ function finish() {
   get('#score').textContent = score+'/5'
   const tier = score===5?0:score===4?1:score>=2?2:3
   get('#award').textContent = ['Guardian of the Forest','Rainforest Naturalist','Borneo Wildlife Explorer','Curious Forest Adventurer'][tier]
-  get('#message').textContent = ['You recognised every clue. Take that eye for detail into the canopy.','Four familiar signs and one fresh discovery to carry onto the boardwalk.','Your field journal is filling with clues. Look for them on your walk through Sepilok.','You have five forest stories to take with you on your first walk.'][tier]
+  get('#message').textContent = ['You recognised every clue. Take that eye for detail into the canopy.','Four familiar signs and one fresh discovery to carry onto the boardwalk.','Your field journal is filling with clues. Look for them on your next wildlife walk.','You have five forest stories to take with you on your first walk.'][tier]
   get('#leaves').innerHTML = answers.map((yes,i)=>'<span role="img" class="'+(yes?'':'learned')+'" aria-label="Discovery '+(i+1)+': '+(yes?'correct answer':'newly learned fact')+'"></span>').join('')
   get('#award').focus({preventScroll:true})
   trail.scrollIntoView()

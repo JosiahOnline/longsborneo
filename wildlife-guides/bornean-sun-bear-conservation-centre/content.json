@@ -42,7 +42,6 @@
       "decoding": "async",
       "alt": "Illustration of visitors on a raised platform watching a sun bear in the forest below"
     },
-    "caption": "An illustrated view of the centre’s visitor platform",
     "figureClass": "bear-plate",
     "columns": [
       {
@@ -58,7 +57,8 @@
         "body": "Forest clearing can take away the habitat a sun bear depends on. Poaching and the illegal pet trade put bears at risk too. At the centre, each new arrival starts with a veterinary check. Keepers support its recovery and assess when a return to the wild is possible."
       }
     ],
-    "headingId": "conservation-story-title"
+    "headingId": "conservation-story-title",
+    "caption": "Visitors watch a sun bear from a raised platform at the Bornean Sun Bear Conservation Centre."
   },
   "trail": {
     "subtitle": "Secrets of the Sun Bear",
@@ -332,10 +332,10 @@
   },
   "related": {
     "image": {
+      "src": "/guides/labuk-bay-proboscis-monkey-sanctuary/art/related-sepilok.webp",
+      "alt": "A young Bornean orangutan looks out through rainforest leaves",
       "loading": "lazy",
-      "decoding": "async",
-      "src": "/guides/sepilok-orangutan-rehabilitation-centre/art/portrait.webp",
-      "alt": "Illustrated portrait of a Bornean orangutan"
+      "decoding": "async"
     },
     "title": "Discover Orangutan Sepilok",
     "link": {
