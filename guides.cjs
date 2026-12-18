@@ -27,7 +27,7 @@ module.exports = [
     description: 'Plan a visit to Sepilok Orangutan Rehabilitation Centre near Sandakan, Sabah. Find feeding times, outdoor nursery tips and tours that also visit the sun bears.',
     summary: 'At Sepilok Orangutan Rehabilitation Centre near Sandakan, you can follow a forest boardwalk to the feeding platform and watch younger orangutans from the public outdoor nursery viewing area. Sabah Tourism Board lists main-platform feedings at 10:00 am and 3:00 pm. Orangutans come and go, so sightings vary.',
     image: 'ai-lb11-sepilok-orangutan.webp',
-    imageAlt: 'AI illustration of a Bornean orangutan and infant in a rainforest tree',
+    imageAlt: 'A Bornean orangutan and infant in a rainforest tree',
     sections: [
       {
         heading: 'What you can see at Sepilok',
@@ -73,7 +73,7 @@ module.exports = [
     description: 'Meet the Bornean sun bear, try the Discovery Trail, and plan a visit to the Bornean Sun Bear Conservation Centre in Sepilok.',
     summary: 'The Bornean Sun Bear Conservation Centre in Sepilok, near Sandakan, rescues and cares for sun bears. From raised viewing platforms, look into the forest enclosures for the world’s smallest bear species and ask centre staff about its diet, behaviour and rehabilitation.',
     image: 'ai-lb10-sun-bear.webp',
-    imageAlt: 'AI illustration of a sun bear with a light chest marking on a rainforest log',
+    imageAlt: 'A sun bear with a light chest marking on a rainforest log',
     sections: [
       {
         heading: 'What to look for from the viewing platforms',
@@ -123,7 +123,7 @@ module.exports = [
     description: 'Plan a visit to Labuk Bay near Sandakan. Compare Platforms A and B, check the proboscis monkey feeding schedule and see how to combine Labuk Bay with Sepilok.',
     summary: 'Labuk Bay Proboscis Monkey Sanctuary protects coastal mangrove habitat near Sandakan, Sabah. Two observation areas let you watch for Borneo’s proboscis monkeys. Check which platform has the feeding you want to attend when planning the drive from Sepilok.',
     image: 'ai-lb03-labuk-bay.webp',
-    imageAlt: 'AI illustration of a male proboscis monkey sitting on a branch in a mangrove forest',
+    imageAlt: 'A male proboscis monkey sitting on a branch in a mangrove forest',
     sections: [
       {
         heading: 'Platform A and Platform B',
@@ -173,7 +173,7 @@ module.exports = [
     description: 'See how to plan Sepilok, the sun bear centre and Labuk Bay in one outing from Sandakan, and what’s included in Longs Borneo Tour’s LB03 package.',
     summary: 'You can visit Sepilok Orangutan Rehabilitation Centre, the Bornean Sun Bear Conservation Centre and Labuk Bay Proboscis Monkey Sanctuary in one outing from Sandakan. Our LB03 half-day tour follows that order and includes lunch, listed admission fees, land transfers and an English-speaking guide.',
     image: 'ai-rainforest.webp',
-    imageAlt: 'AI illustration of a Bornean rainforest with tall trees and broad buttress roots',
+    imageAlt: 'A Bornean rainforest with tall trees and broad buttress roots',
     sections: [
       {
         heading: 'Start with orangutans at Sepilok',

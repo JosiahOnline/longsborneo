@@ -2,6 +2,7 @@ const fs=require('fs');
 const crypto=require('crypto');
 const guides=require('./guides.cjs');
 const sepilok=require('./sepilok-journey.cjs');
+const specialPromotion=require('./special-promotion.cjs');
 const wildlife=require('./wildlife-guide.cjs');
 for(const [slug,guide] of wildlife.articles){
   if(guides.some(item=>item.slug===slug)) continue;
@@ -210,7 +211,7 @@ function article(g){
     return tour;
   });
   const lead=pilot?sepilok.journey(g,esc):`<header class="guide-prose"><h1>${esc(g.title)}</h1><p class="guide-byline">By ${link(siteName,'/')}</p><p class="guide-summary">${esc(g.summary)}</p></header>
-      <figure class="guide-hero"><img src="/assets/${esc(g.image)}" alt="${esc(g.imageAlt)}" width="1536" height="1024" fetchpriority="high" decoding="async"><figcaption>AI illustration</figcaption></figure>`;
+      <figure class="guide-hero"><img src="/assets/${esc(g.image)}" alt="${esc(g.imageAlt)}" width="1536" height="1024" fetchpriority="high" decoding="async"></figure>`;
   const faqs=g.faqs.map(f=>pilot?`<details class="sepilok-faq"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`:`<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('');
   return `<main id="main" class="container guide-main${pilot?' sepilok-guide':''}">
     <nav class="guide-breadcrumb" aria-label="Breadcrumb">${link('Home','/')}<span aria-hidden="true">/</span>${link(guideIndex.title,guideIndex.path)}</nav>
@@ -256,6 +257,24 @@ for(const tour of tours){
 }
 
 writePage(guideIndex.path,guidePage(guideIndex,guideHub(),[breadcrumbs([guideIndex.title,guideIndex.path])]));
+const promotionPath='/special-promotion/';
+const promotionTour=tours.find(t=>t.code==='LB04');
+const promotionPage={
+  path:promotionPath,
+  title:'Christmas & New Year Special – Sandakan Wildlife Day Tour',
+  description:'Spend a day discovering Sandakan wildlife with Christmas group rates from RM650 per adult for five or more adults. Travel through 30 June 2027.',
+  image:'ai-lb11-sepilok-orangutan.webp',
+};
+writePage(promotionPath,specialPromotion({
+  head:head(promotionPage,{preload:true}),
+  stylesheet:asset('special-promotion.css'),
+  script:asset('special-promotion.js'),
+  rate:window.SITE_CONFIG.packagePrices[promotionTour.id].amount,
+  whatsapp:window.SITE_CONFIG.whatsapp,
+  telephone,
+  replyHours:window.COPY.en.replyHours,
+}));
+
 for(const g of guides){
   const path=guidePath(g);
   const journey=g.slug===sepilok.slug;
@@ -291,7 +310,7 @@ for(const g of guides){
 
 fs.writeFileSync('dist/404.html',withPageLoader(`<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Longs Borneo</title><link rel="stylesheet" href="${asset('styles.css')}"></head><body><main class="container section"><span class="eyebrow">LONGS BORNEO</span><h1>This trail ends here.</h1><p>Let's find your way back to Sabah.</p><a href="/" class="button">Explore our journeys</a></main></body></html>`));
 
-const publicPaths=['/',...tours.map(tourPath),guideIndex.path,...guides.map(guidePath)];
+const publicPaths=['/',promotionPath,...tours.map(tourPath),guideIndex.path,...guides.map(guidePath)];
 if(indexable){
   const urls=publicPaths.map(path=>`  <url><loc>${esc(absolute(path))}</loc></url>`).join('\n');
   fs.writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);

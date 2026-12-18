@@ -421,7 +421,7 @@
       "Privacy"
     ],
     "footerDemo": "11 Longs Borneo packages · Booking subject to confirmation",
-    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd. offers these 11 packages, with itineraries, per-person prices and booking terms supplied by the operator. Enquiries are sent through WhatsApp; the website does not accept payments. Destination photographs and illustrative generated images are identified in Photo credits. Fictional sample testimonials remain clearly disclosed.",
+    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd. offers these 11 packages, with itineraries, per-person prices and booking terms supplied by the operator. Enquiries are sent through WhatsApp; the website does not accept payments. Fictional sample testimonials remain clearly disclosed.",
     "privacyText": "This website does not send form answers to a server. Your language preference is saved on this device. Choosing to send an enquiry shares your message through WhatsApp. Avoid adding payment or identity-document details to the form.",
     "notConnected": "WhatsApp is not connected. You can preview and copy your enquiry.",
     "packageCode": "Package code",
@@ -547,7 +547,7 @@
       "Privasi"
     ],
     "footerDemo": "11 pakej Longs Borneo · Tempahan tertakluk pengesahan",
-    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd. menawarkan 11 pakej ini, dengan jadual, harga bagi seorang dan syarat tempahan yang dibekalkan oleh pengendali. Pertanyaan dihantar melalui WhatsApp; laman ini tidak menerima bayaran. Foto destinasi dan imej janaan ilustrasi dikenal pasti dalam Kredit foto. Testimoni contoh rekaan kekal ditandakan dengan jelas.",
+    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd. menawarkan 11 pakej ini, dengan jadual, harga bagi seorang dan syarat tempahan yang dibekalkan oleh pengendali. Pertanyaan dihantar melalui WhatsApp; laman ini tidak menerima bayaran. Testimoni contoh rekaan kekal ditandakan dengan jelas.",
     "privacyText": "Laman ini tidak menghantar jawapan borang ke pelayan. Pilihan bahasa disimpan pada peranti anda. Apabila anda memilih untuk menghantar pertanyaan, mesej dikongsi melalui WhatsApp. Jangan masukkan butiran pembayaran atau dokumen pengenalan dalam borang.",
     "notConnected": "WhatsApp belum disambungkan. Anda boleh melihat dan menyalin pertanyaan.",
     "packageCode": "Kod pakej",
@@ -673,7 +673,7 @@
       "隐私说明"
     ],
     "footerDemo": "11个Longs Borneo配套 · 预订须经确认",
-    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd.提供这11个配套，行程、每人价格及预订条款均由运营商提供。咨询通过WhatsApp发送；本网站不收取款项。目的地照片及生成的示意图均在图片来源中标明。虚构的示例评价仍保留清晰说明。",
+    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd.提供这11个配套，行程、每人价格及预订条款均由运营商提供。咨询通过WhatsApp发送；本网站不收取款项。虚构的示例评价仍保留清晰说明。",
     "privacyText": "本网站不会将表单答案发送至服务器。语言偏好保存在您的设备上。选择发送咨询时，信息将通过WhatsApp分享。请勿在表单填写付款资料或身份证件详情。",
     "notConnected": "WhatsApp尚未连接。您可以预览并复制咨询内容。",
     "packageCode": "配套编号",

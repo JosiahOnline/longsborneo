@@ -40,7 +40,7 @@
       "height": "960",
       "loading": "lazy",
       "decoding": "async",
-      "alt": "Illustration of visitors on a raised platform watching a sun bear in the forest below"
+      "alt": "Visitors on a raised platform watching a sun bear in the forest below"
     },
     "figureClass": "bear-plate",
     "columns": [
@@ -311,7 +311,6 @@
         "label": "IUCN Bear Specialist Group species profile"
       }
     ],
-    "note": "The walkway illustrations are artistic interpretations of the centre’s setting.",
     "headingId": "sun-bear-etiquette-title"
   },
   "closing": {

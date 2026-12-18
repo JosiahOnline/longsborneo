@@ -32,7 +32,7 @@ function journey(g,esc){
       <a class="button sepi-button" href="#airport-route">Explore the airport route</a>
     </div>
     <figure class="sepilok-hero-picture">
-      <img src="/assets/${image}" alt="Illustration of a Bornean orangutan climbing among rainforest branches" width="1350" height="900" fetchpriority="high" decoding="async">
+      <img src="/assets/${image}" alt="A Bornean orangutan climbing among rainforest branches" width="1350" height="900" fetchpriority="high" decoding="async">
     </figure>
   </header>
   <section id="airport-route" class="sepilok-route" aria-labelledby="sepilok-route-title" data-route-planner>
