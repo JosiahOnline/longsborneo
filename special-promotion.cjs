@@ -1,4 +1,4 @@
-module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
+module.exports = ({head,stylesheet,script,rate,whatsapp,terms,esc}) => {
   // Google Finance GBP/MYR, 18 December 2026 at 20:53 UTC. Round once per guest.
   const ringgitPerPound = 5.3459;
   const fare = ringgit => ({GBP:Math.round(ringgit / ringgitPerPound), MYR:ringgit});
@@ -11,17 +11,26 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
   const original = fare(rate);
   const originalChild = fare(584);
   const childRate = fare(543);
+  const originalSolo = fare(1216);
+  const soloRate = fare(Math.round(originalSolo.MYR * 0.95));
+  const familyRule = 'When one adult travels with children, the first child pays the promotional adult rate for two adults. Each additional child pays the child rate.';
   const groupRates = [
     {minimum:2, amount:fare(690), discount:5, label:'2 adults'},
     {minimum:3, amount:fare(679), discount:7, label:'3 adults'},
     {minimum:4, amount:fare(664), discount:9, label:'4 adults'},
     {minimum:5, amount:fare(642), discount:12, label:'5 adults'},
   ];
+  const currencySwitch = (id,label) => `<label class="currency-switch">
+      <select id="${id}" aria-label="${label}">
+        <option value="GBP">£ – United Kingdom</option>
+        <option value="MYR">RM – Malaysia</option>
+      </select>
+    </label>`;
   const highlights = [
-    {title:'Sepilok orangutans',image:'ai-sepilok.webp',alt:'A Bornean orangutan',description:'Watch for orangutans among the rainforest trees and learn how rescued young animals prepare for life in the wild.'},
-    {title:'Bornean sun bears',image:'ai-lb10-sun-bear.webp',alt:'A sun bear in a forest',description:'Meet the world’s smallest bear and discover the work of the Bornean Sun Bear Conservation Centre.'},
-    {title:'Labuk Bay',image:'ai-lb03-labuk-bay.webp',alt:'A proboscis monkey',description:'Look for Borneo’s remarkable long-nosed proboscis monkeys in the mangroves of Labuk Bay.'},
-    {title:'Rainforest Discovery Centre',image:'ai-lb04-rdc-canopy.webp',alt:'A canopy walkway',description:'Explore the rainforest from a new perspective on the canopy walkway at the Rainforest Discovery Centre.'},
+    {title:'Sepilok orangutans',image:'sepilok-orangutan.webp',alt:'Bornean orangutan at Sepilok Orangutan Rehabilitation Centre',description:'Watch for orangutans among the rainforest trees and learn how rescued young animals prepare for life in the wild.'},
+    {title:'Bornean sun bears',image:'sepilok-sun-bear.webp',alt:'Sun bear at the Bornean Sun Bear Conservation Centre in Sepilok',description:'Meet the world’s smallest bear and discover the work of the Bornean Sun Bear Conservation Centre.'},
+    {title:'Labuk Bay',image:'labuk-bay-proboscis-monkey.webp',alt:'Proboscis monkey at Labuk Bay',description:'Look for Borneo’s remarkable long-nosed proboscis monkeys in the mangroves of Labuk Bay.'},
+    {title:'Rainforest Discovery Centre',image:'sepilok-rdc-canopy.webp',alt:'Canopy walkway at the Rainforest Discovery Centre in Sepilok',description:'Explore the rainforest from a new perspective on the canopy walkway at the Rainforest Discovery Centre.'},
   ];
   const ornaments = `<div class="promo-festive-decor" aria-hidden="true"></div>`;
   return `<!doctype html>
@@ -63,12 +72,16 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
     <div class="promo-hero-copy">
       <p class="promo-eyebrow promo-festive-label">Christmas &amp; New Year Special</p>
       <h1 id="promotion-title">Give your family a Borneo adventure they’ll remember forever.</h1>
+      <div class="hero-booking">
+        <div>From <strong>${money(groupRates[3].amount)}</strong> per adult<small>For groups of 5 or more adults</small></div>
+        <a class="promo-button" href="#enquiry">Book Now</a>
+      </div>
       <p>Make this holiday season one to remember. Share a day of orangutans, sun bears, proboscis monkeys and rainforest discoveries with the people you love.</p>
       <div class="promo-hero-divider" aria-hidden="true"><span></span>✦ ✦ ✦ ✦ ✦<span></span></div>
       <p class="promo-hero-detail">A full-day wildlife adventure from Sandakan, Sabah.</p>
     </div>
     <div class="promo-hero-photo">
-      <img src="/assets/borneo-family.webp" alt="A family laughs together as a child points into the rainforest canopy" width="1254" height="1254" fetchpriority="high">
+      <img src="/assets/borneo-family.webp" alt="Illustration of a family exploring the rainforest at Sepilok, Sandakan" width="1254" height="1254" fetchpriority="high">
       ${ornaments}
     </div>
   </div>
@@ -84,22 +97,18 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
     <li><strong>Afternoon · Labuk Bay and rainforest</strong><p>Visit the proboscis monkeys and explore the Rainforest Discovery Centre. Lunch is included during the tour.</p></li>
     <li><strong>End of the day · Hotel drop-off</strong><p>After the last stop, we’ll take you back to your hotel in Sandakan.</p></li>
   </ol></div>
-  <div class="promo-inclusions"><div class="promo-inclusions-photo"><img src="/assets/ai-lb04-rdc-canopy.webp" alt="Rainforest canopy walkway" width="1280" height="853" loading="lazy"></div><h3>What's included in your tour?</h3>
+  <div class="promo-inclusions"><div class="promo-inclusions-photo"><img src="/assets/sepilok-rdc-canopy.webp" alt="Rainforest canopy walkway at Sepilok RDC" width="1280" height="853" loading="lazy"></div><h3>What's included in your tour?</h3>
     <ul>
       <li>Entrance fees to all four wildlife attractions</li>
-      <li>Lunch</li>
+      <li>Local Sabahan lunch</li>
+      <li>English-speaking guide</li>
       <li>Full-day transportation included</li></ul></div>
 </div></section>
 <section class="promo-offer" aria-labelledby="offer-title"><div class="promo-shell">
   <div class="promo-offer-inner">
     <div class="promo-offer-garnish" aria-hidden="true">✧ <span>✦</span> ✧</div>
-    <div class="promo-offer-heading"><p class="promo-eyebrow">Christmas &amp; New Year Group Special</p><h2 id="offer-title"><span>Save up to 12%</span>The more, the merrier!</h2><p>Find the total for your group of adults. Everyone aged 12 or over counts as an adult. Add children separately below.</p></div>
-    <label class="currency-switch">
-      <select id="promo-currency" aria-label="Display currency">
-        <option value="GBP">£ – United Kingdom</option>
-        <option value="MYR">RM – Malaysia</option>
-      </select>
-    </label>
+    <div class="promo-offer-heading"><p class="promo-eyebrow">Christmas &amp; New Year Group Special</p><h2 id="offer-title"><span>Save up to 12%</span>The more, the merrier!</h2><p>Everyone aged 12 or over counts as an adult. See below for children’s and solo rates.</p></div>
+    ${currencySwitch('promo-currency','Offer currency')}
     <div class="promo-rate-grid" aria-label="Adult group totals">
       ${groupRates.map(tier=>`<article class="promo-rate-card${tier.minimum===5?' promo-rate-best':''}">
         ${tier.minimum===5?'<div class="promo-best-value">Best value</div>':''}
@@ -108,30 +117,48 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
         <del>${money(original,tier.minimum)}</del>
         <p class="promo-rate-amount">${money(tier.amount,tier.minimum)}</p>
         <p class="promo-rate-unit">Group total</p>
+        <div class="adult-unit">${money(tier.amount)} per adult</div>
       </article>`).join('')}
     </div>
     <div class="promo-extra">
       <strong>6 or more adults?</strong>
       <span>Add ${money(groupRates[3].amount)} for each adult after the fifth.</span>
     </div>
-    <div class="promo-child-rate">
-      <div>
-        <span class="promo-discount">7% off</span>
-        <h3>Children aged 11 and under</h3>
-        <p>One fixed price per child for every group size.</p>
-      </div>
-      <div class="promo-child-price"><del>${money(originalChild)}</del><strong>${money(childRate)}</strong><span>per child</span></div>
+    <div class="promo-specials">
+      <article class="promo-child-rate">
+        <div><span class="promo-discount">7% off</span>
+          <h3>Children's Special Promo</h3>
+          <p>Aged 11 and under</p>
+        </div>
+        <div class="promo-child-price"><del>${money(originalChild)}</del><strong>${money(childRate)}</strong><span>per child</span></div>
+      </article>
+      <article class="promo-child-rate">
+        <div><span class="promo-discount">5% off</span>
+          <h3>Travelling solo?</h3>
+          <p>Enjoy the full day’s itinerary.</p>
+        </div>
+        <div class="promo-child-price"><del>${money(originalSolo)}</del><strong>${money(soloRate)}</strong><span>per solo traveller</span></div>
+      </article>
     </div>
-    <div class="promo-travel"><p><strong>Book by 4 Jan 2027</strong><br>Travel 20 Dec 2026 – 30 Jun 2027</p><p><strong>Full-day tour from Sandakan</strong><br>Minimum 2 adults per booking</p></div>
-    <a href="#enquiry" class="promo-button promo-offer-button">Book Now</a>
+    <p class="promo-family-rule">${familyRule}</p>
+    <div class="promo-travel"><p><strong>Book by 4 Jan 2027</strong><br>Travel 20 Dec 2026 – 30 Jun 2027</p><p><strong>Full-day tour from Sandakan</strong><br>Solo travellers welcome</p></div>
+    <div class="promo-deposit">
+      <div><strong>Secure your adventure with just a 20% deposit.</strong>
+      <span>Pay the remaining 80% upon arrival or before the tour starts, as agreed.</span></div>
+      <a href="#enquiry" class="promo-button promo-whatsapp promo-offer-button">Book Now</a>
+    </div>
   </div>
 </div></section>
 <section class="promo-shell promo-confidence" aria-labelledby="confidence-title">
   <div class="promo-confidence-intro"><p class="promo-eyebrow">Travel with confidence</p><h2 id="confidence-title">Explore with a local Sandakan operator.</h2><p>Book directly with Longs Borneo Travel &amp; Tour Sdn. Bhd. Our team is based in Sandakan and will personally confirm your dates, pickup and final booking details.</p><p class="promo-business-id">Company registration 1700755-P · Sandakan, Sabah</p></div>
   <div class="promo-faq"><h3>Before you book</h3>
     <details><summary>Where does the tour start and end?</summary><p>We’ll pick you up from Sandakan Airport or your hotel in Sandakan, take you to all four attractions and drop you off at your hotel at the end of the tour. For airport pick-up, please confirm your arrival time with us before booking.</p></details>
-    <details><summary>How does the group price work?</summary><p>Only travellers aged 12 and over count towards the adult group rate. Children aged 11 and under are ${money(childRate)} each, regardless of group size. A minimum of 2 adults is required per booking.</p></details>
-    <details><summary>How do I confirm my booking?</summary><p>Our team confirms availability, group total and payment instructions through WhatsApp. Your booking is secured when full payment is received and confirmed.</p></details>
+    <details><summary>How does the group price work?</summary><p>Solo travellers pay ${money(soloRate)}. For groups of two or more adults, the adult price depends on how many travellers are aged 12 or over. Children aged 11 and under pay ${money(childRate)} each. ${familyRule}</p></details>
+    <details><summary>How do I confirm my booking?</summary><p>Once we confirm availability, we’ll send payment instructions. Your booking is confirmed when we receive your 20% deposit. The remaining 80% is due upon arrival or before the tour starts, as agreed.</p></details>
+    <details><summary>What payment methods do you accept?</summary><p>We accept online bank transfers. We’ll provide our bank details once we confirm availability.</p></details>
+    <details id="cancellation"><summary>What is your cancellation and refund policy?</summary><p>Payments are generally non-refundable. We may offer a full or partial refund at our discretion, depending on the circumstances. Late cancellations may incur additional charges. Please contact us as soon as possible if your plans change.</p></details>
+    <details><summary>What happens if it rains?</summary><p>Tours generally continue in light rain. Heavy rain can affect wildlife sightings and activities, so your guide may adjust the itinerary for safety and comfort. Bring a lightweight raincoat or poncho.</p></details>
+    <details><summary>Are wildlife sightings guaranteed?</summary><p>Wildlife sightings aren’t guaranteed. The animals move freely and may be harder to spot in some weather conditions.</p></details>
     <details><summary>When can I travel with the festive offer?</summary><p>Book by 4 January 2027 for travel from 20 December 2026 to 30 June 2027, subject to availability.</p></details>
   </div>
 </section>
@@ -139,32 +166,75 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
   <div class="promo-booking-copy">
     <p class="promo-eyebrow promo-festive-label">Your festive adventure awaits</p>
     <h2 id="enquiry-title">Great adventures are even better together.</h2>
-    <p>Pick a date, bring your favourite people and enjoy the festive group rate together.</p>
-    <div class="promo-booking-image"><img src="/assets/borneo-friends.webp" alt="Four friends taking a selfie on a sunlit canopy walkway" width="1254" height="1254" loading="lazy"><div class="promo-booking-star" aria-hidden="true">✦</div></div>
+    <p>Pick a date for your solo trip or a day out with family and friends.</p>
+    <div class="promo-booking-image"><img src="/assets/borneo-friends.webp" alt="Illustration of friends taking a selfie on the canopy walkway at Sepilok, Sandakan" width="1254" height="1254" loading="lazy"><div class="promo-booking-star" aria-hidden="true">✦</div></div>
   </div>
   <div class="promo-form-panel">
-    <form id="promotion-form" data-whatsapp="${whatsapp}" data-prices='${JSON.stringify({childRate,groupRates})}'>
+    <form id="promotion-form" data-whatsapp="${whatsapp}" data-prices='${JSON.stringify({childRate,soloRate,groupRates})}'>
       <label for="guest-name">Your name</label><input id="guest-name" name="guestName" autocomplete="name" required maxlength="100" placeholder="Full name">
       <label for="travel-date">Preferred travel date</label><input type="date" name="travelDate" id="travel-date" min="2026-12-20" max="2027-06-30" required>
       <div class="promo-guest-fields">
-        <div><label for="adults">Adults (12 and over)</label><input type="number" id="adults" name="adults" min="2" max="99" step="1" value="2" required inputmode="numeric"></div>
+        <div><label for="adults">Adults (12 and over)</label><input type="number" id="adults" name="adults" min="1" max="99" step="1" value="2" required inputmode="numeric"></div>
         <div><label for="children">Children (11 and under)</label><input type="number" id="children" name="children" min="0" max="99" step="1" value="0" required inputmode="numeric"></div>
       </div>
       <label for="pickup">Pick-up point (optional)</label><input id="pickup" name="pickup" maxlength="180" placeholder="Sandakan Airport or your hotel name">
       <label for="requests">Special requirements (optional)</label>
-      <textarea id="requests" name="requests" rows="4" maxlength="400" aria-describedby="requirements-note" placeholder="Please let us know about any food allergies, dietary requirements, medical conditions, mobility needs or special requests so we can make your trip more comfortable."></textarea>
+      <textarea id="requests" name="requests" rows="4" maxlength="400" aria-describedby="requirements-note" placeholder="Tell us about any special requests. For allergies, medical or mobility needs, please ask us to contact you privately."></textarea>
       <p class="promo-form-note" id="requirements-note">Please share only what you're comfortable disclosing and what is relevant to your trip.</p>
+      ${currencySwitch('booking-currency','Booking currency')}
       <div class="promo-order-summary" id="booking-summary" aria-live="polite">
         <div><h3>Special Promo Total</h3><strong id="group-total">${pounds(groupRates[0].amount.GBP*2)}</strong></div>
+        <div class="promo-payment"><span>20% booking deposit</span><b id="deposit-total"></b></div>
+        <div class="promo-payment"><span>Remaining balance</span><b id="balance-total"></b></div>
         <p id="group-breakdown">Group - Total 2 adults</p>
+        <p id="family-note" hidden>${familyRule}</p>
       </div>
+      <p class="promo-form-note">Book Now opens WhatsApp with your details in a draft message. Review it before sending. <a href="#privacy-policy">Privacy policy</a></p>
       <button class="promo-button promo-whatsapp" type="submit">Book Now</button>
-      <p class="promo-form-note">WhatsApp will open with your booking enquiry ready to send. Our team will confirm availability and final price before payment.</p>
+      <p class="promo-form-note">Our team will confirm availability and payment arrangements.</p>
+      <p class="promo-form-note"><a href="#cancellation" id="policy-link">Cancellation and refund policy</a></p>
       <p id="enquiry-status" class="promo-status" aria-live="polite"></p>
       <noscript><p><a href="https://wa.me/${whatsapp}">Contact us on WhatsApp</a> with your date and group size.</p></noscript>
     </form>
   </div>
 </div></section>
+<section class="promo-legal" aria-label="Privacy and booking information">
+  <div class="promo-shell">
+    <div class="cookie-panel" id="cookie-settings" hidden>
+      <div><h2>Cookie preferences</h2>
+        <p>Optional advertising cookies would let Meta measure visits from Facebook and Instagram ads. Meta Pixel is currently off. You can book either way and change your choice in the footer.</p>
+        <p id="cookie-status" role="status"></p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" data-choice="reject">Reject optional</button>
+        <button type="button" data-choice="accept">Accept optional</button>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog class="promo-legal" id="policies" aria-labelledby="policies-title">
+  <div class="policy-head">
+    <h2 id="policies-title">Privacy, terms &amp; cookies</h2>
+    <form method="dialog"><button autofocus>Close</button></form>
+  </div>
+  <div class="policy-body">
+    <details id="privacy-policy">
+      <summary>Privacy policy</summary>
+      <a href="/assets/privacy-policy.pdf" download>Download Privacy policy (PDF)</a>
+      <p>Longs Borneo Travel &amp; Tour Sdn. Bhd., Sandakan, Sabah, Malaysia, handles your enquiry. We use your name, date, group size, pick-up point and requests to check availability, quote a price and arrange your tour.</p>
+      <p>Prices are calculated in your browser. Selecting Book Now on the form passes your entries to WhatsApp in a link to prepare your message. Our team receives the message when you send it. WhatsApp processes information under its <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>. The link may appear in your browser history. Leave sensitive details out of the form and ask us to discuss them privately.</p>
+      <p>Your enquiry goes to our team in Malaysia. We use booking information to take steps at your request and provide your tour. We may share necessary arrangements with guides and transport providers. Booking records are needed for the enquiry, tour and applicable legal and accounting obligations.</p>
+      <p>This page stores your cookie preference in this browser for six months where available. Advertising tracking is off. Following a social link opens the relevant platform, which has its own privacy practices.</p>
+      <p>To ask about your information, request access, correction or deletion, object to processing or withdraw consent, email <a href="mailto:enquiry@longsborneotour.com">enquiry@longsborneotour.com</a>. UK visitors may also complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
+    </details>
+    <details id="booking-terms">
+      <summary>Terms &amp; conditions</summary>
+      <a href="/assets/booking-terms.pdf" download>Download Terms &amp; conditions (PDF)</a>
+      ${terms.map(term=>`<h3>${esc(term.title)}</h3><ul>${term.clauses.map(clause=>`<li>${esc(clause)}</li>`).join('')}</ul>`).join('')}
+    </details>
+    <div id="cookie-options"></div>
+  </div>
+</dialog>
 </main>
 <footer class="promo-footer">
   <div class="footer-sky" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
@@ -172,7 +242,14 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
     <span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" alt="" width="1080" height="1080" loading="lazy"></span>
     <span>LONGS BORNEO<small>T R A V E L &amp; T O U R</small><span class="brand-registration">(1700755-P) L/N/ 13475</span></span>
   </div>
-  <div class="promo-tagline">Explore Nature. Experience Borneo</div>
+  <div class="footer-centre">
+    <div class="promo-tagline">Explore Nature. Experience Borneo</div>
+    <a href="#policies" aria-haspopup="dialog">Privacy, terms &amp; cookies</a>
+  </div>
+  <nav class="promo-social" aria-label="Social media">
+    <a href="https://web.facebook.com/longsborneotours" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 22v-9.1h3.1l.5-3.6h-3.6V7c0-1 .3-1.8 1.8-1.8h1.9V2.1c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.9v2.4H6.7v3.6h3.1V22h3.8Z"/></svg></a>
+    <a href="https://www.instagram.com/longsborneotour/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+  </nav>
 </footer>
 </body></html>`;
 };

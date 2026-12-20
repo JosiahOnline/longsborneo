@@ -263,9 +263,11 @@ const promotionPage={
   path:promotionPath,
   title:'Christmas & New Year Special – Sandakan Wildlife Day Tour',
   description:'Spend a day discovering Sandakan wildlife with Christmas group rates from £120 per adult for five or more adults. Travel through 30 June 2027.',
-  image:'ai-lb11-sepilok-orangutan.webp',
+  image:'borneo-family.webp',
 };
 writePage(promotionPath,specialPromotion({
+  terms:window.BOOKING_INFO.en.terms,
+  esc,
   head:head(promotionPage,{preload:true}),
   stylesheet:asset('special-promotion.css'),
   script:asset('special-promotion.js'),
