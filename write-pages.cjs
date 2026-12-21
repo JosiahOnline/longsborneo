@@ -80,7 +80,7 @@ function head(page,{robots=indexable?'index,follow,max-image-preview:large':'noi
   const imagePath=page.image && '/assets/'+page.image;
   const socialImage=imagePath && esc(absolute(imagePath));
   const schema=data.length ? `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':data}).replace(/</g,'\\u003c')}</script>` : '';
-  return `<meta charset="UTF-8">
+  return `<meta charset="UTF-8">${page.path === '/' ? '\n<meta name="facebook-domain-verification" content="26ikxu52iowoqzj7n440jazs3oz3x4" />' : ''}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173f32">
 <title>${title}</title>
