@@ -2,6 +2,7 @@ const fs=require('fs');
 const crypto=require('crypto');
 const guides=require('./guides.cjs');
 const sepilok=require('./sepilok-journey.cjs');
+const sitePolicies=require('./site-policies.cjs');
 const specialPromotion=require('./special-promotion.cjs');
 const wildlife=require('./wildlife-guide.cjs');
 for(const [slug,guide] of wildlife.articles){
@@ -115,12 +116,11 @@ function simpleHeader(){
 }
 
 function simpleFooter(){
-  return `<footer class="guide-footer"><div class="container">
-    <strong>${esc(siteName)}</strong>
-    <address>${esc(businessAddress.streetAddress)}, ${businessAddress.postalCode} Sandakan, Sabah, Malaysia</address>
-    ${link(telephone,'tel:'+telephone)}
-    <p>${esc(window.COPY.en.replyHours)}</p>
-  </div></footer>`;
+  return `<footer class="site-guide-footer">
+    <p>© 2026 Longs Borneo Travel &amp; Tour Sdn. Bhd.</p>
+    <i>Explore Nature. Experience Borneo.</i>
+    <a class="site-policy-link" href="#policies" aria-haspopup="dialog">Privacy, Terms &amp; Cookies</a>
+  </footer>`;
 }
 
 function homeFallback(){
@@ -230,13 +230,16 @@ ${pilot?'':`        <section><h2>Visitor information sources</h2>${list(g.source
   </main>`;
 }
 
+const policyMarkup=sitePolicies(window.BOOKING_INFO.en.terms,esc);
+const policyAssets=`<link rel="stylesheet" href="${asset('site-policies.css')}"><script defer src="${asset('site-policies.js')}"></script>`;
 function withPageLoader(html){
+  if(!html.includes('<footer')) html=html.replace('</body>',simpleFooter()+'</body>');
   const feedbackSrc=asset('feedback.js');
   const feedback=html.includes('src="'+feedbackSrc+'"')?'':'<script defer src="'+feedbackSrc+'"></script>';
   return html
-    .replace('</head>', '<style>'+loaderCss+'</style><script>'+loaderBoot+'</script>'+feedback+'</head>')
+    .replace('</head>', '<style>'+loaderCss+'</style><script>'+loaderBoot+'</script>'+feedback+policyAssets+'</head>')
     .replace(/<body\b[^>]*>/i, tag=>tag+loaderShell+'<div data-page-content>')
-    .replace('</body>', '</div></body>');
+    .replace('</body>', '</div>'+policyMarkup+'</body>');
 }
 
 function writePage(path,html){
@@ -266,8 +269,6 @@ const promotionPage={
   image:'borneo-family.webp',
 };
 writePage(promotionPath,specialPromotion({
-  terms:window.BOOKING_INFO.en.terms,
-  esc,
   head:head(promotionPage,{preload:true}),
   stylesheet:asset('special-promotion.css'),
   script:asset('special-promotion.js'),
@@ -283,7 +284,7 @@ for(const g of guides){
   const fieldGuide=wildlife.articles.get(g.slug);
   if(fieldGuide){
     const page=wildlife.render(fieldGuide,{
-      esc,asset,
+      esc,asset,footer:simpleFooter(),
       robots:indexable?'index,follow,max-image-preview:large':'noindex,follow',
       canonical:absolute(path),
       directory:path.slice(1),

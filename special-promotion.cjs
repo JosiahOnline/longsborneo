@@ -1,4 +1,4 @@
-module.exports = ({head,stylesheet,script,rate,whatsapp,terms,esc}) => {
+module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
   // Google Finance GBP/MYR, 18 December 2026 at 20:53 UTC. Round once per guest.
   const ringgitPerPound = 5.3459;
   const fare = ringgit => ({GBP:Math.round(ringgit / ringgitPerPound), MYR:ringgit});
@@ -155,7 +155,7 @@ module.exports = ({head,stylesheet,script,rate,whatsapp,terms,esc}) => {
     <details><summary>Where does the tour start and end?</summary><p>We’ll pick you up from Sandakan Airport or your hotel in Sandakan, take you to all four attractions and drop you off at your hotel at the end of the tour. For airport pick-up, please confirm your arrival time with us before booking.</p></details>
     <details><summary>How does the group price work?</summary><p>Solo travellers pay ${money(soloRate)}. For groups of two or more adults, the adult price depends on how many travellers are aged 12 or over. Children aged 11 and under pay ${money(childRate)} each. ${familyRule}</p></details>
     <details><summary>How do I confirm my booking?</summary><p>Once we confirm availability, we’ll send payment instructions. Your booking is confirmed when we receive your 20% deposit. The remaining 80% is due upon arrival or before the tour starts, as agreed.</p></details>
-    <details><summary>What payment methods do you accept?</summary><p>We accept online bank transfers. We’ll provide our bank details once we confirm availability.</p></details>
+    <details><summary>What payment methods do you accept?</summary><p>We accept payment by online bank transfer or PayPal. We’ll send payment instructions once we confirm availability.</p></details>
     <details id="cancellation"><summary>What is your cancellation and refund policy?</summary><p>Payments are generally non-refundable. We may offer a full or partial refund at our discretion, depending on the circumstances. Late cancellations may incur additional charges. Please contact us as soon as possible if your plans change.</p></details>
     <details><summary>What happens if it rains?</summary><p>Tours generally continue in light rain. Heavy rain can affect wildlife sightings and activities, so your guide may adjust the itinerary for safety and comfort. Bring a lightweight raincoat or poncho.</p></details>
     <details><summary>Are wildlife sightings guaranteed?</summary><p>Wildlife sightings aren’t guaranteed. The animals move freely and may be harder to spot in some weather conditions.</p></details>
@@ -198,43 +198,7 @@ module.exports = ({head,stylesheet,script,rate,whatsapp,terms,esc}) => {
     </form>
   </div>
 </div></section>
-<section class="promo-legal" aria-label="Privacy and booking information">
-  <div class="promo-shell">
-    <div class="cookie-panel" id="cookie-settings" hidden>
-      <div><h2>Cookie preferences</h2>
-        <p>Optional advertising cookies would let Meta measure visits from Facebook and Instagram ads. Meta Pixel is currently off. You can book either way and change your choice in the footer.</p>
-        <p id="cookie-status" role="status"></p>
-      </div>
-      <div class="cookie-actions">
-        <button type="button" data-choice="reject">Reject optional</button>
-        <button type="button" data-choice="accept">Accept optional</button>
-      </div>
-    </div>
-  </div>
-</section>
-<dialog class="promo-legal" id="policies" aria-labelledby="policies-title">
-  <div class="policy-head">
-    <h2 id="policies-title">Privacy, terms &amp; cookies</h2>
-    <form method="dialog"><button autofocus>Close</button></form>
-  </div>
-  <div class="policy-body">
-    <details id="privacy-policy">
-      <summary>Privacy policy</summary>
-      <a href="/assets/privacy-policy.pdf" download>Download Privacy policy (PDF)</a>
-      <p>Longs Borneo Travel &amp; Tour Sdn. Bhd., Sandakan, Sabah, Malaysia, handles your enquiry. We use your name, date, group size, pick-up point and requests to check availability, quote a price and arrange your tour.</p>
-      <p>Prices are calculated in your browser. Selecting Book Now on the form passes your entries to WhatsApp in a link to prepare your message. Our team receives the message when you send it. WhatsApp processes information under its <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>. The link may appear in your browser history. Leave sensitive details out of the form and ask us to discuss them privately.</p>
-      <p>Your enquiry goes to our team in Malaysia. We use booking information to take steps at your request and provide your tour. We may share necessary arrangements with guides and transport providers. Booking records are needed for the enquiry, tour and applicable legal and accounting obligations.</p>
-      <p>This page stores your cookie preference in this browser for six months where available. Advertising tracking is off. Following a social link opens the relevant platform, which has its own privacy practices.</p>
-      <p>To ask about your information, request access, correction or deletion, object to processing or withdraw consent, email <a href="mailto:enquiry@longsborneotour.com">enquiry@longsborneotour.com</a>. UK visitors may also complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
-    </details>
-    <details id="booking-terms">
-      <summary>Terms &amp; conditions</summary>
-      <a href="/assets/booking-terms.pdf" download>Download Terms &amp; conditions (PDF)</a>
-      ${terms.map(term=>`<h3>${esc(term.title)}</h3><ul>${term.clauses.map(clause=>`<li>${esc(clause)}</li>`).join('')}</ul>`).join('')}
-    </details>
-    <div id="cookie-options"></div>
-  </div>
-</dialog>
+
 </main>
 <footer class="promo-footer">
   <div class="footer-sky" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
@@ -242,14 +206,12 @@ module.exports = ({head,stylesheet,script,rate,whatsapp,terms,esc}) => {
     <span class="brand-logo"><img src="/assets/longs-borneo-logo.jpeg" alt="" width="1080" height="1080" loading="lazy"></span>
     <span>LONGS BORNEO<small>T R A V E L &amp; T O U R</small><span class="brand-registration">(1700755-P) L/N/ 13475</span></span>
   </div>
-  <div class="footer-centre">
-    <div class="promo-tagline">Explore Nature. Experience Borneo</div>
-    <a href="#policies" aria-haspopup="dialog">Privacy, terms &amp; cookies</a>
-  </div>
+  <div class="promo-tagline">Explore Nature. Experience Borneo</div>
   <nav class="promo-social" aria-label="Social media">
     <a href="https://web.facebook.com/longsborneotours" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 22v-9.1h3.1l.5-3.6h-3.6V7c0-1 .3-1.8 1.8-1.8h1.9V2.1c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.9v2.4H6.7v3.6h3.1V22h3.8Z"/></svg></a>
     <a href="https://www.instagram.com/longsborneotour/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
   </nav>
+  <a class="site-policy-link" href="#policies" aria-haspopup="dialog">Privacy, Terms &amp; Cookies</a>
 </footer>
 </body></html>`;
 };

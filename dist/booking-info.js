@@ -22,7 +22,7 @@
       {
         "title": "Payment",
         "clauses": [
-          "All payments must be made according to the payment instructions provided by the company.",
+          "We accept online bank transfers and PayPal. All payments must be made according to the payment instructions provided by the company.",
           "Prices are based on the package details confirmed at the time of booking.",
           "Any additional activities, meals, transportation, or services not included in the package will be charged separately."
         ]
@@ -154,7 +154,7 @@
       {
         "title": "Pembayaran",
         "clauses": [
-          "Semua bayaran mesti dibuat mengikut arahan pembayaran syarikat.",
+          "Kami menerima pindahan bank dalam talian dan PayPal. Semua bayaran mesti dibuat mengikut arahan pembayaran syarikat.",
           "Harga berdasarkan butiran pakej yang disahkan semasa tempahan.",
           "Aktiviti, makanan, pengangkutan atau perkhidmatan tambahan yang tidak termasuk dalam pakej akan dicaj berasingan."
         ]
@@ -286,7 +286,7 @@
       {
         "title": "付款",
         "clauses": [
-          "所有款项须按公司提供的付款说明支付。",
+          "我们接受网上银行转账和 PayPal 付款。 所有款项须按公司提供的付款说明支付。",
           "价格以预订时确认的配套详情为依据。",
           "配套未包含的额外活动、餐食、交通或服务将另行收费。"
         ]
@@ -502,7 +502,7 @@
       ],
       [
         "How do I pay?",
-        "Follow the company’s payment instructions. A 20% deposit secures your booking; the remaining balance must be paid upon arrival or before the tour starts, as agreed. No payment is collected on this website."
+        "We accept online bank transfers and PayPal. Follow the company’s payment instructions. A 20% deposit secures your booking; the remaining balance must be paid upon arrival or before the tour starts, as agreed. No payment is collected on this website."
       ],
       [
         "What is the minimum group size?",
@@ -628,7 +628,7 @@
       ],
       [
         "Bagaimana saya membayar?",
-        "Ikuti arahan pembayaran syarikat. Deposit 20% menjamin tempahan; baki perlu dibayar semasa ketibaan atau sebelum lawatan bermula, seperti dipersetujui. Tiada bayaran dikutip di laman ini."
+        "Kami menerima pindahan bank dalam talian dan PayPal. Ikuti arahan pembayaran syarikat. Deposit 20% menjamin tempahan; baki perlu dibayar semasa ketibaan atau sebelum lawatan bermula, seperti dipersetujui. Tiada bayaran dikutip di laman ini."
       ],
       [
         "Berapakah minimum peserta?",
@@ -754,7 +754,7 @@
       ],
       [
         "如何付款？",
-        "请按公司提供的付款说明支付。预订须付20%订金；尾款按约定于抵达时或行程开始前付清。本网站不收取款项。"
+        "我们接受网上银行转账和 PayPal 付款。 请按公司提供的付款说明支付。预订须付20%订金；尾款按约定于抵达时或行程开始前付清。本网站不收取款项。"
       ],
       [
         "最少需要几人？",

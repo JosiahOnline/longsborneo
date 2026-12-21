@@ -27,7 +27,7 @@ for (const folder of fs.readdirSync(root, {withFileTypes:true})) {
   articles.set(folder.name, article);
 }
 
-function render(article, {esc, robots, canonical, directory, asset}) {
+function render(article, {esc, robots, canonical, directory, asset, footer}) {
   // Copy fields are repository-authored and may use inline HTML for emphasis.
   const attr = (name, value) => value == null ? '' : ' '+name+'="'+esc(String(value))+'"';
   const heading = data => `<h2${attr('id',data.headingId)}>${data.title}</h2>`;
@@ -161,7 +161,7 @@ ${related ? `<section class="continue wrap" aria-labelledby="${esc(relatedId)}">
   </div>
 </section>` : ''}
 </main>
-<footer><p>© 2026 Longs Borneo Travel &amp; Tour Sdn. Bhd.</p><i>Explore Nature. Experience Borneo.</i></footer>
+${footer}
 </body>
 </html>
 `.replace(/^[ \t]+$/gm,'');
