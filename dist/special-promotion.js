@@ -135,3 +135,65 @@ form.addEventListener('submit', event => {
   form.dispatchEvent(new Event('whatsapp-handoff'));
   window.open(url, '_blank', 'noopener,noreferrer');
 });
+
+// Native scrolling throughout. Short screens and reduced motion use a static album.
+function setupAlbum(album) {
+  const stage = album.querySelector('.album-stage');
+  const cards = [...album.querySelectorAll('.memory')];
+  const dots = [...album.querySelectorAll('.album-nav button')];
+  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 590px) and (min-width: 320px)');
+  let index = -1, frame = 0;
+  function reveal(n, animate) {
+    if (index === n) return;
+    index = n;
+    cards.forEach((card, k) => {
+      card.hidden = k !== n;
+      card.classList.remove('playing');
+      dots[k].setAttribute('aria-current', String(n === k));
+    });
+    const card = cards[n];
+    if (animate) {
+      const images = [...card.querySelectorAll('img')];
+      images.forEach(img => { img.loading = 'eager'; });
+      Promise.all(images.map(img => img.decode())).then(() => {
+        if (index === n && motion.matches) card.classList.add('playing');
+      }).catch(() => {}); // Keep the finished photograph if a preview is unavailable.
+    }
+  }
+  function update() {
+    frame = 0;
+    if (!motion.matches) return;
+    const box = album.getBoundingClientRect();
+    const height = stage.offsetHeight;
+    const step = (box.height - height) / cards.length;
+    if (box.top > height * .7 || box.bottom < 0) {
+      index = -1;
+      return;
+    }
+    const n = Math.max(0, Math.min(cards.length - 1, Math.floor(-box.top / step)));
+    reveal(n, true);
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  function reset() {
+    index = -1;
+    album.classList.toggle('is-moving', motion.matches);
+    cards.forEach((card,k) => {
+      card.hidden = motion.matches && k !== 0;
+      card.classList.remove('playing');
+    });
+    update();
+  }
+  dots.forEach((dot,k) => dot.addEventListener('click', () => {
+    const box = album.getBoundingClientRect();
+    const step = (box.height - stage.offsetHeight) / cards.length;
+    window.scrollBy({top:box.top + (k + .5) * step,behavior:'instant'});
+    reveal(k,true);
+  }));
+  motion.addEventListener('change', reset);
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  reset();
+}
+setupAlbum(document.querySelector('.album'));

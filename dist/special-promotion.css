@@ -118,16 +118,6 @@
 .promo-hero-photo>img {height:100%;width:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 47%;display:block}
 .promo-hero-photo::after {content:"";position:absolute;inset:0;border:5px solid #d6ad6a75;pointer-events:none}
 .promo-festive-decor {position:absolute;top:-2px;right:-3px;width:23%;max-width:145px;aspect-ratio:3/2;z-index:1;pointer-events:none;background:url("/assets/christmas-garland.webp") top right/contain no-repeat}
-.promo-highlights {padding-block:68px 66px}
-.promo-section-head {max-width:760px;margin-bottom:28px}
-.promo-section-head>p:last-child {margin:0;color:#5d6c61;font-size:1.04rem}
-.promo-cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.promo-cards article {border-radius:11px;overflow:hidden;border:1px solid #e0d4c5;background:#fff;box-shadow:0 4px 16px #34542c12}
-.promo-cards img {width:100%;height:182px;object-fit:cover;display:block}
-.promo-cards article>div {padding:20px 18px;border-top:4px solid var(--promo-red)}
-.promo-cards article:nth-child(even)>div {border-top-color:var(--promo-forest)}
-.promo-cards h3 {font-size:1.15rem;line-height:1.25;color:var(--promo-forest);margin:0 0 7px}
-.promo-cards p {font-size:.96rem;line-height:1.5;color:#536358;margin:0}
 .promo-details {background:linear-gradient(150deg,#075537,#00351f);border-block:3px solid #d5ac66;padding:62px 0;color:#fff}
 .promo-details h2 {color:#fff}
 .promo-details .promo-eyebrow {color:#f5d38d}
@@ -324,10 +314,26 @@
   #requests {min-height:calc(10.85em + 24px)}
 }
 .promo-button {display:inline-flex;justify-content:center;align-items:center;min-height:53px;padding:12px 23px;border:0;border-radius:7px;background:var(--promo-gold);color:#243831;font-weight:800;text-decoration:none;font-size:1rem;cursor:pointer;line-height:1.25}
-.promo-button:hover {background:#f3d9a6}
+/* Match the raised pricing button without changing either button's width. */
+.hero-booking .promo-button {--edge:#af711e;background:var(--promo-gold)}
+.promo-form-panel .promo-whatsapp {--edge:#700c18;background:linear-gradient(#c4283a,#9e1624);margin-bottom:7px}
+:is(.hero-booking,.promo-form-panel) .promo-button {
+  border-radius:16px;
+  box-shadow:0 7px var(--edge),0 14px 22px #48081350;
+  transition:transform .15s,box-shadow .15s;
+}
+@media (hover:hover) {
+  :is(.hero-booking,.promo-form-panel) .promo-button:hover {transform:translateY(-2px)}
+}
+:is(.hero-booking,.promo-form-panel) .promo-button:active {
+  transform:translateY(5px);
+  box-shadow:0 2px var(--edge),0 4px 8px #48081350;
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.hero-booking,.promo-form-panel) .promo-button {transition:none}
+}
 .promo-button:focus-visible,.promotion input:focus-visible,.promotion textarea:focus-visible {outline:2px solid #b98321;outline-offset:3px}
 .promo-whatsapp {background:#c21b2d;color:#fff;width:100%;margin-top:4px;font-size:1.12rem;border:1px solid #9d1424;box-shadow:0 4px 12px #a51a292b}
-.promo-whatsapp:hover {background:#9d1325}
 .promo-form-note {font-size:.85rem;color:#59695f;margin:4px 0 0}
 .promo-status {margin:0;font-size:.88rem;color:#236b47}
 .promo-status:empty {display:none}
@@ -371,8 +377,6 @@
   .promo-hero-copy{padding:30px 24px}
   .promo-hero h1{font-size:clamp(2.6rem,5vw,3.5rem)}
 
-  .promo-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .promo-cards img{height:205px}
   .promo-details-grid,.promo-confidence{gap:30px}
   .promo-offer-inner{padding:36px 24px 29px}
   .promo-booking-grid{grid-template-columns:1fr;gap:24px}
@@ -391,12 +395,6 @@
   .promotion .promo-hero-copy>p:not(.promo-eyebrow){font-size:.99rem}
   .promo-hero-divider{margin-top:18px}
   .promo-festive-decor{width:19%}
-  .promo-highlights{padding-block:42px 43px}
-  .promo-cards{gap:11px}
-  .promo-cards img{height:136px}
-  .promo-cards article>div{padding:13px 11px 16px}
-  .promo-cards h3{font-size:1rem;margin-bottom:6px}
-  .promo-cards p{font-size:.88rem}
   .promo-details{padding:39px 0}
   .promo-details-grid,.promo-confidence{grid-template-columns:1fr;gap:24px}
   .promo-inclusions{padding:22px}
@@ -543,3 +541,71 @@
 }
 @media(max-width:359px){.fest-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.promotion #offer-title{max-width:9em;margin-inline:auto}.promotion #offer-title span{font-size:.86em}}
+
+/* Holiday album. The unenhanced layout shows all four completed photographs. */
+@font-face{font-family:Caveat;src:url('/assets/caveat-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+.album{color:#fff;text-align:center;background:#103a2c;--paper:#fffdf4;--gold:#ffd879}
+.album-stage{isolation:isolate;position:relative;overflow:hidden;padding:52px 16px;background:radial-gradient(ellipse at 50% 38%,#286449,#103b2e 69%,#092f25)}
+.album-stage:before,.album-stage:after{content:"";position:absolute;top:-6px;right:-8px;width:min(22vw,290px);aspect-ratio:1.5;background:url('/assets/christmas-garland.webp') top right / contain no-repeat;z-index:-1}
+.album-stage:after{left:-8px;transform:scaleX(-1)}
+.album-stars i{position:absolute;color:var(--gold);font:normal 1.5rem Georgia;z-index:-1}
+.album-stars i:nth-child(1){left:19%;top:22%}
+.album-stars i:nth-child(2){left:9%;top:68%;font-size:2rem}
+.album-stars i:nth-child(3){left:28%;bottom:12%}
+.album-stars i:nth-child(4){right:20%;top:25%;font-size:2rem}
+.album-stars i:nth-child(5){right:8%;top:62%}
+.album-stars i:nth-child(6){right:29%;bottom:14%}
+.promotion #highlights-title{color:white;font-size:clamp(1.65rem,3.35vw,3rem);text-wrap:balance;margin:0 auto 28px;max-width:70%}
+.album-scenes{width:100%;display:grid;gap:48px;justify-items:center}
+.album-deck{position:relative;width:min(80vw,560px);aspect-ratio:1/.85;margin:0 auto;container-type:inline-size}
+.memory figure{position:absolute;inset:0;margin:0;padding:3cqw 3cqw 0;background:var(--paper);box-shadow:0 16px 32px #0006;transform:rotate(-2deg)}
+.memory figure:before{content:"";position:absolute;z-index:1;top:-3.5cqw;left:34%;width:32%;height:7cqw;background:#ffc83de0;transform:rotate(3deg)}
+.memory figure img{width:100%;height:69cqw;object-fit:cover;display:block}
+.memory figcaption{font:700 8.5cqw/12cqw Caveat,cursive;color:#173f32}
+.memory h3{color:#fff5d9;font:700 clamp(1rem,1.6vw,1.28rem)/1.3 'DM Sans',sans-serif;text-wrap:balance;margin:24px auto 0}
+.snapshot,.album-nav{display:none}
+.promotion .album-book{margin:24px auto 8px;min-width:196px;border-radius:16px;color:#fff;font-size:1.2rem;background:linear-gradient(#ce2c40,#a11322);box-shadow:0 7px #6b0a14,0 13px 24px #0005;transition:transform .15s}
+.album-book:hover{transform:translateY(-2px)}
+.promotion .album-book:active{transform:translateY(5px);box-shadow:0 2px #6b0a14}
+.album.is-moving{height:340svh}
+.is-moving .album-stage{position:sticky;top:0;height:100svh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0;--size:min(43vw,620px,calc((100svh - 266px)/.9))}
+.is-moving .album-stage>*{flex:none}
+.is-moving .memory{grid-area:1/1;width:100%}
+.is-moving .memory[hidden]{display:none}
+.is-moving .album-deck{width:var(--size)}
+.is-moving .snapshot{display:block;position:absolute;inset:9% 0 auto;width:100%;height:82%;object-fit:cover;border-radius:4px;box-shadow:0 16px 30px #0006;opacity:0}
+.destination{--start:-120%;--spin:-30deg;--end:calc(-46% - 12px);--tilt:-10deg;--y:0%}
+.visitors{--start:120%;--spin:30deg;--end:calc(46% + 12px);--tilt:10deg;--y:0%}
+.is-moving .album-nav{display:flex;justify-content:center;margin:4px 0}
+.album-nav button{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;border:0;background:none;padding:0;border-radius:22px}
+.album-nav button:after{content:"";width:10px;height:10px;background:#ffffff82;border-radius:10px;transition:width .2s}
+.album-nav button[aria-current=true]:after{width:28px;background:var(--gold)}
+.album-nav button:hover:after{background:white}
+.album-nav button:focus-visible,.album-book:focus-visible{outline:2px solid var(--gold)}
+.is-moving .album-book{margin-top:0}
+@media(max-width:899px){
+ .is-moving .album-stage{--size:min(78vw,480px,calc((100svh - 292px)/1.76))}
+ .is-moving .album-deck{margin-block:calc(var(--size)*.36)}
+ .playing .album-deck{animation:album-settle .68s .98s ease-out forwards}
+ @keyframes album-settle{to{margin-block:calc(var(--size)*.15)}}
+ .is-moving .destination{--end:0%;--y:-46%}
+ .is-moving .visitors{--end:0%;--y:46%}
+ .is-moving #highlights-title{margin-bottom:18px}
+ .memory h3{max-width:90%;margin-top:18px}
+ .album-stars i:nth-child(3),.album-stars i:nth-child(6){display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .album-stars i{animation:twinkle 3s ease-in-out infinite}
+ .album-stars i:nth-child(even){animation-delay:-1.5s}
+ .playing .snapshot{animation:album-arrive .6s ease-out both,album-away .22s .89s forwards}
+ .playing .album-deck:after{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(#fff8d9 12%,transparent 70%);opacity:0;animation:album-flash .44s .76s}
+ .playing figure{animation:album-print .78s .96s ease-out both}
+ .playing figure img{animation:album-develop .84s .96s both}
+ .playing figcaption{animation:album-write .7s 1.5s steps(30) both}
+}
+@keyframes album-arrive{from{opacity:0;transform:translate(var(--start),var(--y)) rotate(var(--spin))}to{opacity:1;transform:translate(var(--end),var(--y)) rotate(var(--tilt))}}
+@keyframes album-away{from{opacity:1}to{opacity:0}}
+@keyframes album-flash{35%{opacity:.9}}
+@keyframes album-print{from{opacity:0;transform:scale(1.12) rotate(4deg)}to{opacity:1;transform:rotate(-2deg)}}
+@keyframes album-develop{from{filter:brightness(2) sepia(1)}to{filter:none}}
+@keyframes album-write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}

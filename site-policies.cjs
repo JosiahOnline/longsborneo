@@ -1,7 +1,7 @@
 module.exports = (terms, esc) => `<aside class="site-legal" id="cookie-choice" lang="en" aria-labelledby="cookie-heading" hidden>
   <div class="cookie-strip">
     <div><h2 id="cookie-heading">We care about your privacy</h2>
-      <p>May we remember your preferences, measure site use with Google Analytics and use Meta Pixel only on our special promotion page for ad measurement and remarketing?</p>
+      <p>May we save your preferences and use Google Analytics for visits and Meta Pixel for ads on our special promotion page?</p>
     </div>
     <div class="cookie-buttons">
       <div class="cookie-actions">
@@ -19,7 +19,6 @@ module.exports = (terms, esc) => `<aside class="site-legal" id="cookie-choice" l
   </div>
   <div class="policy-body">
     <p>Choose which optional cookies and similar technologies we may use. You can book with any choice.</p>
-    <div class="policy-links"><a href="#privacy-policy">Privacy policy</a><a href="#booking-terms">Terms &amp; conditions</a></div>
     <div class="cookie-actions"><button type="button" data-choice="accept">Allow All</button></div>
     <h3>Manage consent preferences</h3>
     <div class="purpose-row"><details><summary>Strictly Necessary Cookies</summary><p>We save your privacy choices in this browser so you do not have to repeat them on each page.</p></details><strong>Always active</strong></div>

@@ -100,9 +100,8 @@ body:has(#cookie-choice:not([hidden])) {padding-bottom:var(--notice-space)}
 #policies .policy-body {overflow:auto;overscroll-behavior:contain;padding:14px 24px 24px}
 #policies h3 {font-size:1.12rem;margin:20px 0 4px}
 #policies summary {font:600 1rem/1.45 var(--sans);color:#124331;overflow-wrap:anywhere}
-.policy-links {display:flex;gap:6px 20px;flex-wrap:wrap;margin:10px 0 14px}
 #policies a {color:#065136}
-#policies .policy-body .cookie-actions {width:fit-content}
+#policies .policy-body .cookie-actions {width:fit-content;margin-top:14px}
 #policies .policy-body .cookie-actions button {flex:auto;padding-inline:26px}
 .purpose-row {position:relative}
 .purpose-row summary {padding-right:68px;min-height:32px}

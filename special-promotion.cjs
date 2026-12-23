@@ -27,10 +27,10 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
       </select>
     </label>`;
   const highlights = [
-    {title:'Sepilok orangutans',image:'sepilok-orangutan.webp',alt:'Bornean orangutan at Sepilok Orangutan Rehabilitation Centre',description:'Watch for orangutans among the rainforest trees and learn how rescued young animals prepare for life in the wild.'},
-    {title:'Bornean sun bears',image:'sepilok-sun-bear.webp',alt:'Sun bear at the Bornean Sun Bear Conservation Centre in Sepilok',description:'Meet the world’s smallest bear and discover the work of the Bornean Sun Bear Conservation Centre.'},
-    {title:'Labuk Bay',image:'labuk-bay-proboscis-monkey.webp',alt:'Proboscis monkey at Labuk Bay',description:'Look for Borneo’s remarkable long-nosed proboscis monkeys in the mangroves of Labuk Bay.'},
-    {title:'Rainforest Discovery Centre',image:'sepilok-rdc-canopy.webp',alt:'Canopy walkway at the Rainforest Discovery Centre in Sepilok',description:'Explore the rainforest from a new perspective on the canopy walkway at the Rainforest Discovery Centre.'},
+    ['orangutan','sepilok-orangutan','Sepilok Orangutan Rehabilitation Centre','Unforgettable moments','A family watching a young orangutan climbing vines at Sepilok'],
+    ['bear','sepilok-sun-bear','Bornean Sun Bear Conservation Centre','Little bear, big smiles','Friends watching a distant sun bear from a raised observation platform'],
+    ['monkey','labuk-bay-proboscis-monkey','Labuk Bay Proboscis Monkey Sanctuary','Spot that nose!','A family spotting a proboscis monkey on a branch at Labuk Bay'],
+    ['canopy','rdc-giant-tree','Rainforest Discovery Centre','Beneath a giant','Four friends smiling at the foot of a towering rainforest tree at the Rainforest Discovery Centre']
   ];
   const ornaments = `<div class="promo-festive-decor" aria-hidden="true"></div>`;
   return `<!doctype html>
@@ -86,9 +86,25 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
     </div>
   </div>
 </section>
-<section class="promo-shell promo-highlights" aria-labelledby="highlights-title">
-  <div class="promo-section-head"><p class="promo-eyebrow">One day, four stops</p><h2 id="highlights-title">Four extraordinary encounters.</h2><p>Experience Sandakan’s iconic wildlife and rainforest in a single day.</p></div>
-  <div class="promo-cards">${highlights.map(item=>`<article><img src="/assets/${item.image}" alt="${item.alt}" width="1280" height="853" loading="lazy" decoding="async"><div><h3>${item.title}</h3><p>${item.description}</p></div></article>`).join('')}</div>
+<section class="album" aria-labelledby="highlights-title">
+  <div class="album-stage">
+    <div class="album-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
+    <h2 id="highlights-title">Four extraordinary encounters.</h2>
+    <div class="album-scenes" aria-live="polite" aria-atomic="true">
+      ${highlights.map(([key,photo,place,caption,alt],i)=>`<article class="memory" id="memory-${i}">
+        <div class="album-deck">
+          <img class="snapshot destination" src="/assets/${photo}.webp" alt="" loading="lazy" decoding="async">
+          <img class="snapshot visitors" src="/assets/${key}-visitors.webp" alt="" loading="lazy" decoding="async">
+          <figure><img src="/assets/${key}-memory.webp${['bear','canopy'].includes(key)?'?v=2':''}" alt="${alt}" loading="lazy" decoding="async"><figcaption>${caption}</figcaption></figure>
+        </div>
+        <h3>${place}</h3>
+      </article>`).join('')}
+    </div>
+    <nav class="album-nav" aria-label="Choose a wildlife encounter">
+      ${highlights.map((item,i)=>`<button type="button" aria-label="${i+1} of 4, ${item[2]}" aria-controls="memory-${i}"></button>`).join('')}
+    </nav>
+    <a class="promo-button album-book" data-book-now="encounters" href="#enquiry">Book Now</a>
+  </div>
 </section>
 <section class="promo-details" aria-labelledby="itinerary-title"><div class="promo-shell promo-details-grid">
   <div><p class="promo-eyebrow">Your day in Sandakan</p><h2 id="itinerary-title">From the first encounter to the treetops.</h2><ol class="promo-timeline">

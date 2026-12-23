@@ -82,6 +82,7 @@
       if (!promotion && e.target.closest('[data-enquire]')) event('enquiry_open');
       const button = promotion && e.target.closest('[data-book-now]')?.dataset.bookNow;
       if (button === 'hero') event('book_now_hero');
+      if (button === 'encounters') event('book_now_encounters');
       if (button === 'pricing') event('book_now_pricing');
       if (e.target.closest('#send-whatsapp,a[href^="https://wa.me/"]')) event('whatsapp_handoff');
     }, true);
@@ -194,7 +195,7 @@
     startEngagement();
   }
   if (promotion) {
-    for (const [placement, name] of [['hero','BookNowHero'], ['pricing','BookNowPricing']]) {
+    for (const [placement, name] of [['hero','BookNowHero'], ['encounters','BookNowEncounters'], ['pricing','BookNowPricing']]) {
       document.querySelectorAll('[data-book-now="' + placement + '"]').forEach(link =>
         link.addEventListener('click', () => track(name)));
     }
