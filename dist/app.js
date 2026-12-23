@@ -11,7 +11,14 @@ const feedback=window.NBJFeedback||{text:key=>key,begin:()=>()=>{},status:()=>{}
 const languages=['en','ms','zh'];
 let lang=new URLSearchParams(location.search).get('lang');
 let savedLang;
-try{savedLang=localStorage.getItem('nbj-language')}catch{}
+try{
+ const prefs=JSON.parse(localStorage.getItem('longsBorneo.preferences.v5'));
+ if(prefs?.functional===true&&prefs.expires>Date.now())savedLang=localStorage.getItem('nbj-language');
+}catch{}
+window.addEventListener('functional-preferences',e=>{
+ if(!e.detail) savedLang=undefined;
+ else if(!guideEnquiry) {try{localStorage.setItem('nbj-language',lang);savedLang=lang}catch{}}
+});
 if(!languages.includes(lang))lang=savedLang;
 if(guideEnquiry||!languages.includes(lang))lang='en';
 let c=COPY[lang],activeFilter='all',draft={},message='',lastFocus=null;
@@ -171,7 +178,7 @@ function openEnquiry(id){const f=$('#trip-form');for(const [k,v]of Object.entrie
 function updateConditional(){const f=$('#trip-form');f.elements.date.disabled=f.elements.flexible.checked;f.elements.date.required=!f.elements.flexible.checked;const children=Number(f.elements.children.value);$('#age-field').hidden=children<=0;f.elements.ages.required=children>0;if(children<=0)f.elements.ages.value='';updateRoomOptions();}
 function makeMessage(data){const t=TOURS.find(x=>x.id===data.package);const rows=[c.questionHeading,'',`${c.name}: ${data.name.trim()}`,`${c.package}: ${t?t.code+' · '+t[lang].title:c.choose}`,`${c.msgDate}: ${data.flexible?c.msgFlexible:data.date}`,`${c.msgAdults}: ${data.adults}`,`${c.msgChildren}: ${data.children}`];if(t&&SITE_CONFIG.packagePrices[t.id]?.variants){const option=SITE_CONFIG.packagePrices[t.id].variants.find(v=>v.id===data.room);rows.push(`${c.roomChoice}: ${option?c[option.id]+' — RM '+option.amount.toLocaleString('en-MY')+' '+c.perPerson:c.roomUnspecified}`);}else if(t&&Number.isFinite(SITE_CONFIG.packagePrices[t.id]?.amount)){rows.push(`${c.priceLabel}: RM ${SITE_CONFIG.packagePrices[t.id].amount.toLocaleString('en-MY')} ${c.perPerson}`);}if(Number(data.children)>0)rows.push(`${c.msgAges}: ${data.ages}`);if(data.pickup?.trim())rows.push(`${c.msgPickup}: ${data.pickup.trim()}`);if(data.requests?.trim())rows.push(`${c.msgRequests}: ${data.requests.trim()}`);rows.push('',c.msgEnd);if(t)rows.push(new URL(tourUrl(t),location.origin).href);return rows.join('\n');}
 function bind(){
- $('#language').addEventListener('change',e=>{const done=feedback.begin(null,feedback.text('loading'));readDraft();lang=e.target.value;try{localStorage.setItem('nbj-language',lang);savedLang=lang}catch{}const u=new URL(location.href);if(languageQuery())u.searchParams.set('lang',lang);else u.searchParams.delete('lang');history.replaceState({},'',u);document.body.classList.remove('modal-open');render().then(()=>done())});
+ $('#language').addEventListener('change',e=>{const done=feedback.begin(null,feedback.text('loading'));readDraft();lang=e.target.value;if(window.allowFunctional?.()){try{localStorage.setItem('nbj-language',lang);savedLang=lang}catch{}}const u=new URL(location.href);if(languageQuery())u.searchParams.set('lang',lang);else u.searchParams.delete('lang');history.replaceState({},'',u);document.body.classList.remove('modal-open');render().then(()=>done())});
  $('#menu-toggle').addEventListener('click',()=>{const n=$('#mobile-nav'),open=n.hidden;n.hidden=!open;$('#menu-toggle').setAttribute('aria-expanded',String(open));$('#header').classList.toggle('menu-open',open)});
  $('#app').onclick=e=>{const filterEl=e.target.closest('[data-filter]');if(filterEl){const done=feedback.begin(filterEl,feedback.text('packages'));filter(filterEl.dataset.filter);Promise.all($$('#tour-grid img').map(im=>feedback.imageReady(im))).then(()=>done());}const enquiry=e.target.closest('[data-enquire]');if(enquiry)openEnquiry(enquiry.dataset.enquire);const close=e.target.closest('[data-close]');if(close)closeDialog(close.closest('dialog'));const photo=e.target.closest('[data-photo]');if(photo)openPhoto(photo);if(e.target.closest('#mobile-nav a')){$('#mobile-nav').hidden=true;$('#menu-toggle').setAttribute('aria-expanded','false');$('#header').classList.remove('menu-open');}};
  $$('dialog').forEach(bindDialog);

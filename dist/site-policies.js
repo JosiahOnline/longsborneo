@@ -1,79 +1,276 @@
 (() => {
   'use strict';
   // A new tracking configuration must request a fresh choice before loading Meta.
-  const preferenceKey = 'longsBorneo.promo.preferences.v1';
-  const preferenceStatus = document.getElementById('cookie-status');
-  const choices = document.querySelectorAll('[data-choice]');
-  function showChoice(value) {
-    for (const button of choices) {
-      button.setAttribute('aria-pressed', String(button.dataset.choice === value));
+  const preferenceKey = 'longsBorneo.preferences.v5';
+  const gaId = 'G-KCYH30X0QG';
+  const promotion = /^\/special-promotion(?:\/index\.html|\/)?$/.test(location.pathname)
+    ? document.getElementById('promotion-form') : null;
+  const group = promotion ? 'Special promotion' : 'Regular website';
+
+  // Never copy arbitrary query values, click IDs or form fields into reports.
+  function campaignDetails() {
+    const params = new URLSearchParams(location.search);
+    const read = name => (params.get('utm_' + name) || '').toLowerCase();
+    const platforms = new Map([['fb','facebook'],['facebook','facebook'],['ig','instagram'],
+      ['instagram','instagram'],['th','threads'],['threads','threads']]);
+    const source = platforms.get(read('source'));
+    if (!source || read('medium') !== 'paid_social' || read('campaign') !== 'christmas_2026') return null;
+    const poster = {family:'FAM', friends:'FRI', wildlife:'WIL'};
+    const creative = read('content'), audience = read('term');
+    const content = Object.hasOwn(poster, creative) ? creative : '';
+    const term = /^(london|set0[1-5])$/.test(audience) ? audience : '';
+    const code = {facebook:'FB', instagram:'IG', threads:'TH'}[source];
+    const ref = [code, content ? poster[content] : 'UNK',
+      term === 'london' ? 'LON' : term.toUpperCase() || 'UNK'].join('-');
+    const tags = {utm_source:source, utm_medium:'paid_social', utm_campaign:'christmas_2026'};
+    if (content) tags.utm_content = content;
+    if (term) tags.utm_term = term;
+    return {ref, query:new URLSearchParams(tags).toString()};
+  }
+  const campaign = promotion && campaignDetails();
+  if (promotion) window.promoReference = () =>
+    gaActive && campaign && Date.now() < gaUntil ? campaign.ref : 'LB04-XMAS';
+  let gaUntil = 0;
+  let gaActive = false, gaLoaded = false, gaExpiry;
+  function analytics(allowed, expires) {
+    if (!['www.longsborneotour.com','longsborneotour.com'].includes(location.hostname)) return;
+    gaUntil = allowed ? expires : 0;
+    clearTimeout(gaExpiry);
+    if (!allowed || !(expires > Date.now())) {
+      gaActive = false;
+      window['ga-disable-' + gaId] = true;
+      for (const entry of document.cookie.split(';')) {
+        const name = entry.trim().split('=')[0];
+        if (!['_ga','_ga_KCYH30X0QG'].includes(name)) continue;
+        for (const suffix of ['', ';domain=' + location.hostname, ';domain=longsborneotour.com'])
+          document.cookie = name + '=;max-age=0;path=/' + suffix;
+      }
+      return;
     }
-    preferenceStatus.textContent = value === 'accept' ? 'Optional cookies accepted.' : 'Optional cookies rejected.';
+    gaExpiry = setTimeout(() => analytics(true, expires), Math.min(expires - Date.now(), 2147483647));
+    if (gaActive) return;
+    gaActive = true;
+    window['ga-disable-' + gaId] = false;
+    if (gaLoaded) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function tag() { window.dataLayer.push(arguments); }
+    tag('js', new Date());
+    // Only the approved campaign tags may appear in the reported page URL.
+    const source = document.referrer ? new URL(document.referrer).origin : '';
+    tag('config', gaId, {
+      content_group: group,
+      page_location: location.origin + location.pathname + (campaign ? '?' + campaign.query : ''),
+      page_referrer: source,
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_expires: 15552000, cookie_update: false
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+    document.head.append(script);
+    function event(name) {
+      if (gaActive && Date.now() < gaUntil) tag('event', name, {send_to: gaId, content_group: group});
+    }
+    document.addEventListener('click', e => {
+      if (!promotion && e.target.closest('[data-enquire]')) event('enquiry_open');
+      if (e.target.closest('a.promo-button[href="#enquiry"]')) event('book_now_click');
+      if (e.target.closest('#send-whatsapp,a[href^="https://wa.me/"]')) event('whatsapp_handoff');
+    }, true);
+    promotion?.addEventListener('whatsapp-handoff', () => event('whatsapp_handoff'));
+  }
+  const choices = document.querySelectorAll('[data-choice]');
+  const pixelId = '1544504827546468';
+
+  let allowedUntil = 0;
+  let started = false;
+  let expiryTimer;
+
+  function track(name) {
+    if (!promotion || !started || Date.now() >= allowedUntil) return;
+    try {
+      window.fbq(['PageView', 'ViewContent', 'Lead'].includes(name) ? 'track' : 'trackCustom', name);
+    } catch { /* Ad blockers must never interrupt a booking. */ }
   }
 
-  const panel = document.getElementById('cookie-settings');
-  const banner = panel.closest('section');
-  const dialog = document.getElementById('policies');
-  const options = document.getElementById('cookie-options');
-  let decided = false;
-  try {
-    const saved = JSON.parse(localStorage.getItem(preferenceKey));
-    if (saved?.expires > Date.now() && ['accept', 'reject'].includes(saved.value)) {
-      decided = true;
-      showChoice(saved.value);
+  // Only observe engagement on the promotion page while advertising consent is active.
+  const milestones = new Set();
+  let stopEngagement;
+  function startEngagement() {
+    if (!promotion || stopEngagement) return;
+    const controller = new AbortController();
+    const options = {signal: controller.signal, passive: true};
+    function once(name) {
+      if (controller.signal.aborted || Date.now() >= allowedUntil || milestones.has(name)) return;
+      milestones.add(name);
+      track(name);
     }
-  } catch {
-    // Visitors can still choose for this page when browser storage is unavailable.
+    function position() {
+      if (document.hidden) return;
+      const rate = document.querySelector('.promo-rate-grid');
+      const rect = rate?.getBoundingClientRect();
+      if (rect && rect.top < window.innerHeight && rect.bottom > 0) once('ViewPricing');
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      if (distance > 0 && window.scrollY >= distance * 0.75) once('Scroll75');
+    }
+    window.addEventListener('scroll', position, options);
+    window.addEventListener('resize', position, options);
+    promotion.addEventListener('input', event => {
+      if (event.target.matches('input, textarea')) once('StartBookingForm');
+    }, options);
+    document.querySelectorAll('.promo-confidence details').forEach(item =>
+      item.addEventListener('toggle', () => { if (item.open) once('viewFAQ'); }, options));
+    document.querySelectorAll('.currency-switch select').forEach(select =>
+      select.addEventListener('change', () => once('currencyChange'), options));
+
+    let remaining = 60000, since, timer;
+    function visibility() {
+      clearTimeout(timer);
+      const now = performance.now();
+      if (since !== undefined) remaining -= now - since;
+      since = undefined;
+      if (document.hidden) return;
+      position();
+      if (milestones.has('TimeOnPage60')) return;
+      since = now;
+      timer = setTimeout(() => {
+        if (!document.hidden) once('TimeOnPage60');
+      }, Math.max(0, remaining));
+    }
+    document.addEventListener('visibilitychange', visibility, options);
+    stopEngagement = () => {
+      controller.abort();
+      clearTimeout(timer);
+      stopEngagement = undefined;
+    };
+    visibility();
   }
-  function positionBanner() {
-    const footer = document.querySelector('footer');
-    if (footer) footer.before(banner);
+
+  function consent(value, expires) {
+    clearTimeout(expiryTimer);
+    allowedUntil = value === 'accept' ? expires : 0;
+    if (allowedUntil <= Date.now()) {
+      stopEngagement?.();
+      if (started) window.fbq('consent', 'revoke');
+      for (const name of ['_fbp', '_fbc']) {
+        for (const domain of ['', '; Domain=' + location.hostname]) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        }
+      }
+      return;
+    }
+    if (!promotion) return;
+    expiryTimer = setTimeout(() => {
+      if (Date.now() >= expires) consent('reject', 0);
+      else consent('accept', expires);
+    }, Math.min(expires - Date.now(), 2147483647));
+    if (started) {
+      window.fbq('consent', 'grant');
+      startEngagement();
+      return;
+    }
+    const q = window.fbq = window._fbq = function() {
+      if (q.callMethod) q.callMethod.apply(q, arguments);
+      else q.queue.push(arguments);
+    };
+    Object.assign(q, { push:q, loaded:true, version:'2.0', queue:[] });
+    q('set', 'autoConfig', false, pixelId);
+    q('init', pixelId);
+    started = true;
+    track('PageView');
+    if (promotion) track('ViewContent');
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.append(script);
+    startEngagement();
   }
-  positionBanner();
-  document.addEventListener('footer-rendered', positionBanner);
-  banner.hidden = decided;
-  panel.hidden = decided;
+  if (promotion) {
+    document.querySelectorAll('a.promo-button[href="#enquiry"]').forEach(link =>
+      link.addEventListener('click', () => track('BookNowClick')));
+    promotion.addEventListener('whatsapp-handoff', () => track('Lead'));
+  }
+  const banner = document.getElementById('cookie-choice');
+  const dialog = document.getElementById('policies');
+  const functional = document.getElementById('functional');
+  const targeting = document.getElementById('targeting');
+  const body = dialog.querySelector('.policy-body');
+  const hashes = ['#policies','#privacy-policy','#booking-terms','#cookie-settings'];
+  let prefs;
+  window.allowFunctional = () => prefs?.functional === true && prefs.expires > Date.now();
+
+  function reserveSpace() {
+    document.documentElement.style.setProperty('--notice-space', banner.hidden ? '0px' : banner.offsetHeight + 'px');
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(reserveSpace).observe(banner);
+  window.addEventListener('resize', reserveSpace);
+  function restoreControls() {
+    document.getElementById("analytics").checked = prefs?.analytics === true && prefs.expires > Date.now();
+    functional.checked = window.allowFunctional();
+    targeting.checked = prefs?.targeting === true && prefs.expires > Date.now();
+  }
+  function apply(saved) {
+    prefs = saved?.expires > Date.now() && typeof saved.functional === 'boolean' &&
+      typeof saved.targeting === 'boolean' ? saved : null;
+    restoreControls();
+    analytics(document.getElementById("analytics").checked, prefs?.expires);
+    banner.hidden = !!prefs;
+    reserveSpace();
+    if (!functional.checked) {
+      try {
+        localStorage.removeItem('nbj-language');
+        localStorage.removeItem('nbj-currency');
+      } catch {}
+    }
+    window.dispatchEvent(new CustomEvent('functional-preferences', {detail:functional.checked}));
+    consent(targeting.checked ? 'accept' : 'reject', prefs?.expires || 0);
+  }
+  function readPreferences() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(preferenceKey)); } catch {}
+    apply(saved);
+  }
+  readPreferences();
+  window.addEventListener('storage', event => {
+    if (event.key === preferenceKey || event.key === null) readPreferences();
+  });
   for (const button of choices) {
     button.addEventListener('click', () => {
-      const value = button.dataset.choice;
-      showChoice(value);
+      const action = button.dataset.choice;
       const expiry = new Date();
-      expiry.setMonth(expiry.getMonth() + 6);
-      try {
-        localStorage.setItem(preferenceKey, JSON.stringify({value, expires:expiry.getTime()}));
-      } catch {
-        // Keep the choice in memory for this visit.
-      }
-      decided = true;
-      panel.hidden = true;
-      banner.hidden = true;
+      expiry.setMonth(expiry.getMonth()+6);
+      const next = {
+        expires: expiry.getTime(),
+        analytics: action === "confirm" ? document.getElementById("analytics").checked : action === "accept",
+        functional: action === 'confirm' ? functional.checked : action === 'accept',
+        targeting: action === 'confirm' ? targeting.checked : action === 'accept'
+      };
+      try { localStorage.setItem(preferenceKey, JSON.stringify(next)); } catch {}
       if (dialog.open) dialog.close();
+      apply(next);
     });
   }
-
-  dialog.addEventListener('close', () => {
-    if (!decided) {
-      banner.querySelector('.policy-shell').append(panel);
-      banner.hidden = false;
-    }
-    if (['#policies','#privacy-policy','#booking-terms','#cookie-settings'].includes(location.hash)) {
-      history.replaceState(null, '', location.pathname + location.search);
-    }
-  });
-
   function openPolicy(hash) {
-    if (!['#policies','#privacy-policy','#booking-terms','#cookie-settings'].includes(hash)) return;
-    for (const section of dialog.querySelectorAll('details')) section.open = hash === '#' + section.id;
-    options.append(panel);
-    banner.hidden = true;
-    panel.hidden = false;
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
+    if (!hashes.includes(hash)) return;
+    if (!dialog.open) {
+      restoreControls();
+      for (const section of dialog.querySelectorAll('details')) section.open = false;
+      dialog.showModal();
+    }
+    const section = document.getElementById(hash.slice(1));
+    if (section?.matches('details')) {
+      section.open = true;
+      section.querySelector('summary').focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+    } else body.scrollTop = 0;
   }
-
+  dialog.addEventListener('close', () => {
+    if (hashes.includes(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  });
+  document.getElementById('show-purposes').addEventListener('click', () => openPolicy('#cookie-settings'));
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[href="#privacy-policy"], a[href="#policies"]');
-    if (!link) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !hashes.includes(link.hash)) return;
     event.preventDefault();
     openPolicy(link.hash);
   });

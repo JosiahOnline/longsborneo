@@ -107,46 +107,44 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
 <section class="promo-offer" aria-labelledby="offer-title"><div class="promo-shell">
   <div class="promo-offer-inner">
     <div class="promo-offer-garnish" aria-hidden="true">✧ <span>✦</span> ✧</div>
-    <div class="promo-offer-heading"><p class="promo-eyebrow">Christmas &amp; New Year Group Special</p><h2 id="offer-title"><span>Save up to 12%</span>The more, the merrier!</h2><p>Everyone aged 12 or over counts as an adult. See below for children’s and solo rates.</p></div>
-    ${currencySwitch('promo-currency','Offer currency')}
-    <div class="promo-rate-grid" aria-label="Adult group totals">
-      ${groupRates.map(tier=>`<article class="promo-rate-card${tier.minimum===5?' promo-rate-best':''}">
-        ${tier.minimum===5?'<div class="promo-best-value">Best value</div>':''}
-        <h3>${tier.label}</h3>
-        <div class="promo-discount">${tier.discount}% off</div>
-        <del>${money(original,tier.minimum)}</del>
-        <p class="promo-rate-amount">${money(tier.amount,tier.minimum)}</p>
-        <p class="promo-rate-unit">Group total</p>
-        <div class="adult-unit">${money(tier.amount)} per adult</div>
-      </article>`).join('')}
+    <p class="promo-eyebrow">Christmas &amp; New Year Group Special</p>
+    <h2 id="offer-title"><span>Save up to <b>12%</b></span>The more, the merrier!</h2>
+    <p class="fest-intro">Bring family and friends, and your price per person drops.</p>
+    <div class="promo-rate-grid fest-price">
+      <div>From <del>${money(original)}</del> <strong>${money(groupRates[3].amount)}</strong></div>
+      <div>per adult<small>for groups of 5+ adults</small></div>
     </div>
-    <div class="promo-extra">
-      <strong>6 or more adults?</strong>
-      <span>Add ${money(groupRates[3].amount)} for each adult after the fifth.</span>
+    <div class="fest-perks">
+      ${[
+        ['M15 21v-2a6 6 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a3 3 0 0 1 0 6 M17 14q5 1 5 7','Discounts grow with group size'],
+        ['M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M8 14q4 6 8 0 M9 9v.5 M15 9v.5','Children and solo travellers welcome'],
+        ['M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','Travel 20 Dec 2026 – 30 Jun 2027']
+      ].map(([path,label])=>`<div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>${label}</div>`).join('')}
     </div>
-    <div class="promo-specials">
-      <article class="promo-child-rate">
-        <div><span class="promo-discount">7% off</span>
-          <h3>Children's Special Promo</h3>
-          <p>Aged 11 and under</p>
-        </div>
-        <div class="promo-child-price"><del>${money(originalChild)}</del><strong>${money(childRate)}</strong><span>per child</span></div>
-      </article>
-      <article class="promo-child-rate">
-        <div><span class="promo-discount">5% off</span>
-          <h3>Travelling solo?</h3>
-          <p>Enjoy the full day’s itinerary.</p>
-        </div>
-        <div class="promo-child-price"><del>${money(originalSolo)}</del><strong>${money(soloRate)}</strong><span>per solo traveller</span></div>
-      </article>
-    </div>
-    <p class="promo-family-rule">${familyRule}</p>
-    <div class="promo-travel"><p><strong>Book by 4 Jan 2027</strong><br>Travel 20 Dec 2026 – 30 Jun 2027</p><p><strong>Full-day tour from Sandakan</strong><br>Solo travellers welcome</p></div>
-    <div class="promo-deposit">
-      <div><strong>Secure your adventure with just a 20% deposit.</strong>
-      <span>Pay the remaining 80% upon arrival or before the tour starts, as agreed.</span></div>
+    <div class="fest-pay">
+      <div><b>⏱ Offer ends 4 Jan 2027</b>
+        <strong>Secure it today with a 20% deposit.</strong>
+        Pay the remaining 80% on arrival or before the tour starts, as agreed.
+      </div>
       <a href="#enquiry" class="promo-button promo-whatsapp promo-offer-button">Book Now</a>
     </div>
+    <details class="fest-details">
+      <summary>Your discount is calculated automatically in the booking form · <b><span>See</span><span>Hide</span> group prices</b></summary>
+      <div class="fest-grid">
+        ${groupRates.map(tier=>`<article>
+          ${tier.minimum===5?'<strong class="fest-best">Best value</strong>':''}
+          <header><h3>${tier.label}</h3><b>${tier.discount}% off</b></header>
+          <strong>${money(tier.amount)}</strong>per adult
+          <footer><del>${money(original,tier.minimum)}</del> <b>${money(tier.amount,tier.minimum)}</b> group total</footer>
+        </article>`).join('')}
+      </div>
+      <p><b>6 or more adults?</b> Add just <b>${money(groupRates[3].amount)}</b> for each adult after the fifth.</p>
+      <div class="fest-pair">
+        <article><div><h3>Children, 11 &amp; under</h3>Promotional child rate</div><div><b>7% off</b><del>${money(originalChild)}</del> <strong>${money(childRate)}</strong></div></article>
+        <article><div><h3>Travelling solo?</h3>Enjoy the full day’s itinerary</div><div><b>5% off</b><del>${money(originalSolo)}</del> <strong>${money(soloRate)}</strong></div></article>
+      </div>
+      <p>Everyone aged 12 or over counts as an adult. ${familyRule}</p>
+    </details>
   </div>
 </div></section>
 <section class="promo-shell promo-confidence" aria-labelledby="confidence-title">

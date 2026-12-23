@@ -25,7 +25,12 @@ function updateCurrency(value) {
   updateSummary();
 }
 for (const selector of selectors) {
-  selector.addEventListener('change', () => updateCurrency(selector.value));
+  selector.addEventListener('change', () => {
+    updateCurrency(selector.value);
+    if (window.allowFunctional?.()) {
+      try { localStorage.setItem('nbj-currency', currency); } catch {}
+    }
+  });
 }
 
 function calculatePrice(adultCount, childCount) {
@@ -74,6 +79,15 @@ function initialiseQuote() {
 
 adults.addEventListener('input', updateSummary);
 children.addEventListener('input', updateSummary);
+window.addEventListener('functional-preferences', event => {
+  if (event.detail) {
+    try {
+      const saved = localStorage.getItem('nbj-currency');
+      if (['GBP','MYR'].includes(saved)) updateCurrency(saved);
+      else localStorage.setItem('nbj-currency', currency);
+    } catch {}
+  }
+});
 window.addEventListener('pageshow', initialiseQuote);
 initialiseQuote();
 
@@ -103,9 +117,11 @@ form.addEventListener('submit', event => {
     values.get('pickup').trim() ? 'Pickup: ' + values.get('pickup').trim() : '',
     values.get('requests').trim() ? 'Special requirements: ' + values.get('requests').trim() : '',
     'Please confirm availability and the exact payment amounts.',
+    'Ref: ' + (window.promoReference?.() || 'LB04-XMAS'),
   ].filter(Boolean).join('\n');
 
   const url = 'https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent(message);
   status.textContent = 'Your booking enquiry is ready. Review and send the message in WhatsApp.';
+  form.dispatchEvent(new Event('whatsapp-handoff'));
   window.open(url, '_blank', 'noopener,noreferrer');
 });

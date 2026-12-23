@@ -1,0 +1,58 @@
+{
+  "dateRanges": [
+    {
+      "startDate": "2026-12-20",
+      "endDate": "2027-01-04"
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "pagePath"
+    },
+    {
+      "name": "sessionSourceMedium"
+    },
+    {
+      "name": "sessionCampaignName"
+    },
+    {
+      "name": "eventName"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "totalUsers"
+    },
+    {
+      "name": "eventCount"
+    }
+  ],
+  "dimensionFilter": {
+    "andGroup": {
+      "expressions": [
+        {
+          "filter": {
+            "fieldName": "contentGroup",
+            "stringFilter": {
+              "matchType": "EXACT",
+              "value": "Special promotion"
+            }
+          }
+        },
+        {
+          "filter": {
+            "fieldName": "eventName",
+            "inListFilter": {
+              "values": [
+                "page_view",
+                "enquiry_open",
+                "book_now_click",
+                "whatsapp_handoff"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

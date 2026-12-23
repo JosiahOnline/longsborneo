@@ -471,3 +471,75 @@
 @media(max-width:1190px) {
   .promotion .promo-footer {gap:10px}
 }
+
+/* Christmas group offer */
+.promo-offer-inner{--gold:#f9db89;--pine:#153f33;--ivory:#fcf7e8;text-align:center;background:radial-gradient(ellipse 75% 72% at 50% 0,#cb3341,#80101b);border:none;border-radius:32px;box-shadow:0 18px 44px #62132240;padding:44px 5.5% 52px}
+.promo-offer-inner .promo-eyebrow{color:var(--gold);letter-spacing:.17em;margin:0 auto 16px;max-width:60%}
+.promotion #offer-title{font-size:clamp(2rem,5vw,4rem);color:white;font-weight:800;text-wrap:balance}
+#offer-title span{color:var(--gold);font-size:.65em;letter-spacing:-.035em}
+#offer-title b{display:block;font-size:4em;letter-spacing:-.075em;line-height:1.1;text-shadow:0 .04em #70111b80;padding-right:.075em}
+.promotion .fest-intro,.promotion .fest-details p{color:#fff2ed;margin:22px auto;line-height:1.5;font-size:1.06rem}
+.fest-price,.fest-price>div:first-child,.fest-perks,.fest-perks div,.fest-pay,.fest-grid header,.fest-pair article{display:flex;align-items:center;gap:12px}
+.fest-price,.fest-details article{background:var(--ivory);color:var(--pine);border-radius:22px}
+.fest-price{margin:28px auto 22px;width:fit-content;padding:16px 30px;font-weight:800;text-align:left}
+.fest-price strong,.fest-grid article>strong:not(.fest-best),.fest-pair strong{font:800 clamp(2.5rem,4.5vw,3.5rem)/1.1 Manrope,sans-serif;letter-spacing:-.055em}
+.fest-price small{display:block;font-size:.9rem;font-weight:500}
+.promo-offer-inner del{opacity:.65;font-weight:500}
+.fest-perks{justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.fest-perks div{background:#ffffff18;border:1px solid #ffffff50;padding:10px 16px;border-radius:30px;font-weight:700;font-size:.94rem;gap:8px}
+.fest-perks svg,.fest-details summary b,.fest-details p b{color:var(--gold);flex:none}
+.fest-pay{justify-content:space-between;text-align:left;padding:26px 32px;gap:24px;background:linear-gradient(110deg,#fbedbc,var(--gold));color:#695523;border:2px solid #fff4c7;border-radius:24px;line-height:1.5}
+.fest-pay b,.fest-grid header b,.fest-pair b{display:inline-block;background:#b61c2b;color:white;padding:5px 10px;border-radius:9px;font-size:.875rem}
+.fest-pay b{border-radius:24px;padding:6px 15px;box-shadow:0 3px 9px #7c151f44}
+.fest-pay strong{display:block;color:var(--pine);font:800 1.42rem/1.2 Manrope,sans-serif;letter-spacing:-.04em;margin:13px 0 7px}
+.promo-offer .fest-pay a{margin:0 0 7px;min-width:200px;min-height:60px;font-size:1.25rem;background:linear-gradient(#c4283a,#9e1624);border:0;border-radius:16px;box-shadow:0 7px #700c18,0 14px 22px #75101e59;transition:transform .15s,box-shadow .15s}
+.fest-pay a:hover{transform:translateY(-2px)}
+.promo-offer .fest-pay a:active{transform:translateY(5px);box-shadow:0 2px #700c18,0 4px 8px #75101e50}
+.fest-details summary{cursor:pointer;list-style:none;padding:14px 0;line-height:1.55;margin-top:6px}
+.fest-details summary::-webkit-details-marker,.fest-details summary span+span,.fest-details[open] summary span:first-child{display:none}
+.fest-details[open] summary span+span{display:inline}
+.fest-details summary b{white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.fest-details summary b:after{content:'';display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 3px 8px}
+.fest-details[open] summary b:after{transform:rotate(225deg);margin-bottom:0}
+.fest-grid,.fest-pair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;text-align:left;margin-top:20px}
+.fest-details article{position:relative;padding:22px;font-weight:600}
+.fest-grid header,.fest-pair article{justify-content:space-between}
+.fest-details h3{color:inherit;margin:0;font:800 1.1rem/1.25 Manrope,sans-serif}
+.fest-grid h3,.fest-best{text-transform:uppercase;letter-spacing:.08em;font-size:.875rem}
+.fest-grid article>strong:not(.fest-best){display:block;margin:16px 0 6px}
+.fest-grid footer{border-top:1px solid #948a734d;margin-top:20px;padding-top:16px;font-size:.94rem;font-weight:400}
+.fest-grid article:last-child{background:linear-gradient(140deg,#24674e,#102e26);outline:3px solid var(--gold);color:white}
+.fest-grid article:last-child :is(h3,strong:not(.fest-best)){color:var(--gold)}
+.fest-grid article:last-child header b,.fest-best{background:var(--gold);color:#771122}
+.fest-best{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:5px 14px;border-radius:24px;border:2px solid white;box-shadow:0 4px 9px #0003}
+.fest-pair{grid-template-columns:1fr 1fr}
+.fest-pair h3{margin-bottom:6px}
+.fest-pair article>div+div{text-align:right}
+.fest-pair b{display:block;width:fit-content;margin:0 0 5px auto}
+.fest-pair strong{font-size:1.95rem}
+.promotion .fest-details p:last-child{max-width:74ch;font-size:1rem;margin-bottom:0}
+@media(max-width:1050px){
+ .fest-grid{grid-template-columns:1fr 1fr;row-gap:28px}
+ .fest-pair{grid-template-columns:1fr}
+ .fest-perks{flex-direction:column;align-items:stretch;width:fit-content;margin-inline:auto}
+}
+@media(max-width:760px){
+ .promo-offer .promo-shell{width:calc(100% - 24px)}
+ .promo-offer-inner{padding:clamp(46px,14vw,88px) 16px 15px;border-radius:24px}
+ .promo-offer-inner .promo-eyebrow{max-width:100%;font-size:.8rem;letter-spacing:.09em}
+ .promotion #offer-title{font-size:clamp(2rem,8.5vw,3rem)}
+ #offer-title span{font-size:.84em}
+ .fest-price,.fest-pay{flex-direction:column;text-align:center;padding:18px 12px;width:100%;gap:10px}
+ .fest-price strong{font-size:clamp(2rem,11vw,3rem)}
+ .fest-perks{width:100%;text-align:left}
+ .fest-pay{padding:22px 16px;gap:18px}
+ .promo-offer .fest-pay a{width:100%;min-width:0}
+ .fest-grid{column-gap:10px}
+ .fest-details article{padding:20px 12px}
+ .fest-grid header{flex-direction:column;align-items:start;gap:6px}
+ .fest-grid article>strong:not(.fest-best){font-size:clamp(1.55rem,7vw,2.5rem)}
+ .fest-pair article{flex-wrap:wrap}
+ .fest-pair article>div+div{margin-left:auto}
+}
+@media(max-width:359px){.fest-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.promotion #offer-title{max-width:9em;margin-inline:auto}.promotion #offer-title span{font-size:.86em}}
