@@ -74,7 +74,7 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
       <h1 id="promotion-title">Give your family a Borneo adventure they’ll remember forever.</h1>
       <div class="hero-booking">
         <div>From <strong>${money(groupRates[3].amount)}</strong> per adult<small>For groups of 5 or more adults</small></div>
-        <a class="promo-button" href="#enquiry">Book Now</a>
+        <a class="promo-button" data-book-now="hero" href="#enquiry">Book Now</a>
       </div>
       <p>Make this holiday season one to remember. Share a day of orangutans, sun bears, proboscis monkeys and rainforest discoveries with the people you love.</p>
       <div class="promo-hero-divider" aria-hidden="true"><span></span>✦ ✦ ✦ ✦ ✦<span></span></div>
@@ -126,7 +126,7 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
         <strong>Secure it today with a 20% deposit.</strong>
         Pay the remaining 80% on arrival or before the tour starts, as agreed.
       </div>
-      <a href="#enquiry" class="promo-button promo-whatsapp promo-offer-button">Book Now</a>
+      <a href="#enquiry" data-book-now="pricing" class="promo-button promo-whatsapp promo-offer-button">Book Now</a>
     </div>
     <details class="fest-details">
       <summary>Your discount is calculated automatically in the booking form · <b><span>See</span><span>Hide</span> group prices</b></summary>
@@ -160,7 +160,7 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
     <details><summary>When can I travel with the festive offer?</summary><p>Book by 4 January 2027 for travel from 20 December 2026 to 30 June 2027, subject to availability.</p></details>
   </div>
 </section>
-<section class="promo-booking" id="enquiry" aria-labelledby="enquiry-title"><div class="promo-shell promo-booking-grid">
+<section class="promo-booking" id="enquiry" tabindex="-1" aria-labelledby="enquiry-title"><div class="promo-shell promo-booking-grid">
   <div class="promo-booking-copy">
     <p class="promo-eyebrow promo-festive-label">Your festive adventure awaits</p>
     <h2 id="enquiry-title">Great adventures are even better together.</h2>

@@ -15,7 +15,7 @@ function visit(path,analytics=true,targeting=true) {
 for(const path of ['/','/guides/','/tours/lb04/','/special-promotion-other/']){
  const {window,scripts}=visit(path);
  assert.equal(scripts.length,1);assert.equal(window.fbq,undefined);
- assert.equal(window.dataLayer[1][2].content_group,'Regular website');
+ assert.equal(window.dataLayer.find(x=>x[1]==='page_view')[2].content_group,'Regular website');
 }
 const rows=fs.readFileSync('analytics/campaign-links.csv','utf8').trim().split('\n').slice(1);
 for(const row of rows){
@@ -23,12 +23,14 @@ for(const row of rows){
  const path=url.replace('https://www.longsborneotour.com','').replace('{{site_source_name}}','ig')+'&email=private#private';
  const {context,window,scripts,elements}=visit(path);
  assert.equal(scripts.length,2);
- assert.equal(window.dataLayer[1][2].content_group,'Special promotion');
+ assert.equal(window.dataLayer.find(x=>x[1]==='page_view')[2].content_group,'Special promotion');
  assert(!JSON.stringify(window.dataLayer).includes('private'));
  const ref=[({facebook:'FB',threads:'TH'})[src]||'IG',poster.slice(0,3).toUpperCase(),set.toUpperCase()].join('-');
  assert.equal(window.promoReference(),ref);
  elements['promotion-form']['whatsapp-handoff']();
- assert.equal(window.dataLayer.at(-1)[1],'whatsapp_handoff');
+ assert.equal(window.dataLayer.at(-1)[1],'generate_lead');
+ assert.equal(window.dataLayer.filter(x=>x[1]==='page_view').length,1);
+ assert.equal(window.fbq.queue.filter(x=>x[1]==='PageView').length,1);
  assert.equal(window.fbq.queue.at(-1)[1],'Lead');
  context.applyGA(false,0);assert.equal(window.promoReference(),'LB04-XMAS');
  assert.equal(visit(path,false,false).scripts.length,0);

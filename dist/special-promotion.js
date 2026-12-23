@@ -5,6 +5,16 @@ const date = form.elements.travelDate;
 const adults = form.elements.adults;
 const children = form.elements.children;
 const status = document.getElementById('enquiry-status');
+// Focus and scroll without a hash navigation triggering another Meta PageView.
+const bookingSection = document.getElementById('enquiry');
+for (const link of document.querySelectorAll('a[href="#enquiry"]')) {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    bookingSection.focus({preventScroll:true});
+    bookingSection.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  });
+}
 const groupTotal = document.getElementById('group-total');
 const groupBreakdown = document.getElementById('group-breakdown');
 const prices = JSON.parse(form.dataset.prices);

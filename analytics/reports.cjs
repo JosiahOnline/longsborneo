@@ -13,7 +13,7 @@ function query([value, fields]) {
     metrics:[{name:'totalUsers'},{name:'eventCount'}],
     dimensionFilter:{andGroup:{expressions:[
       {filter:{fieldName:'contentGroup',stringFilter:{matchType:'EXACT',value}}},
-      {filter:{fieldName:'eventName',inListFilter:{values:['page_view','enquiry_open','book_now_click','whatsapp_handoff']}}}
+      {filter:{fieldName:'eventName',inListFilter:{values:['page_view','enquiry_open','book_now_click','book_now_hero','book_now_pricing','generate_lead','whatsapp_handoff']}}}
     ]}}
   };
 }

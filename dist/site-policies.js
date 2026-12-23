@@ -55,29 +55,37 @@
     gaLoaded = true;
     window.dataLayer = window.dataLayer || [];
     function tag() { window.dataLayer.push(arguments); }
+    // Disable automatic page views before initialisation so each visit gets one labelled event.
+    tag('set', {send_page_view:false, content_group:group});
     tag('js', new Date());
     // Only the approved campaign tags may appear in the reported page URL.
     const source = document.referrer ? new URL(document.referrer).origin : '';
-    tag('config', gaId, {
+    const page = {
       content_group: group,
       page_location: location.origin + location.pathname + (campaign ? '?' + campaign.query : ''),
-      page_referrer: source,
+      page_referrer: source
+    };
+    tag('config', gaId, {
+      ...page, send_page_view:false,
       allow_google_signals: false, allow_ad_personalization_signals: false,
       cookie_expires: 15552000, cookie_update: false
     });
+    event('page_view');
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
     document.head.append(script);
     function event(name) {
-      if (gaActive && Date.now() < gaUntil) tag('event', name, {send_to: gaId, content_group: group});
+      if (gaActive && Date.now() < gaUntil) tag('event', name, {send_to: gaId, ...page});
     }
     document.addEventListener('click', e => {
       if (!promotion && e.target.closest('[data-enquire]')) event('enquiry_open');
-      if (e.target.closest('a.promo-button[href="#enquiry"]')) event('book_now_click');
+      const button = promotion && e.target.closest('[data-book-now]')?.dataset.bookNow;
+      if (button === 'hero') event('book_now_hero');
+      if (button === 'pricing') event('book_now_pricing');
       if (e.target.closest('#send-whatsapp,a[href^="https://wa.me/"]')) event('whatsapp_handoff');
     }, true);
-    promotion?.addEventListener('whatsapp-handoff', () => event('whatsapp_handoff'));
+    promotion?.addEventListener('whatsapp-handoff', () => event('generate_lead'));
   }
   const choices = document.querySelectorAll('[data-choice]');
   const pixelId = '1544504827546468';
@@ -186,8 +194,10 @@
     startEngagement();
   }
   if (promotion) {
-    document.querySelectorAll('a.promo-button[href="#enquiry"]').forEach(link =>
-      link.addEventListener('click', () => track('BookNowClick')));
+    for (const [placement, name] of [['hero','BookNowHero'], ['pricing','BookNowPricing']]) {
+      document.querySelectorAll('[data-book-now="' + placement + '"]').forEach(link =>
+        link.addEventListener('click', () => track(name)));
+    }
     promotion.addEventListener('whatsapp-handoff', () => track('Lead'));
   }
   const banner = document.getElementById('cookie-choice');
