@@ -598,14 +598,25 @@
  .album-stars i{animation:twinkle 3s ease-in-out infinite}
  .album-stars i:nth-child(even){animation-delay:-1.5s}
  .playing .snapshot{animation:album-arrive .6s ease-out both,album-away .22s .89s forwards}
- .playing .album-deck:after{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(#fff8d9 12%,transparent 70%);opacity:0;animation:album-flash .44s .76s}
+ /* Each camera fires once, around the edges of the developing print. */
+ .playing .camera-pops{position:absolute;inset:0;z-index:3;pointer-events:none}
+ .playing .camera-pops i{position:absolute;left:var(--x);top:var(--y);width:clamp(34px,var(--diameter),108px);aspect-ratio:1;opacity:0;background:radial-gradient(circle,#fff 0 5%,#fffdeaed 8%,#ffdc8490 19%,#ffbf4326 42%,transparent 70%);animation:camera-pop .29s var(--at) ease-out}
+ .camera-pops i:before,.camera-pops i:after{content:"";position:absolute;inset:5%;background:white;clip-path:polygon(50% 0,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0 50%,46% 46%)}
+ .camera-pops i:after{inset:23%;transform:rotate(45deg)}
+ .camera-pops i:nth-child(1){--x:5%;--y:22%;--diameter:16cqw;--at:.67s}
+ .camera-pops i:nth-child(2){--x:93%;--y:68%;--diameter:13cqw;--at:.79s}
+ .camera-pops i:nth-child(3){--x:78%;--y:6%;--diameter:20cqw;--at:.86s}
+ .camera-pops i:nth-child(4){--x:14%;--y:77%;--diameter:18cqw;--at:.98s}
+ .camera-pops i:nth-child(5){--x:98%;--y:31%;--diameter:16cqw;--at:1.09s}
+ .camera-pops i:nth-child(6){--x:25%;--y:4%;--diameter:12cqw;--at:1.24s}
+ .camera-pops i:nth-child(7){--x:83%;--y:81%;--diameter:17cqw;--at:1.33s}
  .playing figure{animation:album-print .78s .96s ease-out both}
  .playing figure img{animation:album-develop .84s .96s both}
  .playing figcaption{animation:album-write .7s 1.5s steps(30) both}
 }
 @keyframes album-arrive{from{opacity:0;transform:translate(var(--start),var(--y)) rotate(var(--spin))}to{opacity:1;transform:translate(var(--end),var(--y)) rotate(var(--tilt))}}
 @keyframes album-away{from{opacity:1}to{opacity:0}}
-@keyframes album-flash{35%{opacity:.9}}
+@keyframes camera-pop{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-12deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(7deg)}50%{opacity:.55}}
 @keyframes album-print{from{opacity:0;transform:scale(1.12) rotate(4deg)}to{opacity:1;transform:rotate(-2deg)}}
 @keyframes album-develop{from{filter:brightness(2) sepia(1)}to{filter:none}}
 @keyframes album-write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}

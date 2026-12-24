@@ -87,26 +87,18 @@ async function pageImages(){
   progress.value=total?loaded:1;
  };
  update();
- const slow=setTimeout(()=>{
-  if(token===gateSerial)document.getElementById('loader-note').textContent=text('slow');
- },6000);
- const results=await Promise.all(images.map(img=>imageReady(img).then(ok=>{
+ // Let late images finish in the background without blocking navigation.
+ const ready=Promise.all(images.map(img=>imageReady(img).then(ok=>{
   if(ok)loaded++;
-  update();
+  if(token===gateSerial)update();
   return ok;
  })));
- clearTimeout(slow);
+ let timer;
+ await Promise.race([ready,new Promise(resolve=>{timer=setTimeout(resolve,2500)})]);
+ clearTimeout(timer);
  if(token!==gateSerial)return false;
- if(results.every(Boolean)){reveal();return true;}
- document.getElementById('loader-note').textContent=text('partial');
- const retry=document.getElementById('loader-retry');
- retry.textContent=text('retry');
- retry.hidden=false;
- const proceed=document.getElementById('loader-continue');
- proceed.textContent=text('continue');
- proceed.hidden=false;
- proceed.onclick=()=>{++gateSerial;reveal();};
- return false;
+ reveal();
+ return true;
 }
 function navigation(href){
  navigating=true;

@@ -53,6 +53,26 @@
     window['ga-disable-' + gaId] = false;
     if (gaLoaded) return;
     gaLoaded = true;
+    // GA enhanced measurement can flush a queued scroll after opt-out.
+    // Gate only GA collection at send time, without resetting the booking form.
+    const blocked = input => {
+      if (gaActive && Date.now() < gaUntil) return false;
+      try {
+        const url = new URL(input?.url || input, location.href);
+        return /(^|\.)(google-analytics\.com|analytics\.google\.com)$/.test(url.hostname)
+          && /\/collect\/?$/.test(url.pathname);
+      } catch { return false; }
+    };
+    const nav = window.navigator;
+    const beacon = nav?.sendBeacon;
+    if (beacon) nav.sendBeacon = function(url, data) {
+      return blocked(url) || beacon.call(this, url, data);
+    };
+    const request = window.fetch;
+    if (request) window.fetch = function(input, options) {
+      if (blocked(input)) return Promise.resolve(new Response(null, {status: 204}));
+      return request.call(this, input, options);
+    };
     window.dataLayer = window.dataLayer || [];
     function tag() { window.dataLayer.push(arguments); }
     // Disable automatic page views before initialisation so each visit gets one labelled event.
@@ -161,8 +181,14 @@
     if (allowedUntil <= Date.now()) {
       stopEngagement?.();
       if (started) window.fbq('consent', 'revoke');
+      const domains = ['', '; Domain=' + location.hostname];
+      if (/^(www\.)?longsborneotour\.com$/.test(location.hostname))
+        domains.push('; Domain=longsborneotour.com');
+      // Meta also writes a parent-domain cookie on the Sites preview.
+      if (location.hostname === 'orangutan-journey.josiahsoh.chatgpt.site' && (started || prefs))
+        domains.push('; Domain=josiahsoh.chatgpt.site');
       for (const name of ['_fbp', '_fbc']) {
-        for (const domain of ['', '; Domain=' + location.hostname]) {
+        for (const domain of domains) {
           document.cookie = name + '=; Max-Age=0; Path=/' + domain;
         }
       }
@@ -242,6 +268,7 @@
     apply(saved);
   }
   readPreferences();
+  window.addEventListener('pageshow', event => { if (event.persisted) readPreferences(); });
   window.addEventListener('storage', event => {
     if (event.key === preferenceKey || event.key === null) readPreferences();
   });

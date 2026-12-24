@@ -93,6 +93,7 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
     <div class="album-scenes" aria-live="polite" aria-atomic="true">
       ${highlights.map(([key,photo,place,caption,alt],i)=>`<article class="memory" id="memory-${i}">
         <div class="album-deck">
+          <span class="camera-pops" aria-hidden="true">${'<i></i>'.repeat(7)}</span>
           <img class="snapshot destination" src="/assets/${photo}.webp" alt="" loading="lazy" decoding="async">
           <img class="snapshot visitors" src="/assets/${key}-visitors.webp" alt="" loading="lazy" decoding="async">
           <figure><img src="/assets/${key}-memory.webp${['bear','canopy'].includes(key)?'?v=2':''}" alt="${alt}" loading="lazy" decoding="async"><figcaption>${caption}</figcaption></figure>
