@@ -118,7 +118,7 @@
   function track(name) {
     if (!promotion || !started || Date.now() >= allowedUntil) return;
     try {
-      window.fbq(['PageView', 'ViewContent', 'Lead'].includes(name) ? 'track' : 'trackCustom', name);
+      window.fbq(['PageView', 'ViewContent'].includes(name) ? 'track' : 'trackCustom', name);
     } catch { /* Ad blockers must never interrupt a booking. */ }
   }
 
@@ -225,7 +225,7 @@
       document.querySelectorAll('[data-book-now="' + placement + '"]').forEach(link =>
         link.addEventListener('click', () => track(name)));
     }
-    promotion.addEventListener('whatsapp-handoff', () => track('Lead'));
+    promotion.addEventListener('whatsapp-handoff', () => track('BookNowWhatsApp'));
   }
   const banner = document.getElementById('cookie-choice');
   const dialog = document.getElementById('policies');

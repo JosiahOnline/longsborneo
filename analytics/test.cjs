@@ -31,10 +31,11 @@ for(const row of rows){
  assert.equal(window.dataLayer.at(-1)[1],'generate_lead');
  assert.equal(window.dataLayer.filter(x=>x[1]==='page_view').length,1);
  assert.equal(window.fbq.queue.filter(x=>x[1]==='PageView').length,1);
- assert.equal(window.fbq.queue.at(-1)[1],'Lead');
+ assert.equal(window.fbq.queue.filter(x=>x[0]==='trackCustom' && x[1]==='BookNowWhatsApp').length,1);
+ assert.equal(window.fbq.queue.some(x=>x[1]==='Lead'),false);
  context.applyGA(false,0);assert.equal(window.promoReference(),'LB04-XMAS');
  assert.equal(visit(path,false,false).scripts.length,0);
  assert.equal(visit(path,true,false).window.fbq,undefined);
  assert.equal(visit(path,false,true).window.dataLayer,undefined);
 }
-console.log('Regular routes, campaign links, consent combinations and lead events passed.');
+console.log('Regular routes, campaign links, consent combinations and WhatsApp handoff events passed.');
