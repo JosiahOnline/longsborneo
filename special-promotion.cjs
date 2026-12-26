@@ -20,12 +20,20 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
     {minimum:4, amount:fare(664), discount:9, label:'4 adults'},
     {minimum:5, amount:fare(642), discount:12, label:'5 adults'},
   ];
-  const currencySwitch = (id,label) => `<label class="currency-switch">
+  const currencySwitch = (id,label) => `<label class="currency-switch" data-visibility="hide">
       <select id="${id}" aria-label="${label}">
         <option value="GBP">£ – United Kingdom</option>
         <option value="MYR">RM – Malaysia</option>
       </select>
     </label>`;
+  const countdown = place => `<div class="offer-clock clock-${place}">
+    <div class="clock-message">${place === 'form' ? 'Don’t miss your festive discount!' : 'Limited-time festive offer'}</div>
+    <div class="clock-units" role="timer" aria-label="Time remaining to book" aria-live="off" hidden>
+      ${['Days','Hrs','Mins','Secs'].map(unit=>`<span><span class="clock-digit"></span> <span class="clock-unit">${unit}</span></span>`).join('')}
+    </div>
+    <div class="clock-date">Offer ends <time datetime="2027-01-08T23:59:00Z">8 January 2027 at 11:59 pm UK time</time></div>
+    <div class="clock-ended">This festive offer has ended.<br><a href="https://wa.me/${whatsapp}">Contact us</a> to enquire about our latest packages and availability.</div>
+  </div>`;
   const highlights = [
     ['orangutan','sepilok-orangutan','Sepilok Orangutan Rehabilitation Centre','Unforgettable moments','A family watching a young orangutan climbing vines at Sepilok'],
     ['bear','sepilok-sun-bear','Bornean Sun Bear Conservation Centre','Little bear, big smiles','Friends watching a distant sun bear from a raised observation platform'],
@@ -73,10 +81,11 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
       <p class="promo-eyebrow promo-festive-label">Christmas &amp; New Year Special</p>
       <h1 id="promotion-title">Give your family a Borneo adventure they’ll remember forever.</h1>
       <div class="hero-booking">
+        ${countdown('hero')}
         <div>From <strong>${money(groupRates[3].amount)}</strong> per adult<small>For groups of 5 or more adults</small></div>
         <a class="promo-button" data-book-now="hero" href="#enquiry">Book Now</a>
       </div>
-      <p>Make this holiday season one to remember. Share a day of orangutans, sun bears, proboscis monkeys and rainforest discoveries with the people you love.</p>
+      <p><strong>Book now. Travel any time in 2027.</strong> Share a day of orangutans, sun bears, proboscis monkeys and rainforest discoveries with the people you love.</p>
       <div class="promo-hero-divider" aria-hidden="true"><span></span>✦ ✦ ✦ ✦ ✦<span></span></div>
       <p class="promo-hero-detail">A full-day wildlife adventure from Sandakan, Sabah.</p>
     </div>
@@ -135,13 +144,13 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
       ${[
         ['M15 21v-2a6 6 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a3 3 0 0 1 0 6 M17 14q5 1 5 7','Discounts grow with group size'],
         ['M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M8 14q4 6 8 0 M9 9v.5 M15 9v.5','Children and solo travellers welcome'],
-        ['M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','Travel 20 Dec 2026 – 30 Jun 2027']
+        ['M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','Travel 1 Jan – 31 Dec 2027']
       ].map(([path,label])=>`<div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>${label}</div>`).join('')}
     </div>
     <div class="fest-pay">
-      <div><b>⏱ Offer ends 4 Jan 2027</b>
-        <strong>Secure it today with a 20% deposit.</strong>
-        Pay the remaining 80% on arrival or before the tour starts, as agreed.
+      <div>${countdown('pricing')}
+        <strong>Secure your 2027 adventure with just a 20% deposit.</strong>
+        <span class="offer-only">Pay the remaining 80% on arrival or before the tour starts, as agreed.</span>
       </div>
       <a href="#enquiry" data-book-now="pricing" class="promo-button promo-whatsapp promo-offer-button">Book Now</a>
     </div>
@@ -174,7 +183,8 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
     <details id="cancellation"><summary>What is your cancellation and refund policy?</summary><p>Payments are generally non-refundable. We may offer a full or partial refund at our discretion, depending on the circumstances. Late cancellations may incur additional charges. Please contact us as soon as possible if your plans change.</p></details>
     <details><summary>What happens if it rains?</summary><p>Tours generally continue in light rain. Heavy rain can affect wildlife sightings and activities, so your guide may adjust the itinerary for safety and comfort. Bring a lightweight raincoat or poncho.</p></details>
     <details><summary>Are wildlife sightings guaranteed?</summary><p>Wildlife sightings aren’t guaranteed. The animals move freely and may be harder to spot in some weather conditions.</p></details>
-    <details><summary>When can I travel with the festive offer?</summary><p>Book by 4 January 2027 for travel from 20 December 2026 to 30 June 2027, subject to availability.</p></details>
+    <details class="offer-only"><summary>When can I travel with this special offer?</summary><p>Book by 11:59 pm UK time on 8 January 2027 and enjoy your wildlife adventure any time between 1 January and 31 December 2027, subject to availability.</p></details>
+    <details class="offer-only"><summary>Can I book now and travel later?</summary><p>Absolutely! Secure your promotional price with a 20% deposit and look forward to your Borneo adventure later in 2027.</p></details>
   </div>
 </section>
 <section class="promo-booking" id="enquiry" tabindex="-1" aria-labelledby="enquiry-title"><div class="promo-shell promo-booking-grid">
@@ -185,9 +195,11 @@ module.exports = ({head,stylesheet,script,rate,whatsapp}) => {
     <div class="promo-booking-image"><img src="/assets/borneo-friends.webp" alt="Illustration of friends taking a selfie on the canopy walkway at Sepilok, Sandakan" width="1254" height="1254" loading="lazy"><div class="promo-booking-star" aria-hidden="true">✦</div></div>
   </div>
   <div class="promo-form-panel">
+    ${countdown('form')}
     <form id="promotion-form" data-whatsapp="${whatsapp}" data-prices='${JSON.stringify({childRate,soloRate,groupRates})}'>
       <label for="guest-name">Your name</label><input id="guest-name" name="guestName" autocomplete="name" required maxlength="100" placeholder="Full name">
-      <label for="travel-date">Preferred travel date</label><input type="date" name="travelDate" id="travel-date" min="2026-12-20" max="2027-06-30" required>
+      <label for="travel-date">Preferred travel date</label><input type="date" name="travelDate" id="travel-date" min="2027-01-01" max="2027-12-31" aria-describedby="travel-date-note" required>
+      <p class="promo-form-note" id="travel-date-note">Choose any available date in 2027.</p>
       <div class="promo-guest-fields">
         <div><label for="adults">Adults (12 and over)</label><input type="number" id="adults" name="adults" min="1" max="99" step="1" value="2" required inputmode="numeric"></div>
         <div><label for="children">Children (11 and under)</label><input type="number" id="children" name="children" min="0" max="99" step="1" value="0" required inputmode="numeric"></div>

@@ -8,7 +8,7 @@ const reports = {
 };
 function query([value, fields]) {
   return {
-    dateRanges:[{startDate:'2026-12-20',endDate:'2027-01-04'}],
+    dateRanges:[{startDate:'2026-12-20',endDate:'2027-01-08'}],
     dimensions:[...fields,'eventName'].map(name=>({name})),
     metrics:[{name:'totalUsers'},{name:'eventCount'}],
     dimensionFilter:{andGroup:{expressions:[

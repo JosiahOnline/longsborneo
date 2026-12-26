@@ -5,10 +5,57 @@ const date = form.elements.travelDate;
 const adults = form.elements.adults;
 const children = form.elements.children;
 const status = document.getElementById('enquiry-status');
+// The final bookable minute is 23:59 GMT on 8 January, inclusive.
+const clocks = [...document.querySelectorAll('.offer-clock')];
+const cutoff = Date.parse(clocks[0].querySelector('time').dateTime) + 60000;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let clockTimer;
+function refreshOffer() {
+  clearTimeout(clockTimer);
+  const ms = cutoff - Date.now();
+  if (!(ms > 0)) {
+    document.documentElement.classList.add('offer-expired');
+    for (const link of document.querySelectorAll('[data-book-now]')) {
+      link.removeAttribute('href');
+      link.setAttribute('aria-disabled', 'true');
+    }
+    for (const field of form.elements) field.disabled = true;
+    return false;
+  }
+  const remaining = Math.ceil(ms / 1000);
+  const parts = [Math.floor(remaining/86400), Math.floor(remaining/3600)%24,
+    Math.floor(remaining/60)%60, remaining%60];
+  const urgent = ms <= 86400000 ? 'Last chance! Offer ends today!' :
+    ms <= 172800000 ? 'Final 48 hours to book!' :
+    ms <= 604800000 ? 'Final week to secure your festive discount!' : '';
+  for (const clock of clocks) {
+    const message = clock.querySelector('.clock-message');
+    const label = urgent || (clock.classList.contains('clock-form') ? 'Don’t miss your festive discount!' : 'Limited-time festive offer');
+    if (message.textContent !== label) message.textContent = label;
+    clock.querySelector('.clock-units').hidden = false;
+    clock.querySelectorAll('.clock-digit').forEach((digit,i) => {
+      const value = String(parts[i]).padStart(2,'0');
+      if (digit.textContent === value) return;
+      if (digit.textContent && !reduced.matches && digit.animate)
+        digit.animate([{transform:'translateY(-2px)',opacity:.7},{transform:'none',opacity:1}],180);
+      digit.textContent = value;
+    });
+  }
+  clockTimer = setTimeout(refreshOffer, ms % 1000 || 1000);
+  return true;
+}
+window.addEventListener('pageshow', refreshOffer);
+document.addEventListener('visibilitychange', refreshOffer);
+refreshOffer();
 // Focus and scroll without a hash navigation triggering another Meta PageView.
 const bookingSection = document.getElementById('enquiry');
 for (const link of document.querySelectorAll('a[href="#enquiry"]')) {
   link.addEventListener('click', event => {
+    if (link.hasAttribute('data-book-now') && !refreshOffer()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     bookingSection.focus({preventScroll:true});
@@ -35,12 +82,11 @@ function updateCurrency(value) {
   updateSummary();
 }
 for (const selector of selectors) {
-  selector.addEventListener('change', () => {
-    updateCurrency(selector.value);
-    if (window.allowFunctional?.()) {
-      try { localStorage.setItem('nbj-currency', currency); } catch {}
-    }
-  });
+  const wrapper = selector.closest('.currency-switch');
+  selector.addEventListener('change', () => updateCurrency(wrapper.dataset.visibility === 'show' ? selector.value : 'GBP'));
+  new MutationObserver(() => {
+    if (wrapper.dataset.visibility !== 'show') updateCurrency('GBP');
+  }).observe(wrapper, {attributes:true, attributeFilter:['data-visibility']});
 }
 
 function calculatePrice(adultCount, childCount) {
@@ -84,20 +130,11 @@ function initialiseQuote() {
   for (const field of [adults, children]) {
     if (field.value === '') field.value = field.defaultValue;
   }
-  updateCurrency(selectors[0].value);
+  updateCurrency(selectors[0].closest('[data-visibility]').dataset.visibility === 'show' ? selectors[0].value : 'GBP');
 }
 
 adults.addEventListener('input', updateSummary);
 children.addEventListener('input', updateSummary);
-window.addEventListener('functional-preferences', event => {
-  if (event.detail) {
-    try {
-      const saved = localStorage.getItem('nbj-currency');
-      if (['GBP','MYR'].includes(saved)) updateCurrency(saved);
-      else localStorage.setItem('nbj-currency', currency);
-    } catch {}
-  }
-});
 window.addEventListener('pageshow', initialiseQuote);
 initialiseQuote();
 
@@ -107,7 +144,7 @@ document.getElementById('policy-link').addEventListener('click', () => {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
+  if (!refreshOffer() || !form.reportValidity()) return;
   const values = new FormData(form);
   const adultCount = Number(values.get('adults'));
   const childCount = Number(values.get('children'));

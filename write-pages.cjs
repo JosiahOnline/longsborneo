@@ -265,7 +265,7 @@ const promotionTour=tours.find(t=>t.code==='LB04');
 const promotionPage={
   path:promotionPath,
   title:'Christmas & New Year Special – Sandakan Wildlife Day Tour',
-  description:'Spend a day discovering Sandakan wildlife with Christmas group rates from £120 per adult for five or more adults. Travel through 30 June 2027.',
+  description:'Spend a day discovering Sandakan wildlife with Christmas group rates from £120 per adult for five or more adults. Book by 8 January 2027 for travel throughout 2027.',
   image:'borneo-family.webp',
 };
 writePage(promotionPath,specialPromotion({

@@ -620,3 +620,37 @@
 @keyframes album-print{from{opacity:0;transform:scale(1.12) rotate(4deg)}to{opacity:1;transform:rotate(-2deg)}}
 @keyframes album-develop{from{filter:brightness(2) sepia(1)}to{filter:none}}
 @keyframes album-write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+
+/* Festive offer deadline */
+.promo-form-panel .currency-switch[data-visibility="hide"],
+.clock-ended,.clock-units[hidden]{display:none}
+.offer-clock{font:600 .92rem/1.4 'DM Sans',sans-serif;text-align:center;text-wrap:balance;min-width:0}
+.clock-message{font-weight:800}
+.clock-date{font-size:.88rem}
+.clock-date time{font-weight:800}
+.clock-units{display:flex;justify-content:center;align-items:center;gap:.55em;font-variant-numeric:tabular-nums}
+.clock-digit{display:inline-block;font:800 1.16em/1.15 Manrope,sans-serif}
+.clock-unit{font-size:.78em}
+.clock-hero{flex:0 0 100%;background:linear-gradient(120deg,#660f23,#86182c);color:#fff7db;border:1px solid #efc577;border-radius:16px;padding:14px 10px;box-shadow:inset 0 1px 12px #44051644,0 6px 15px #52091530;margin-bottom:6px}
+.clock-hero .clock-message{color:#ffdd91;text-transform:uppercase;letter-spacing:.08em;font-size:.83rem;padding-inline:17px;position:relative}
+.clock-hero .clock-message:before,.clock-hero .clock-message:after{content:'✦';position:absolute;top:50%;transform:translateY(-50%);font-size:1.15rem;left:2px}
+.clock-hero .clock-message:after{left:auto;right:2px}
+.clock-hero .clock-units{margin:10px auto;max-width:336px;gap:clamp(4px,.65vw,10px)}
+.clock-hero .clock-units>span{display:grid;flex:1;background:linear-gradient(#fffef6,#ffebc4);color:#881327;border-radius:9px;padding:6px 1px;box-shadow:0 3px #cc994d}
+.clock-hero .clock-digit{font-size:clamp(1.45rem,3vw,2rem)}
+.clock-hero .clock-unit{text-transform:uppercase;font-weight:800;letter-spacing:.06em;font-size:.65rem}
+.clock-pricing{background:#a5172a;color:white;border-radius:13px;padding:10px 12px;max-width:390px;box-shadow:0 4px 10px #66101b26}
+.clock-pricing .clock-message{color:#ffdf92;text-transform:uppercase;letter-spacing:.055em;font-size:.8rem}
+.clock-pricing .clock-units{font-size:1.08rem;margin:4px 0}
+.clock-pricing .clock-units>span,.clock-form .clock-units>span{white-space:nowrap}
+.clock-form{border:1px solid #dfbb69;border-radius:12px;padding:12px 5px;background:#fff5dc;color:#164335;margin-bottom:12px}
+.clock-form .clock-message,.clock-form .clock-units{color:#a01629}
+.clock-form .clock-message{font-size:1.03rem}
+.clock-form .clock-units{font-size:1.04rem;margin:5px 0}
+@media(max-width:800px){.clock-pricing{margin-inline:auto}}
+@media(max-width:420px){.clock-pricing .clock-units,.clock-form .clock-units{font-size:.87rem;gap:.4em}.clock-date{font-size:.81rem}}
+.offer-expired :is(.clock-message,.clock-units,.clock-date,[data-book-now],#promotion-form,.hero-booking>div:not(.offer-clock),.hero-booking+p strong,.fest-details,.fest-intro,.fest-perks,.fest-price,#offer-title>span,.fest-pay strong,.offer-only,.promo-booking-copy>p:not(.promo-eyebrow)){display:none!important}
+.offer-expired .clock-ended{display:block;font-size:1rem}
+.offer-expired .offer-clock .clock-ended a{display:inline;margin:0;padding:0;background:none;color:inherit;text-decoration:underline;box-shadow:none;font:inherit;border:0}
+.offer-expired .fest-pay{justify-content:center}
+.offer-expired .promo-form-panel{align-self:center}
