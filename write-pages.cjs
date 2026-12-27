@@ -126,9 +126,10 @@ function simpleFooter(){
 function homeFallback(){
   return `<main id="main" class="container static-content">
     <h1>${esc(homePage.title)}</h1><p>${esc(homePage.description)}</p>
-    <section id="journeys"><h2>Tour packages from Sandakan</h2>
+    <section id="journeys"><h2>Tour packages from Sandakan</h2><a href="#transportation">LB20 · Private airport transfers</a>
       ${list(tours.map(t=>`${link(t.en.title,tourPath(t))}<p>${esc(t.en.short)}</p>`))}
     </section>
+    <section id="transportation"><h2>LB20 · Private airport transfers</h2><p>Sandakan Airport in either direction. Sepilok RM80 or city hotels RM50 per person, minimum two. Sukau / Bilit RM450 or Semporna RM950 for up to four passengers. Advance booking required.</p></section>
     <section><h2>${link(guideIndex.title,guideIndex.path)}</h2>${guideLinks(guides)}</section>
     <section id="faq"><h2>A few things you might be wondering.</h2><h3>FAQ</h3>
       ${window.COPY.en.faqs.map(([question,answer])=>`<h4>${esc(question)}</h4><p>${esc(answer)}</p>`).join('')}

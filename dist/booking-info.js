@@ -402,8 +402,8 @@
 };
   const updates = {
   "en": {
-    "packagesEyebrow": "ELEVEN WAYS TO EXPLORE BORNEO",
-    "packagesText": "Discover Sandakan heritage, Sepilok wildlife, Kinabatangan river cruises and an overnight escape to Selingan Turtle Island. Explore all 11 Longs Borneo packages.",
+    "packagesEyebrow": "NINETEEN WAYS TO EXPLORE BORNEO",
+    "packagesText": "Discover Sandakan heritage, Sepilok wildlife, Kinabatangan river cruises and an overnight escape to Selingan Turtle Island. Explore all 19 Longs Borneo packages.",
     "filters": [
       "All journeys",
       "Wildlife",
@@ -420,8 +420,8 @@
       "About these journeys",
       "Privacy"
     ],
-    "footerDemo": "11 Longs Borneo packages · Booking subject to confirmation",
-    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd. offers these 11 packages, with itineraries, per-person prices and booking terms supplied by the operator. Enquiries are sent through WhatsApp; the website does not accept payments. Fictional sample testimonials remain clearly disclosed.",
+    "footerDemo": "19 Longs Borneo packages · Booking subject to confirmation",
+    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd. offers these 19 packages, with itineraries, per-person prices and booking terms supplied by the operator. Enquiries are sent through WhatsApp; the website does not accept payments. Fictional sample testimonials remain clearly disclosed.",
     "privacyText": "This website does not send form answers to a server. Your language preference is saved on this device. Choosing to send an enquiry shares your message through WhatsApp. Avoid adding payment or identity-document details to the form.",
     "notConnected": "WhatsApp is not connected. You can preview and copy your enquiry.",
     "packageCode": "Package code",
@@ -480,7 +480,7 @@
     "steps": [
       [
         "Choose your journey",
-        "Explore 11 packages, from Sandakan heritage to river wildlife and Turtle Island."
+        "Explore 19 packages, from Sandakan heritage to river wildlife and Turtle Island."
       ],
       [
         "Tell us your plans",
@@ -528,8 +528,8 @@
     "copyright": "Longs Borneo Travel & Tour Sdn. Bhd."
   },
   "ms": {
-    "packagesEyebrow": "SEBELAS CARA MENEROKAI BORNEO",
-    "packagesText": "Terokai warisan Sandakan, hidupan liar Sepilok, pelayaran Kinabatangan dan penginapan semalam di Pulau Penyu Selingan. Kenali semua 11 pakej Longs Borneo.",
+    "packagesEyebrow": "SEMBILAN BELAS CARA MENEROKAI BORNEO",
+    "packagesText": "Terokai warisan Sandakan, hidupan liar Sepilok, pelayaran Kinabatangan dan penginapan semalam di Pulau Penyu Selingan. Kenali semua 19 pakej Longs Borneo.",
     "filters": [
       "Semua pakej",
       "Hidupan liar",
@@ -546,8 +546,8 @@
       "Tentang perjalanan ini",
       "Privasi"
     ],
-    "footerDemo": "11 pakej Longs Borneo · Tempahan tertakluk pengesahan",
-    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd. menawarkan 11 pakej ini, dengan jadual, harga bagi seorang dan syarat tempahan yang dibekalkan oleh pengendali. Pertanyaan dihantar melalui WhatsApp; laman ini tidak menerima bayaran. Testimoni contoh rekaan kekal ditandakan dengan jelas.",
+    "footerDemo": "19 pakej Longs Borneo · Tempahan tertakluk pengesahan",
+    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd. menawarkan 19 pakej ini, dengan jadual, harga bagi seorang dan syarat tempahan yang dibekalkan oleh pengendali. Pertanyaan dihantar melalui WhatsApp; laman ini tidak menerima bayaran. Testimoni contoh rekaan kekal ditandakan dengan jelas.",
     "privacyText": "Laman ini tidak menghantar jawapan borang ke pelayan. Pilihan bahasa disimpan pada peranti anda. Apabila anda memilih untuk menghantar pertanyaan, mesej dikongsi melalui WhatsApp. Jangan masukkan butiran pembayaran atau dokumen pengenalan dalam borang.",
     "notConnected": "WhatsApp belum disambungkan. Anda boleh melihat dan menyalin pertanyaan.",
     "packageCode": "Kod pakej",
@@ -606,7 +606,7 @@
     "steps": [
       [
         "Pilih perjalanan",
-        "Terokai 11 pakej, daripada warisan Sandakan hingga hidupan liar sungai dan Pulau Penyu."
+        "Terokai 19 pakej, daripada warisan Sandakan hingga hidupan liar sungai dan Pulau Penyu."
       ],
       [
         "Kongsikan rancangan",
@@ -654,8 +654,8 @@
     "copyright": "Longs Borneo Travel & Tour Sdn. Bhd."
   },
   "zh": {
-    "packagesEyebrow": "十一种方式，探索婆罗洲",
-    "packagesText": "探索山打根历史、西必洛野生动物、京那巴当岸河巡游，以及西灵岸海龟岛过夜之旅。浏览全部11个Longs Borneo配套。",
+    "packagesEyebrow": "十九种方式，探索婆罗洲",
+    "packagesText": "探索山打根历史、西必洛野生动物、京那巴当岸河巡游，以及西灵岸海龟岛过夜之旅。浏览全部19个Longs Borneo配套。",
     "filters": [
       "全部行程",
       "野生动物",
@@ -672,8 +672,8 @@
       "关于这些行程",
       "隐私说明"
     ],
-    "footerDemo": "11个Longs Borneo配套 · 预订须经确认",
-    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd.提供这11个配套，行程、每人价格及预订条款均由运营商提供。咨询通过WhatsApp发送；本网站不收取款项。虚构的示例评价仍保留清晰说明。",
+    "footerDemo": "19个Longs Borneo配套 · 预订须经确认",
+    "aboutText": "Longs Borneo Travel & Tour Sdn. Bhd.提供这19个配套，行程、每人价格及预订条款均由运营商提供。咨询通过WhatsApp发送；本网站不收取款项。虚构的示例评价仍保留清晰说明。",
     "privacyText": "本网站不会将表单答案发送至服务器。语言偏好保存在您的设备上。选择发送咨询时，信息将通过WhatsApp分享。请勿在表单填写付款资料或身份证件详情。",
     "notConnected": "WhatsApp尚未连接。您可以预览并复制咨询内容。",
     "packageCode": "配套编号",
@@ -732,7 +732,7 @@
     "steps": [
       [
         "挑选行程",
-        "探索11个配套，从山打根历史到河岸野生动物及海龟岛。"
+        "探索19个配套，从山打根历史到河岸野生动物及海龟岛。"
       ],
       [
         "分享计划",
@@ -783,8 +783,8 @@
   const scenes = {
   "en": {
     "subline": "Sandakan stories. Sepilok encounters. Kinabatangan river days. Your invitation to explore Borneo.",
-    "heroNote": "11 Longs Borneo packages · Days worth remembering",
-    "allTen": "See all 11 packages",
+    "heroNote": "19 Longs Borneo packages · Days worth remembering",
+    "allTen": "See all 19 packages",
     "howText": "Choose a journey, tell us your plans and review the 20% deposit policy before continuing to WhatsApp.",
     "scenes": [
       {
@@ -809,8 +809,8 @@
   },
   "ms": {
     "subline": "Kisah Sandakan. Hidupan liar Sepilok. Hari di Sungai Kinabatangan. Jemputan untuk menerokai Borneo.",
-    "heroNote": "11 pakej Longs Borneo · Kenangan yang bermakna",
-    "allTen": "Lihat semua 11 pakej",
+    "heroNote": "19 pakej Longs Borneo · Kenangan yang bermakna",
+    "allTen": "Lihat semua 19 pakej",
     "howText": "Pilih perjalanan, kongsikan rancangan dan semak polisi deposit 20% sebelum meneruskan ke WhatsApp.",
     "scenes": [
       {
@@ -835,8 +835,8 @@
   },
   "zh": {
     "subline": "山打根故事、西必洛奇遇、京那巴当岸河时光。邀您一起探索婆罗洲。",
-    "heroNote": "11个Longs Borneo配套 · 值得珍藏的时光",
-    "allTen": "查看全部11个配套",
+    "heroNote": "19个Longs Borneo配套 · 值得珍藏的时光",
+    "allTen": "查看全部19个配套",
     "howText": "挑选行程，告诉我们您的计划，并在继续WhatsApp咨询前了解20%订金政策。",
     "scenes": [
       {

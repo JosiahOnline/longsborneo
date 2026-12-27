@@ -171,14 +171,14 @@ module.exports = [
     slug: 'sepilok-sun-bears-labuk-bay-itinerary',
     title: 'Sepilok, Sun Bears and Labuk Bay in One Day from Sandakan',
     description: 'See how to plan Sepilok, the sun bear centre and Labuk Bay in one outing from Sandakan, and what’s included in Longs Borneo Tour’s LB03 package.',
-    summary: 'You can visit Sepilok Orangutan Rehabilitation Centre, the Bornean Sun Bear Conservation Centre and Labuk Bay Proboscis Monkey Sanctuary in one outing from Sandakan. Our LB03 half-day tour follows that order and includes lunch, listed admission fees, land transfers and an English-speaking guide.',
+    summary: 'You can visit Sepilok Orangutan Rehabilitation Centre, the Bornean Sun Bear Conservation Centre and Labuk Bay Proboscis Monkey Sanctuary in one outing from Sandakan. Our LB03 half-day tour follows that order and includes admission, transfers and an English-speaking driver or guide. Meals are excluded.',
     image: 'ai-rainforest.webp',
     imageAlt: 'A Bornean rainforest with tall trees and broad buttress roots',
     sections: [
       {
         heading: 'Start with orangutans at Sepilok',
         paragraphs: [
-          'Our LB03 itinerary lists Sandakan hotel pickup between 8:00 and 8:30 am. At Sepilok Orangutan Rehabilitation Centre, walk the forest boardwalk and attend a scheduled feeding session. The main platform is a good place to learn about orangutan rehabilitation, even on a morning when the animals stay in the forest.',
+          'Our LB03 itinerary lists Sandakan hotel pickup at 8:30 am. At Sepilok Orangutan Rehabilitation Centre, walk the forest boardwalk and attend a scheduled feeding session. The main platform is a good place to learn about orangutan rehabilitation, even on a morning when the animals stay in the forest.',
         ],
       },
       {
@@ -190,7 +190,7 @@ module.exports = [
       {
         heading: 'Drive to Labuk Bay for proboscis monkeys',
         paragraphs: [
-          'The third stop is a separate mangrove sanctuary. Labuk Bay’s viewing areas run to different feeding schedules, so work out your platform and allow for the road transfer. On LB03, your guide coordinates the stops and your return to a Sandakan hotel or the airport as arranged.',
+          'The third stop is a separate mangrove sanctuary. Labuk Bay’s viewing areas run to different feeding schedules, so work out your platform and allow for the road transfer. On LB03, your guide coordinates the stops and your return to a Sandakan hotel.',
         ],
       },
       {
@@ -208,11 +208,11 @@ module.exports = [
       },
       {
         question: 'What is included in Longs Borneo Tour’s LB03 package?',
-        answer: 'LB03 includes return land transfers, an English-speaking guide, admission fees for the three listed visits and lunch. Sandakan hotel or airport drop-off is available as arranged.',
+        answer: 'LB03 includes return land transfers, an English-speaking driver or guide and all three admission fees. Meals are excluded.',
       },
       {
         question: 'Can I go straight to Sandakan Airport after the tour?',
-        answer: 'Yes, if the transfer fits your flight. The published LB03 itinerary recommends a flight after 2:00 pm. Share your flight details with us before booking to confirm timing.',
+        answer: 'The six-hour LB03 tour returns to your Sandakan hotel. Ask separately about airport transfers.',
       },
     ],
     sources: [sabahTourismSepilok, orangutanAppeal, sunBearVisit, labukBayVisit],
